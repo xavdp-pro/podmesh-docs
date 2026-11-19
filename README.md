@@ -54,3 +54,7 @@ npm start
 - **[AGENTS.md](AGENTS.md)** — Collaboration rules for AI agents.
 - **[DEDICATION.md](DEDICATION.md)** — Dedication by Xavier de Poorter.
 - **[LICENSE](LICENSE)** — Apache License 2.0.
+
+## Work with Xavier de Poorter
+
+I design and build infrastructure, custom applications and SaaS products. If you’re starting a project or need help with an existing system, email me directly at [xavier@xavdp.pro](mailto:xavier@xavdp.pro). A few lines about what you want to build or improve are enough. [Explore my work](https://xavdp.pro/).
