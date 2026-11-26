@@ -53,7 +53,7 @@ npm start
 - **[LINEAGE.md](LINEAGE.md)** — Evolution and v2.3.0 SHAPER PHOENIX separation record.
 - **[AGENTS.md](AGENTS.md)** — Collaboration rules for AI agents.
 - **[DEDICATION.md](DEDICATION.md)** — Dedication by Xavier de Poorter.
-- **[LICENSE](LICENSE)** — Apache License 2.0.
+- **[LICENSE](LICENSE)** — GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`).
 
 ## Work with Xavier de Poorter
 
