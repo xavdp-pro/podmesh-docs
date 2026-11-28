@@ -329,11 +329,11 @@ export default function FractalInspectorPanel({
             <div className="rounded-lg bg-surface p-2.5 border border-line space-y-1.5 font-mono text-[11px]">
               <div className="flex justify-between">
                 <span className="text-fg-muted">Nœud Maître Actuel :</span>
-                <span className="text-fg font-bold">node-p4-3100 (gbs-p4)</span>
+                <span className="text-fg font-bold">node-a-2100 (pve-site-a)</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-fg-muted">Nœuds Suiveurs Raft :</span>
-                <span className="text-fg">node-med-9201, node-dr-9400</span>
+                <span className="text-fg">node-b-2201, node-dr-2400</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-fg-muted">Délai Sync Journal WAL :</span>

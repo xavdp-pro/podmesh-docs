@@ -103,7 +103,7 @@ export const pmbsContent = {
         '« Une sauvegarde dont l\'intégrité n\'est pas vérifiable en temps constant avant restauration n\'est pas une archive, c\'est un vœu pieux. »',
       btnQuickstart: 'Guide d\'installation CLI',
       btnMeshFsBridge: 'Synergie MeshFS v2.3.0',
-      badgeStatus: 'Qualifié sur le fer réel (gbs-p4) · Débit de restauration : 304,7 Mo/s · RAM < 15 Mo',
+      badgeStatus: 'Qualifié sur le fer réel (pve-site-a) · Débit de restauration : 304,7 Mo/s · RAM < 15 Mo',
     },
     audienceToggle: {
       human: 'Humain / Décideur',
@@ -152,7 +152,7 @@ export const pmbsContent = {
           geek:
             'Binaire statique Pure Rust de 8,9 Mo sans aucune dépendance glibc complexe ni runtime Python. Démarrage en 2 ms, écoute simultanée sur Unix Domain Socket (mode 0600) et HTTP REST avec token d\'authentification Bearer.',
           agent:
-            'Empreinte mémoire mesurée sur fer gbs-p4 : RSS = 852 Ko au repos, < 15 Mo sous charge active d\'ingestion à 258 Mo/s. Zéro garbage collection, immunité totale aux attaques par fuite de mémoire.',
+            'Empreinte mémoire mesurée sur fer pve-site-a : RSS = 852 Ko au repos, < 15 Mo sous charge active d\'ingestion à 258 Mo/s. Zéro garbage collection, immunité totale aux attaques par fuite de mémoire.',
         },
       ],
     },
@@ -172,8 +172,8 @@ export const pmbsContent = {
       ],
     },
     benchmarks: {
-      title: 'Preuves Empiriques Réelles sur le Fer (gbs-p4)',
-      subtitle: 'Résultats mesurés en direct sur le cluster Proxmox à 2 nœuds (VM 9410 / VM 9411) le 27 octobre 2026.',
+      title: 'Preuves Empiriques Réelles sur le Fer (pve-site-a)',
+      subtitle: 'Résultats mesurés en direct sur le cluster Proxmox à 2 nœuds (VM 1410 / VM 1411) le 27 octobre 2026.',
       stats: [
         { label: 'Débit d\'ingestion Sauvegarde', value: '258,4 Mo/s', detail: 'Mesuré sur disque MeshFS en direct' },
         { label: 'Débit de Restauration Staging', value: '304,7 Mo/s', detail: 'Reconstruction et contrôle SHA-256' },
@@ -250,7 +250,7 @@ pmbs status --remote http://127.0.0.1:8007`,
         '“A backup whose integrity cannot be cryptographically verified in constant time before restore is not an archive, it is wishful thinking.”',
       btnQuickstart: 'CLI Installation Guide',
       btnMeshFsBridge: 'MeshFS v2.3.0 Synergy',
-      badgeStatus: 'Tested on physical iron (gbs-p4) · Restore Throughput: 304.7 MB/s · RAM < 15 MB',
+      badgeStatus: 'Tested on physical iron (pve-site-a) · Restore Throughput: 304.7 MB/s · RAM < 15 MB',
     },
     audienceToggle: {
       human: 'Human / Decision Maker',
@@ -299,7 +299,7 @@ pmbs status --remote http://127.0.0.1:8007`,
           geek:
             'Single 8.9MB static Pure Rust binary with zero complex glibc dependencies or Python runtimes. Boots in 2ms, listening concurrently on Unix Domain Sockets (0600) and authenticated HTTP REST.',
           agent:
-            'Measured memory footprint on gbs-p4 iron: RSS = 852KB at idle, < 15MB under active 258 MB/s ingestion load. Zero garbage collection, total immunity to memory leak degradation.',
+            'Measured memory footprint on pve-site-a iron: RSS = 852KB at idle, < 15MB under active 258 MB/s ingestion load. Zero garbage collection, total immunity to memory leak degradation.',
         },
       ],
     },
@@ -319,8 +319,8 @@ pmbs status --remote http://127.0.0.1:8007`,
       ],
     },
     benchmarks: {
-      title: 'Empirical Benchmarks on Real Iron (gbs-p4)',
-      subtitle: 'Measured directly on the 2-node Proxmox VE cluster (VM 9410 / VM 9411) on October 27, 2026.',
+      title: 'Empirical Benchmarks on Real Iron (pve-site-a)',
+      subtitle: 'Measured directly on the 2-node Proxmox VE cluster (VM 1410 / VM 1411) on October 27, 2026.',
       stats: [
         { label: 'Backup Ingestion Throughput', value: '258.4 MB/s', detail: 'Direct write onto MeshFS storage' },
         { label: 'Staging Restore Throughput', value: '304.7 MB/s', detail: 'Reconstruction with SHA-256 validation' },

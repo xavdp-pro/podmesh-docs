@@ -1,7 +1,7 @@
 /**
  * PodMesh Cockpit — Base de données et Modèle d'état temps réel
  * Reflète l'architecture souveraine SHAPER OS v1.15 et les 4 laboratoires :
- * Lab 1 Fonderie, Lab 2 med-pmox, Lab 3 gbs-p4, Lab 4 Arbiter/Fencing.
+ * Lab 1 Fonderie, Lab 2 pve-site-b, Lab 3 pve-site-a, Lab 4 Arbiter/Fencing.
  */
 
 export const INITIAL_LABS = [
@@ -11,8 +11,8 @@ export const INITIAL_LABS = [
     sublabel: 'Station Hôte Baremetal & Hub PMBS',
     host: 'foundry-node-01',
     ip: '203.0.113.10',
-    wgIp: '10.87.78.14',
-    wgInterface: 'wg-gbs',
+    wgIp: '203.0.113.14',
+    wgInterface: 'wg-mesh0',
     role: 'Fonderie OCI, PMBS Hub & Hub Registres Merkle',
     specs: {
       cpu: '16 vCPUs AMD Ryzen',
@@ -35,12 +35,12 @@ export const INITIAL_LABS = [
     color: '#0f7c8c', // Signal Cyan
   },
   {
-    id: 'lab-2-med-pmox',
-    label: 'Lab 2 — med-pmox (Témoin)',
+    id: 'lab-2-pve-site-b',
+    label: 'Lab 2 — pve-site-b (Témoin)',
     sublabel: 'Sanctuaire de Stabilité Proxmox 8 Baseline',
-    host: 'med-pmox',
+    host: 'pve-site-b',
     ip: '203.0.113.20',
-    wgIp: '10.87.92.203',
+    wgIp: '10.200.0.203',
     wgInterface: 'wg-podmesh',
     role: 'Laboratoire Témoin & Sanctuaire Haute Disponibilité',
     specs: {
@@ -62,22 +62,22 @@ export const INITIAL_LABS = [
     residentSpaces: ['espace-saas-boutiques', 'espace-ged-hds'],
     containersCount: 50,
     vms: [
-      { id: '9100', name: 'lab-a (source)', ip: '10.10.10.156', containers: 18, state: 'RUNNING' },
-      { id: '9101', name: 'lab-b (target)', ip: '10.10.10.157', containers: 16, state: 'RUNNING' },
-      { id: '9102', name: 'lab-c (quorum)', ip: '10.10.10.158', containers: 16, state: 'RUNNING' },
-      { id: '9110', name: 'podmesh-build', ip: '10.10.10.30', role: 'Builder', state: 'RUNNING' },
-      { id: '9111', name: 'podmesh-registry', ip: '10.10.10.31', role: 'OCI Cache', state: 'RUNNING' },
+      { id: '9100', name: 'lab-a (source)', ip: '198.51.100.156', containers: 18, state: 'RUNNING' },
+      { id: '9101', name: 'lab-b (target)', ip: '198.51.100.157', containers: 16, state: 'RUNNING' },
+      { id: '9102', name: 'lab-c (quorum)', ip: '198.51.100.158', containers: 16, state: 'RUNNING' },
+      { id: '9110', name: 'podmesh-build', ip: '198.51.100.30', role: 'Builder', state: 'RUNNING' },
+      { id: '9111', name: 'podmesh-registry', ip: '198.51.100.31', role: 'OCI Cache', state: 'RUNNING' },
     ],
     tags: ['Témoin', 'Proxmox 8', '50 Conteneurs', 'Baseline'],
     color: '#0f6b46', // Accent Green
   },
   {
-    id: 'lab-3-gbs-p4',
-    label: 'Lab 3 — gbs-p4 (Haute Vitesse)',
+    id: 'lab-3-pve-site-a',
+    label: 'Lab 3 — pve-site-a (Haute Vitesse)',
     sublabel: 'Laboratoire Haute Fréquence & Live CRIU',
-    host: 'gbs-p4',
+    host: 'pve-site-a',
     ip: '203.0.113.30',
-    wgIp: '10.87.78.50',
+    wgIp: '203.0.113.50',
     wgInterface: 'wg-podmesh',
     role: 'Intégration Continue, Live Migration CRIU & Injection Chaos',
     specs: {
@@ -105,9 +105,9 @@ export const INITIAL_LABS = [
     id: 'lab-4-arbiter',
     label: 'Lab 4 — Arbiter & Fencing',
     sublabel: 'Quorum Raft & Watchdog Anti Split-Brain',
-    host: 'arbiter-node99',
-    ip: '10.10.10.99',
-    wgIp: '10.87.78.99',
+    host: 'arbiter-witness-01',
+    ip: '198.51.100.99',
+    wgIp: '203.0.113.99',
     wgInterface: 'wg-podmesh',
     role: 'Témoin Impartial, Quorum 3/4 & Fencing STONITH Automatique',
     specs: {
@@ -139,7 +139,7 @@ export const INITIAL_WIREGUARD_LINKS = [
   {
     id: 'link-1-2',
     from: 'lab-1-foundry',
-    to: 'lab-2-med-pmox',
+    to: 'lab-2-pve-site-b',
     latencyMs: 0.82,
     txSpeedMb: 128.4,
     rxSpeedMb: 94.2,
@@ -151,7 +151,7 @@ export const INITIAL_WIREGUARD_LINKS = [
   {
     id: 'link-1-3',
     from: 'lab-1-foundry',
-    to: 'lab-3-gbs-p4',
+    to: 'lab-3-pve-site-a',
     latencyMs: 0.45,
     txSpeedMb: 310.8,
     rxSpeedMb: 285.6,
@@ -162,8 +162,8 @@ export const INITIAL_WIREGUARD_LINKS = [
   },
   {
     id: 'link-2-3',
-    from: 'lab-2-med-pmox',
-    to: 'lab-3-gbs-p4',
+    from: 'lab-2-pve-site-b',
+    to: 'lab-3-pve-site-a',
     latencyMs: 0.61,
     txSpeedMb: 245.0,
     rxSpeedMb: 238.1,
@@ -186,7 +186,7 @@ export const INITIAL_WIREGUARD_LINKS = [
   },
   {
     id: 'link-2-4',
-    from: 'lab-2-med-pmox',
+    from: 'lab-2-pve-site-b',
     to: 'lab-4-arbiter',
     latencyMs: 0.35,
     txSpeedMb: 18.2,
@@ -198,7 +198,7 @@ export const INITIAL_WIREGUARD_LINKS = [
   },
   {
     id: 'link-3-4',
-    from: 'lab-3-gbs-p4',
+    from: 'lab-3-pve-site-a',
     to: 'lab-4-arbiter',
     latencyMs: 0.28,
     txSpeedMb: 22.9,
@@ -216,12 +216,12 @@ export const INITIAL_SPACES = [
     label: 'Espace Vox Clinic & Softphone',
     category: 'Téléphonie & IA Aizuchi Temps Réel',
     description: 'Univers complet SIP/WebRTC, streaming audio bidirectionnel, agent IA réactif et passerelle VoIP.',
-    currentLab: 'lab-3-gbs-p4',
+    currentLab: 'lab-3-pve-site-a',
     stratum: 2,
     authority: 'Govern by Writing (MariaDB 11.4 vox_ledger)',
     status: 'PURRING',
     teleportDowntimeSla: '1.6 s (Live CRIU + Merkle Sync)',
-    lastTeleported: '24 oct. 2026, 17:33 UTC (med-pmox ➔ gbs-p4)',
+    lastTeleported: '24 oct. 2026, 17:33 UTC (pve-site-b ➔ pve-site-a)',
     memUsageMb: 1420,
     cpuUsage: 12.4,
     storageMb: 8450,
@@ -268,12 +268,12 @@ export const INITIAL_SPACES = [
     label: 'Espace SaaS Boutiques & Commerce',
     category: 'E-Commerce & Gestion Multi-Tenant',
     description: 'Univers de boutiques souveraines avec isolation userns-v1 et synchronisation instantanée.',
-    currentLab: 'lab-2-med-pmox',
+    currentLab: 'lab-2-pve-site-b',
     stratum: 2,
     authority: 'Govern by Writing (MariaDB 11.4 demo_governor_ledger)',
     status: 'PURRING',
     teleportDowntimeSla: '1.6 s (Live CRIU + Merkle Sync)',
-    lastTeleported: '22 oct. 2026, 09:12 UTC (gbs-p4 ➔ med-pmox)',
+    lastTeleported: '22 oct. 2026, 09:12 UTC (pve-site-a ➔ pve-site-b)',
     memUsageMb: 2180,
     cpuUsage: 18.2,
     storageMb: 14200,
@@ -321,7 +321,7 @@ export const INITIAL_SPACES = [
     label: 'Espace Clinique GED & Consentements HDS',
     category: 'Santé HDS & Données Critiques',
     description: 'Gestion Électronique des Documents médicaux scellés cryptographiquement et audit d\'accès immuable.',
-    currentLab: 'lab-2-med-pmox',
+    currentLab: 'lab-2-pve-site-b',
     stratum: 2,
     authority: 'Scellage Cryptographique SHA-256 + Invariance POSIX',
     status: 'PURRING',

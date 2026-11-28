@@ -45,15 +45,15 @@ const ITEMS_REGISTRY = {
     },
     services: [
       { name: 'Guichet Souverain SaaS', type: 'API Gouverneur Raft', status: 'RUNNING', port: 'Unix Socket + 7443', logs: 'Cycle 340 · 0 err' },
-      { name: 'Arbiter Fencing STONITH', type: 'CT 9404 Daemon', status: 'RUNNING', port: '10.10.10.204:5000', logs: 'Heartbeat 1000ms OK' },
-      { name: 'MeshFS Distributed CAS', type: 'Daemon Rust Tokio', status: 'RUNNING', port: '10.10.10.156:7443', logs: '35 736 blocs · 449ms max' },
-      { name: 'Pont WireGuard Inter-Cluster', type: 'ChaCha20-Poly1305', status: 'ACTIVE', port: '10.54.45.0/24', logs: 'RTT 17.68 ms (WAN)' },
+      { name: 'Arbiter Fencing STONITH', type: 'CT 1404 Daemon', status: 'RUNNING', port: '198.51.100.204:5000', logs: 'Heartbeat 1000ms OK' },
+      { name: 'MeshFS Distributed CAS', type: 'Daemon Rust Tokio', status: 'RUNNING', port: '198.51.100.156:7443', logs: '35 736 blocs · 449ms max' },
+      { name: 'Pont WireGuard Inter-Cluster', type: 'ChaCha20-Poly1305', status: 'ACTIVE', port: '198.51.100.0/24', logs: 'RTT 17.68 ms (WAN)' },
     ],
     logs: [
       '[QUORUM] OpenRaft consensus verified across 3 voter nodes (Node 9200, 9201, 9100).',
       '[STONITH] Fence controller armed. Epoch 4 monotonic lease granted to Primary Node.',
-      '[MESHFS] CAS storage synchronized across med-pmox and gbs-p4. Merkle root: 8f9b...a12c.',
-      '[WIREGUARD] Handshake completed with med-pmox (198.51.100.10:51820). RTT: 17.68 ms.',
+      '[MESHFS] CAS storage synchronized across pve-site-b and pve-site-a. Merkle root: 8f9b...a12c.',
+      '[WIREGUARD] Handshake completed with pve-site-b (198.51.100.10:51820). RTT: 17.68 ms.',
       '[TELEMETRY] All 4 Labs PURRING. Zero bit-rot, 0 byte POSIX metadata drift.',
     ],
     meshfs: {
@@ -64,20 +64,20 @@ const ITEMS_REGISTRY = {
       retention: 'Consolidée (30j journal + 365j archive)',
     },
     wireguard: {
-      endpoint: '198.51.100.10:51820 ➔ 10.10.10.42:51820',
+      endpoint: '198.51.100.10:51820 ➔ 198.51.100.42:51820',
       rtt: '17.68 ms',
       txRx: '484.8 Mb/s (RAM-to-RAM direct)',
       cipher: 'ChaCha20-Poly1305 (GEM-001 Zéro port public)',
     },
   },
 
-  'gbs-p4': {
-    id: 'gbs-p4',
-    name: 'gbs-p4 (Local Lab 3 & 4)',
+  'pve-site-a': {
+    id: 'pve-site-a',
+    name: 'pve-site-a (Local Lab 3 & 4)',
     type: 'host',
     status: 'ONLINE',
     subTitle: 'Hyperviseur Physique Principal · Noyau Linux 6.8 Proxmox VE 8.2',
-    specs: '20 vCPUs (Intel Xeon) · 43 Go RAM · NVMe 1 To · LAN 10.10.10.42 / 10.87.78.50',
+    specs: '20 vCPUs (Intel Xeon) · 43 Go RAM · NVMe 1 To · LAN 198.51.100.42 / 203.0.113.50',
     metrics: {
       cpu: '18.4 %',
       cpuBar: 18,
@@ -88,15 +88,15 @@ const ITEMS_REGISTRY = {
       lease: 'Hôte Local Maître (Lab 3 & 4)',
     },
     services: [
-      { name: 'VM 9200 (Node A)', type: 'KVM Debian 13', status: 'RUNNING', port: '10.10.10.200', logs: 'Atelier Actif (Espace Dupont)' },
-      { name: 'VM 9201 (Node B)', type: 'KVM Debian 13', status: 'RUNNING', port: '10.10.10.201', logs: 'Atelier Standby (Boutique)' },
-      { name: 'VM 9202 (Node C)', type: 'KVM Debian 13', status: 'STANDBY', port: '10.10.10.202', logs: 'Réserve Join/Drain Validée' },
-      { name: 'CT 9404 (Arbiter)', type: 'LXC Debian 12', status: 'RUNNING', port: '10.10.10.204', logs: 'Single-Writer Lease Keeper' },
+      { name: 'VM 1200 (Node A)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.200', logs: 'Atelier Actif (Espace Dupont)' },
+      { name: 'VM 1201 (Node B)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.201', logs: 'Atelier Standby (Boutique)' },
+      { name: 'VM 1202 (Node C)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.202', logs: 'Réserve Join/Drain Validée' },
+      { name: 'CT 1404 (Arbiter)', type: 'LXC Debian 12', status: 'RUNNING', port: '198.51.100.204', logs: 'Single-Writer Lease Keeper' },
     ],
     logs: [
       '[KVM] QEMU instances 9200, 9201, 9202 active. vCPU pinning 1:1 nominal.',
       '[BTRFS] Subvolume /var/lib/shaper/spaces healthy. Transparent compression zstd-1 enabled.',
-      '[WIREGUARD] Interface wg-xt sending 1000 pkt/s to med-pmox. Loss rate: 0.00%.',
+      '[WIREGUARD] Interface wg-site-b sending 1000 pkt/s to pve-site-b. Loss rate: 0.00%.',
       '[HELM] Local supervisor reporting PURRING to Cockpit. IOPS: 4320.',
     ],
     meshfs: {
@@ -107,16 +107,16 @@ const ITEMS_REGISTRY = {
       retention: 'Cache local NVMe 120 Go',
     },
     wireguard: {
-      endpoint: '10.10.10.42 (Local) ➔ 10.54.45.1 (med-pmox)',
+      endpoint: '198.51.100.42 (Local) ➔ 198.51.100.1 (pve-site-b)',
       rtt: '17.68 ms',
       txRx: '484.8 Mb/s',
       cipher: 'ChaCha20-Poly1305',
     },
   },
 
-  'med-pmox': {
-    id: 'med-pmox',
-    name: 'med-pmox (OVH Roubaix Lab 2)',
+  'pve-site-b': {
+    id: 'pve-site-b',
+    name: 'pve-site-b (OVH Site-B Lab 2)',
     type: 'host',
     status: 'ONLINE',
     subTitle: 'Hyperviseur Distant Cloud Souverain · Pôle de Réplication & Stockage CAS',
@@ -131,12 +131,12 @@ const ITEMS_REGISTRY = {
       lease: 'Hôte Distant Réplique (Lab 2)',
     },
     services: [
-      { name: 'VM 9100 (Node A CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '10.10.10.156', logs: 'CAS Master · MariaDB 39 tables' },
-      { name: 'VM 9101 (Node B CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '10.10.10.157', logs: 'Miroir Synchrone Merkle' },
-      { name: 'VM 9102 (Node C CAS)', type: 'KVM Debian 13', status: 'STANDBY', port: '10.10.10.158', logs: 'Nœud Témoin Quorum' },
+      { name: 'VM 1100 (Node A CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.156', logs: 'CAS Master · MariaDB 39 tables' },
+      { name: 'VM 1101 (Node B CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.157', logs: 'Miroir Synchrone Merkle' },
+      { name: 'VM 1102 (Node C CAS)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.158', logs: 'Nœud Témoin Quorum' },
     ],
     logs: [
-      '[CAS-ENGINE] MeshFS daemon listening on 10.10.10.156:7443. Ingestion p99: 402 ms.',
+      '[CAS-ENGINE] MeshFS daemon listening on 198.51.100.156:7443. Ingestion p99: 402 ms.',
       '[MARIADB] Ledger transactional state intact. 39 tables verified without corruption.',
       '[REPLICATION] Bit-exact sync received from Lab 3 via RAM-to-RAM zstd pipeline.',
       '[SECURITY] Rule GEM-001 strictly enforced: zero open WAN listening ports.',
@@ -149,20 +149,20 @@ const ITEMS_REGISTRY = {
       retention: 'Stockage Froid & Chaud Intégré',
     },
     wireguard: {
-      endpoint: '198.51.100.10 (Roubaix) ➔ 10.54.45.2 (gbs-p4)',
+      endpoint: '198.51.100.10 (Site-B) ➔ 198.51.100.2 (pve-site-a)',
       rtt: '17.68 ms',
       txRx: '484.8 Mb/s WAN',
       cipher: 'ChaCha20-Poly1305',
     },
   },
 
-  'vm-9200': {
-    id: 'vm-9200',
-    name: 'VM 9200 (Node A - Atelier Actif)',
+  'vm-2200': {
+    id: 'vm-2200',
+    name: 'VM 1200 (Node A - Atelier Actif)',
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Atelier de Fabrication Fractal (Maker) · Exécuteur PULL Autonome',
-    specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 10.10.10.200',
+    specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.200',
     metrics: {
       cpu: '2.4 %',
       cpuBar: 12,
@@ -192,20 +192,20 @@ const ITEMS_REGISTRY = {
       retention: 'Snapshots Btrfs horaires',
     },
     wireguard: {
-      endpoint: '10.10.10.200 (LAN privé gbs-p4)',
+      endpoint: '198.51.100.200 (LAN privé pve-site-a)',
       rtt: '0.12 ms (LAN)',
       txRx: 'Local vSwitch bridge',
-      cipher: 'Encapsulé dans pont wg-xt',
+      cipher: 'Encapsulé dans pont wg-site-b',
     },
   },
 
-  'vm-9201': {
-    id: 'vm-9201',
-    name: 'VM 9201 (Node B - Atelier Standby)',
+  'vm-2201': {
+    id: 'vm-2201',
+    name: 'VM 1201 (Node B - Atelier Standby)',
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Atelier de Bascule Immédiate · Prêt pour Réception de Téléportation',
-    specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 10.10.10.201',
+    specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.201',
     metrics: {
       cpu: '1.1 %',
       cpuBar: 6,
@@ -234,20 +234,20 @@ const ITEMS_REGISTRY = {
       retention: 'Snapshots Btrfs',
     },
     wireguard: {
-      endpoint: '10.10.10.201 (LAN privé gbs-p4)',
+      endpoint: '198.51.100.201 (LAN privé pve-site-a)',
       rtt: '0.14 ms (LAN)',
       txRx: 'Local vSwitch bridge',
-      cipher: 'Encapsulé dans pont wg-xt',
+      cipher: 'Encapsulé dans pont wg-site-b',
     },
   },
 
-  'vm-9202': {
-    id: 'vm-9202',
-    name: 'VM 9202 (Node C - Réserve Join/Drain)',
+  'vm-2202': {
+    id: 'vm-2202',
+    name: 'VM 1202 (Node C - Réserve Join/Drain)',
     type: 'node',
     status: 'READY',
     subTitle: 'Nœud d\'Expansion Dynamique · Intégration / Évacuation à Chaud en 2,5 s',
-    specs: '4 vCPUs · 8 Go RAM · NVMe Dédié · IP 10.10.10.202 / 10.10.10.154',
+    specs: '4 vCPUs · 8 Go RAM · NVMe Dédié · IP 198.51.100.202 / 198.51.100.154',
     metrics: {
       cpu: '0.4 %',
       cpuBar: 3,
@@ -259,7 +259,7 @@ const ITEMS_REGISTRY = {
     },
     services: [
       { name: 'PodMesh Agent Daemon', type: 'Hot Membership Hook', status: 'READY', port: 'IPC', logs: 'Qualifié Join: 2.5s, Drain: 7.2s' },
-      { name: 'MeshFS Learner Sync', type: 'Raft Learner Service', status: 'READY', port: '10.10.10.202:7443', logs: 'Canary 8MB Bit-exact' },
+      { name: 'MeshFS Learner Sync', type: 'Raft Learner Service', status: 'READY', port: '198.51.100.202:7443', logs: 'Canary 8MB Bit-exact' },
     ],
     logs: [
       '[MEMBERSHIP] Cluster join benchmark: 2,504 ms (Hot addition, 0 daemon restart).',
@@ -275,20 +275,20 @@ const ITEMS_REGISTRY = {
       retention: 'Évacué lors du drain',
     },
     wireguard: {
-      endpoint: '10.10.10.202 (LAN privé gbs-p4)',
+      endpoint: '198.51.100.202 (LAN privé pve-site-a)',
       rtt: '0.12 ms',
       txRx: 'Standby',
       cipher: 'ChaCha20-Poly1305',
     },
   },
 
-  'vm-9100': {
-    id: 'vm-9100',
-    name: 'VM 9100 (Node A Roubaix - CAS Master)',
+  'vm-2100': {
+    id: 'vm-2100',
+    name: 'VM 1100 (Node A Site-B - CAS Master)',
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Moteur de Déduplication & Persistance MeshFS · Ledger MariaDB',
-    specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 10.10.10.156',
+    specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 198.51.100.156',
     metrics: {
       cpu: '3.2 %',
       cpuBar: 16,
@@ -315,20 +315,20 @@ const ITEMS_REGISTRY = {
       retention: 'Pool de Production',
     },
     wireguard: {
-      endpoint: '10.10.10.156 (LAN Roubaix) ➔ 10.54.45.1',
-      rtt: '17.68 ms vers gbs-p4',
+      endpoint: '198.51.100.156 (LAN Site-B) ➔ 198.51.100.1',
+      rtt: '17.68 ms vers pve-site-a',
       txRx: '484.8 Mb/s WAN',
       cipher: 'ChaCha20-Poly1305',
     },
   },
 
-  'vm-9101': {
-    id: 'vm-9101',
-    name: 'VM 9101 (Node B Roubaix - Réplique)',
+  'vm-2101': {
+    id: 'vm-2101',
+    name: 'VM 1101 (Node B Site-B - Réplique)',
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Miroir CAS Synchrone · Haute Disponibilité Stockage Distant',
-    specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 10.10.10.157',
+    specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 198.51.100.157',
     metrics: {
       cpu: '1.4 %',
       cpuBar: 8,
@@ -353,7 +353,7 @@ const ITEMS_REGISTRY = {
       retention: 'Miroir direct',
     },
     wireguard: {
-      endpoint: '10.10.10.157 (LAN Roubaix)',
+      endpoint: '198.51.100.157 (LAN Site-B)',
       rtt: '0.11 ms vers 9100',
       txRx: 'LAN interne',
       cipher: 'ChaCha20-Poly1305',
@@ -366,7 +366,7 @@ const ITEMS_REGISTRY = {
     type: 'space',
     status: 'RUNNING',
     subTitle: 'Espace Métier Complet · Voix Asterisk SIP + CRM Dolibarr + Vigile Maestro',
-    specs: 'Juridiction étanche : /var/lib/shaper/spaces/espace-dupont sur VM 9200',
+    specs: 'Juridiction étanche : /var/lib/shaper/spaces/espace-dupont sur VM 1200',
     metrics: {
       cpu: '1.8 %',
       cpuBar: 18,
@@ -374,7 +374,7 @@ const ITEMS_REGISTRY = {
       ramBar: 24,
       disk: '4.2 Go / 16 Go Btrfs',
       diskBar: 26,
-      lease: 'Epoch 2 (Vérifié Arbiter CT 9404)',
+      lease: 'Epoch 2 (Vérifié Arbiter CT 1404)',
     },
     services: [
       { name: 'Service Téléphonie Voix', type: 'Asterisk SIP Trunk', status: 'RUNNING', port: 'SIP 5060/UDP', logs: '142 appels actifs simultanés' },
@@ -385,7 +385,7 @@ const ITEMS_REGISTRY = {
       '[SIP] 142 audio streams routed through RTP engine. Jitter: 0.8 ms, Loss: 0.00%.',
       '[CRM] MariaDB transaction commit: invoice #2026-8941 processed in 4.2 ms.',
       '[HELM] All 3 containers alive. IPC socket /run/shaper/crm.sock responsive.',
-      '[STATE] Btrfs subvolume snapshot ready for instant teleportation to med-pmox.',
+      '[STATE] Btrfs subvolume snapshot ready for instant teleportation to pve-site-b.',
     ],
     meshfs: {
       chunks: '1 240 blocs CAS',
@@ -395,8 +395,8 @@ const ITEMS_REGISTRY = {
       retention: 'Sauvegardé quotidiennement via PMBS',
     },
     wireguard: {
-      endpoint: 'Hébergé sur VM 9200 (Local Lab 3 gbs-p4)',
-      rtt: '17.68 ms vers cible Roubaix (med-pmox)',
+      endpoint: 'Hébergé sur VM 1200 (Local Lab 3 pve-site-a)',
+      rtt: '17.68 ms vers cible Site-B (pve-site-b)',
       txRx: 'Prêt pour migration RAM-to-RAM en 1,60 s',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -408,7 +408,7 @@ const ITEMS_REGISTRY = {
     type: 'space',
     status: 'RUNNING',
     subTitle: 'Espace Métier Caisse · Terminal Point de Vente (POS) + Vigile Maestro',
-    specs: 'Juridiction étanche : /var/lib/shaper/spaces/espace-boutique-marseille sur VM 9201',
+    specs: 'Juridiction étanche : /var/lib/shaper/spaces/espace-boutique-marseille sur VM 1201',
     metrics: {
       cpu: '0.9 %',
       cpuBar: 9,
@@ -416,7 +416,7 @@ const ITEMS_REGISTRY = {
       ramBar: 16,
       disk: '2.1 Go / 16 Go Btrfs',
       diskBar: 13,
-      lease: 'Epoch 2 (Vérifié Arbiter CT 9404)',
+      lease: 'Epoch 2 (Vérifié Arbiter CT 1404)',
     },
     services: [
       { name: 'Service Caisse Enregistreuse', type: 'POS Point of Sale', status: 'RUNNING', port: 'Unix Socket Local', logs: '18 tickets encaissés / min' },
@@ -424,7 +424,7 @@ const ITEMS_REGISTRY = {
     ],
     logs: [
       '[POS] Receipt printer queue cleared. Ticket #4028 printed.',
-      '[HELM] Heartbeat sent to VM 9201 Maker loop. Status: NOMINAL.',
+      '[HELM] Heartbeat sent to VM 1201 Maker loop. Status: NOMINAL.',
     ],
     meshfs: {
       chunks: '640 blocs CAS',
@@ -434,8 +434,8 @@ const ITEMS_REGISTRY = {
       retention: 'Sauvegarde PMBS active',
     },
     wireguard: {
-      endpoint: 'Hébergé sur VM 9201 (Local Lab 3 gbs-p4)',
-      rtt: '17.68 ms vers Roubaix',
+      endpoint: 'Hébergé sur VM 1201 (Local Lab 3 pve-site-a)',
+      rtt: '17.68 ms vers Site-B',
       txRx: 'Nominal',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -447,7 +447,7 @@ const ITEMS_REGISTRY = {
     type: 'space',
     status: 'RUNNING',
     subTitle: 'Espace Stockage Distant · Moteur CAS MeshFS + Grand Livre MariaDB',
-    specs: 'Juridiction étanche : /var/lib/meshfs/cas sur VM 9100 (OVH Roubaix)',
+    specs: 'Juridiction étanche : /var/lib/meshfs/cas sur VM 1100 (OVH Site-B)',
     metrics: {
       cpu: '3.2 %',
       cpuBar: 32,
@@ -473,8 +473,8 @@ const ITEMS_REGISTRY = {
       retention: 'Stockage Fédéré',
     },
     wireguard: {
-      endpoint: 'VM 9100 (med-pmox Roubaix)',
-      rtt: '17.68 ms vers gbs-p4',
+      endpoint: 'VM 1100 (pve-site-b Site-B)',
+      rtt: '17.68 ms vers pve-site-a',
       txRx: '484.8 Mb/s',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -486,11 +486,11 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
   const [activeTab, setActiveTab] = useState('summary') // 'summary', 'services', 'console', 'meshfs', 'wireguard'
   const [expandedNodes, setExpandedNodes] = useState({
     datacenter: true,
-    'gbs-p4': true,
-    'vm-9200': true,
-    'vm-9201': true,
-    'med-pmox': true,
-    'vm-9100': true,
+    'pve-site-a': true,
+    'vm-2200': true,
+    'vm-2201': true,
+    'pve-site-b': true,
+    'vm-2100': true,
   })
 
   const toggleExpand = (id) => {
@@ -577,11 +577,11 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
 
             {expandedNodes.datacenter && (
               <div className="pl-3 space-y-1">
-                {/* HÔTE 1 : gbs-p4 */}
+                {/* HÔTE 1 : pve-site-a */}
                 <div
-                  onClick={() => setSelectedItemId('gbs-p4')}
+                  onClick={() => setSelectedItemId('pve-site-a')}
                   className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                    selectedItemId === 'gbs-p4'
+                    selectedItemId === 'pve-site-a'
                       ? 'bg-blue-500/20 text-blue-300 font-bold border border-blue-500/40'
                       : 'text-slate-300 hover:bg-slate-800/60'
                   }`}
@@ -590,28 +590,28 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
-                      toggleExpand('gbs-p4')
+                      toggleExpand('pve-site-a')
                     }}
                     className="text-slate-400 hover:text-white p-0.5"
                   >
-                    {expandedNodes['gbs-p4'] ? (
+                    {expandedNodes['pve-site-a'] ? (
                       <ChevronDown className="w-3 h-3" />
                     ) : (
                       <ChevronRight className="w-3 h-3" />
                     )}
                   </button>
                   <HardDrive className="w-3 h-3 text-sky-400" />
-                  <span className="truncate">gbs-p4 (Local)</span>
+                  <span className="truncate">pve-site-a (Local)</span>
                   <span className="text-[10px] text-emerald-400 ml-auto font-mono">●</span>
                 </div>
 
-                {expandedNodes['gbs-p4'] && (
+                {expandedNodes['pve-site-a'] && (
                   <div className="pl-4 space-y-1">
-                    {/* VM 9200 */}
+                    {/* VM 1200 */}
                     <div
-                      onClick={() => setSelectedItemId('vm-9200')}
+                      onClick={() => setSelectedItemId('vm-2200')}
                       className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                        selectedItemId === 'vm-9200'
+                        selectedItemId === 'vm-2200'
                           ? 'bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/40'
                           : 'text-slate-400 hover:bg-slate-800/60'
                       }`}
@@ -620,21 +620,21 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation()
-                          toggleExpand('vm-9200')
+                          toggleExpand('vm-2200')
                         }}
                         className="text-slate-500 hover:text-white p-0.5"
                       >
-                        {expandedNodes['vm-9200'] ? (
+                        {expandedNodes['vm-2200'] ? (
                           <ChevronDown className="w-2.5 h-2.5" />
                         ) : (
                           <ChevronRight className="w-2.5 h-2.5" />
                         )}
                       </button>
                       <Boxes className="w-3 h-3 text-purple-400" />
-                      <span className="truncate">VM 9200 (Node A)</span>
+                      <span className="truncate">VM 1200 (Node A)</span>
                     </div>
 
-                    {expandedNodes['vm-9200'] && (
+                    {expandedNodes['vm-2200'] && (
                       <div
                         onClick={() => setSelectedItemId('space-dupont')}
                         className={`ml-5 flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
@@ -649,11 +649,11 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                       </div>
                     )}
 
-                    {/* VM 9201 */}
+                    {/* VM 1201 */}
                     <div
-                      onClick={() => setSelectedItemId('vm-9201')}
+                      onClick={() => setSelectedItemId('vm-2201')}
                       className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                        selectedItemId === 'vm-9201'
+                        selectedItemId === 'vm-2201'
                           ? 'bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/40'
                           : 'text-slate-400 hover:bg-slate-800/60'
                       }`}
@@ -662,21 +662,21 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation()
-                          toggleExpand('vm-9201')
+                          toggleExpand('vm-2201')
                         }}
                         className="text-slate-500 hover:text-white p-0.5"
                       >
-                        {expandedNodes['vm-9201'] ? (
+                        {expandedNodes['vm-2201'] ? (
                           <ChevronDown className="w-2.5 h-2.5" />
                         ) : (
                           <ChevronRight className="w-2.5 h-2.5" />
                         )}
                       </button>
                       <Boxes className="w-3 h-3 text-purple-400" />
-                      <span className="truncate">VM 9201 (Node B)</span>
+                      <span className="truncate">VM 1201 (Node B)</span>
                     </div>
 
-                    {expandedNodes['vm-9201'] && (
+                    {expandedNodes['vm-2201'] && (
                       <div
                         onClick={() => setSelectedItemId('space-boutique')}
                         className={`ml-5 flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
@@ -691,26 +691,26 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                       </div>
                     )}
 
-                    {/* VM 9202 */}
+                    {/* VM 1202 */}
                     <div
-                      onClick={() => setSelectedItemId('vm-9202')}
+                      onClick={() => setSelectedItemId('vm-2202')}
                       className={`ml-3.5 flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                        selectedItemId === 'vm-9202'
+                        selectedItemId === 'vm-2202'
                           ? 'bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/40'
                           : 'text-slate-400 hover:bg-slate-800/60'
                       }`}
                     >
                       <Boxes className="w-3 h-3 text-purple-400" />
-                      <span className="truncate">VM 9202 (Node C Réserve)</span>
+                      <span className="truncate">VM 1202 (Node C Réserve)</span>
                     </div>
                   </div>
                 )}
 
-                {/* HÔTE 2 : med-pmox */}
+                {/* HÔTE 2 : pve-site-b */}
                 <div
-                  onClick={() => setSelectedItemId('med-pmox')}
+                  onClick={() => setSelectedItemId('pve-site-b')}
                   className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                    selectedItemId === 'med-pmox'
+                    selectedItemId === 'pve-site-b'
                       ? 'bg-blue-500/20 text-blue-300 font-bold border border-blue-500/40'
                       : 'text-slate-300 hover:bg-slate-800/60'
                   }`}
@@ -719,28 +719,28 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
-                      toggleExpand('med-pmox')
+                      toggleExpand('pve-site-b')
                     }}
                     className="text-slate-400 hover:text-white p-0.5"
                   >
-                    {expandedNodes['med-pmox'] ? (
+                    {expandedNodes['pve-site-b'] ? (
                       <ChevronDown className="w-3 h-3" />
                     ) : (
                       <ChevronRight className="w-3 h-3" />
                     )}
                   </button>
                   <HardDrive className="w-3 h-3 text-sky-400" />
-                  <span className="truncate">med-pmox (Roubaix)</span>
+                  <span className="truncate">pve-site-b (Site-B)</span>
                   <span className="text-[10px] text-emerald-400 ml-auto font-mono">●</span>
                 </div>
 
-                {expandedNodes['med-pmox'] && (
+                {expandedNodes['pve-site-b'] && (
                   <div className="pl-4 space-y-1">
-                    {/* VM 9100 */}
+                    {/* VM 1100 */}
                     <div
-                      onClick={() => setSelectedItemId('vm-9100')}
+                      onClick={() => setSelectedItemId('vm-2100')}
                       className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                        selectedItemId === 'vm-9100'
+                        selectedItemId === 'vm-2100'
                           ? 'bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/40'
                           : 'text-slate-400 hover:bg-slate-800/60'
                       }`}
@@ -749,21 +749,21 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation()
-                          toggleExpand('vm-9100')
+                          toggleExpand('vm-2100')
                         }}
                         className="text-slate-500 hover:text-white p-0.5"
                       >
-                        {expandedNodes['vm-9100'] ? (
+                        {expandedNodes['vm-2100'] ? (
                           <ChevronDown className="w-2.5 h-2.5" />
                         ) : (
                           <ChevronRight className="w-2.5 h-2.5" />
                         )}
                       </button>
                       <Boxes className="w-3 h-3 text-purple-400" />
-                      <span className="truncate">VM 9100 (CAS Master)</span>
+                      <span className="truncate">VM 1100 (CAS Master)</span>
                     </div>
 
-                    {expandedNodes['vm-9100'] && (
+                    {expandedNodes['vm-2100'] && (
                       <div
                         onClick={() => setSelectedItemId('space-cas-store')}
                         className={`ml-5 flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
@@ -778,17 +778,17 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                       </div>
                     )}
 
-                    {/* VM 9101 */}
+                    {/* VM 1101 */}
                     <div
-                      onClick={() => setSelectedItemId('vm-9101')}
+                      onClick={() => setSelectedItemId('vm-2101')}
                       className={`ml-3.5 flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
-                        selectedItemId === 'vm-9101'
+                        selectedItemId === 'vm-2101'
                           ? 'bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/40'
                           : 'text-slate-400 hover:bg-slate-800/60'
                       }`}
                     >
                       <Boxes className="w-3 h-3 text-purple-400" />
-                      <span className="truncate">VM 9101 (CAS Replica)</span>
+                      <span className="truncate">VM 1101 (CAS Replica)</span>
                     </div>
                   </div>
                 )}
@@ -853,10 +853,10 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                     className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold flex items-center gap-1.5 shadow transition cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
-                    <span>Téléporter vers med-pmox (1,6 s)</span>
+                    <span>Téléporter vers pve-site-b (1,6 s)</span>
                   </button>
                 )}
-                {selectedItemId === 'vm-9202' && (
+                {selectedItemId === 'vm-2202' && (
                   <span className="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono border border-indigo-500/30">
                     Prêt pour injection à chaud (2.5s)
                   </span>

@@ -39,7 +39,7 @@ function broadcastSse(eventData) {
 // Background heartbeat broadcasting
 setInterval(() => {
   if (sseClients.size === 0) return
-  const labs = ['zaza-desktop', 'med-pmox', 'gbs-p4', 'arbiter-node99']
+  const labs = ['node-alpha', 'node-beta', 'node-gamma', 'arbiter-quorum']
   const lab = labs[Math.floor(Math.random() * labs.length)]
   const event = {
     id: `sse-${Date.now()}`,
@@ -47,9 +47,9 @@ setInterval(() => {
     category: Math.random() > 0.4 ? 'heartbeat' : 'wireguard',
     source: lab,
     message:
-      lab === 'arbiter-node99'
-        ? 'Arbitrage actif : Quorum 3/4 préservé, 0 split-brain.'
-        : `Pulsation PURRING régulière : nœud sain (${(10 + Math.random() * 25).toFixed(1)}% CPU).`,
+      lab === 'arbiter-quorum'
+        ? 'Active arbitration: Quorum 3/4 preserved, 0 split-brain.'
+        : `Regular PURRING heartbeat: healthy node (${(10 + Math.random() * 25).toFixed(1)}% CPU).`,
   }
   broadcastSse(event)
 }, 2600)

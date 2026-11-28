@@ -224,7 +224,7 @@ export default function InterconnectedClustersView() {
             onClick={() => setActiveTunnelId('tunnel-alpha-gamma-s')}
           />
 
-          {/* CLUSTER ALPHA NODE (Roubaix) */}
+          {/* CLUSTER ALPHA NODE (Site-B) */}
           <g
             transform="translate(140, 170)"
             className="cursor-pointer"
@@ -241,7 +241,7 @@ export default function InterconnectedClustersView() {
             <rect x="15" y="15" width="28" height="28" rx="8" fill="#4338ca" />
             <text x="29" y="34" fill="#ffffff" fontSize="13" fontWeight="bold" textAnchor="middle">α</text>
             <text x="52" y="28" fill="#f8fafc" fontSize="13" fontWeight="bold">Cluster Alpha</text>
-            <text x="52" y="42" fill="#94a3b8" fontSize="10">Roubaix OVH DC</text>
+            <text x="52" y="42" fill="#94a3b8" fontSize="10">Site-B OVH DC</text>
 
             <line x1="15" y1="58" x2="135" y2="58" stroke="#334155" strokeWidth="1" />
             <text x="15" y="75" fill="#38bdf8" fontSize="10" fontFamily="monospace">wg-primary :51820</text>

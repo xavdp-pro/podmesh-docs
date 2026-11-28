@@ -121,7 +121,7 @@ curl -s --unix-socket /var/lib/meshfs/meshfs.sock http://localhost/status | jq .
             agent:
               'INVARIANT [HEAL-05]: On local missing/corrupted chunk read, automatically fetch from peers, verify SHA-256, atomically repair local disk, and increment self_healed_chunks_total.',
             cli: `# Route pair-à-pair d'échange et de réparation de chunk CAS
-curl -I http://10.10.10.211:9000/cas/chunk/e4642606d0b7ecd7819728b4c3a87561d50235a4c1429814616ee4b6b6b18cf3
+curl -I http://198.51.100.211:9000/cas/chunk/e4642606d0b7ecd7819728b4c3a87561d50235a4c1429814616ee4b6b6b18cf3
 curl -s http://127.0.0.1:9000/metrics | grep self_healed_chunks_total`,
           },
           {
@@ -131,11 +131,11 @@ curl -s http://127.0.0.1:9000/metrics | grep self_healed_chunks_total`,
             human:
               'Les serveurs communiquent entre eux à travers un tunnel chiffré privé ultra-rapide directement intégré au cœur de Linux, sans jamais ouvrir de port vulnérable sur Internet.',
             geek:
-              'Transport inter-nœuds (`10.10.10.210` <-> `10.10.10.211`) sur interface WireGuard noyau (`wg0`) ou LAN d’isolation, avec échange direct des blocs CAS 4 Mio immuables en HTTP/UDS sans surcharge TLS redondante.',
+              'Transport inter-nœuds (`198.51.100.210` <-> `198.51.100.211`) sur interface WireGuard noyau (`wg0`) ou LAN d’isolation, avec échange direct des blocs CAS 4 Mio immuables en HTTP/UDS sans surcharge TLS redondante.',
             agent:
               'INVARIANT [NET-06]: Zero unauthenticated public TCP ports (GEM-001). Peer replication and healing operate over authenticated WireGuard mesh.',
             cli: `# Configuration des pairs d'auto-guérison dans /etc/meshfs/s3.env ou meshfs.env
-MESHFS_PEERS="http://10.10.10.211:9000,http://10.10.10.211:7443"`,
+MESHFS_PEERS="http://198.51.100.211:9000,http://198.51.100.211:7443"`,
           },
           {
             code: 'F-07',
@@ -595,10 +595,10 @@ df -Th /var/lib/meshfs/cas`,
             human:
               'Nodes communicate over an encrypted kernel-level WireGuard mesh without exposing vulnerable public ports.',
             geek:
-              'Peer-to-peer chunk and manifest replication over WireGuard (`10.10.10.210` <-> `10.10.10.211`) with zero central coordinator.',
+              'Peer-to-peer chunk and manifest replication over WireGuard (`198.51.100.210` <-> `198.51.100.211`) with zero central coordinator.',
             agent:
               'INVARIANT [NET-06]: Zero unauthenticated public TCP ports (GEM-001).',
-            cli: `MESHFS_PEERS="http://10.10.10.211:9000,http://10.10.10.211:7443"`,
+            cli: `MESHFS_PEERS="http://198.51.100.211:9000,http://198.51.100.211:7443"`,
           },
           {
             code: 'F-07',
@@ -1025,10 +1025,10 @@ df -Th /var/lib/meshfs/cas`,
             human:
               'Los servidores se comunican por un túnel cifrado WireGuard sin abrir puertos públicos en Internet.',
             geek:
-              'Replicación P2P entre nodos (`10.10.10.210` <-> `10.10.10.211`) sobre WireGuard sin servidor maestro.',
+              'Replicación P2P entre nodos (`198.51.100.210` <-> `198.51.100.211`) sobre WireGuard sin servidor maestro.',
             agent:
               'INVARIANT [NET-06]: Zero unauthenticated public TCP ports (GEM-001).',
-            cli: `MESHFS_PEERS="http://10.10.10.211:9000,http://10.10.10.211:7443"`,
+            cli: `MESHFS_PEERS="http://198.51.100.211:9000,http://198.51.100.211:7443"`,
           },
           {
             code: 'F-07',

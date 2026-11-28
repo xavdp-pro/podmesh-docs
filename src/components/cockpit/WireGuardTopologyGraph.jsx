@@ -31,8 +31,8 @@ export default function WireGuardTopologyGraph({
   // Node positions on the 800x520 SVG canvas
   const NODE_COORDS = {
     'lab-1-foundry': { x: 180, y: 130 },
-    'lab-2-med-pmox': { x: 620, y: 130 },
-    'lab-3-gbs-p4': { x: 620, y: 400 },
+    'lab-2-pve-site-b': { x: 620, y: 130 },
+    'lab-3-pve-site-a': { x: 620, y: 400 },
     'lab-4-arbiter': { x: 180, y: 400 },
   }
 
@@ -307,8 +307,8 @@ export default function WireGuardTopologyGraph({
                     fill="var(--color-fg, #10231b)"
                   >
                     {lab.id === 'lab-1-foundry' && 'LAB 1'}
-                    {lab.id === 'lab-2-med-pmox' && 'LAB 2'}
-                    {lab.id === 'lab-3-gbs-p4' && 'LAB 3'}
+                    {lab.id === 'lab-2-pve-site-b' && 'LAB 2'}
+                    {lab.id === 'lab-3-pve-site-a' && 'LAB 3'}
                     {lab.id === 'lab-4-arbiter' && 'LAB 4'}
                   </text>
 

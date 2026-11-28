@@ -1,7 +1,7 @@
 {
   "name": "podmesh-docs",
-  "version": "2.4.1",
-  "description": "PodMesh Documentation & Interactive 2D/3D Fractal Cathedral Didactic Showcase (v2.4.1)",
+  "version": "2.5.3",
+  "description": "PodMesh Documentation & Interactive 2D/3D Fractal Cathedral Didactic Showcase (v2.5.2)",
   "private": false,
   "type": "module",
   "engines": {

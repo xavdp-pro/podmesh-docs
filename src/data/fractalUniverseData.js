@@ -86,7 +86,7 @@ export const INITIAL_FRACTAL_ROOT = {
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
-              replicationNodes: ['node-p4-3100', 'node-med-9201', 'node-dr-9400'],
+              replicationNodes: ['node-a-2100', 'node-b-2201', 'node-dr-2400'],
               backupSchedule: 'Toutes les heures (Rétention 30j)',
               lastBackup: 'Il y a 14 min (Snapshot Merkle valide)',
               metrics: {
@@ -157,7 +157,7 @@ export const INITIAL_FRACTAL_ROOT = {
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
-              replicationNodes: ['node-p4-3100', 'node-med-9201'],
+              replicationNodes: ['node-a-2100', 'node-b-2201'],
               backupSchedule: 'Toutes les 6h (Rétention 90j)',
               lastBackup: 'Il y a 42 min',
               metrics: {
@@ -224,7 +224,7 @@ export const INITIAL_FRACTAL_ROOT = {
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
-              replicationNodes: ['node-p4-3100', 'node-med-9201', 'node-dr-9400'],
+              replicationNodes: ['node-a-2100', 'node-b-2201', 'node-dr-2400'],
               backupSchedule: 'Continu Merkle WAL + Quotidien PMBS',
               lastBackup: 'Il y a 6 min',
               metrics: {
@@ -305,7 +305,7 @@ export const INITIAL_FRACTAL_ROOT = {
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
-              replicationNodes: ['node-p4-3100', 'node-med-9201'],
+              replicationNodes: ['node-a-2100', 'node-b-2201'],
               backupSchedule: 'Toutes les 2h (Snapshot Merkle)',
               lastBackup: 'Il y a 22 min',
               metrics: {

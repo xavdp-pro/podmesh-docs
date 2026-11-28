@@ -8,10 +8,10 @@ On **2026-10-28**, at release **v2.4.1**, `podmesh-docs` documents the transitio
 
 On **2026-10-27**, at version **v2.3.0**, `podmesh-docs` was canonically separated under the **SHAPER PHOENIX** architecture from the unified `podmesh-vitrine` / `podmesh-manager` codebase:
 
-- **`xavdp-pro/podmesh-docs` (`DIFFUSION/PUBLIC/podmesh-docs` — Public)**:
+- **`xavdp-pro/podmesh-docs` (`xavdp-pro/podmesh-docs` — Public)**:
   - Serves `TechnicalShowcasePage` as the default root `/` route and `/cathedrale` (`FractalsPage`) as the 2D/3D Fractal Cathedral didactic simulator.
   - Dedicated to public technical documentation, architectural SVG diagrams, SLA validation explanations, and interactive sandbox exploration at `https://podmesh.xavdp.pro`.
-- **`xavdp-pro/podmesh-cockpit` (`DIFFUSION/PRIVATE/podmesh-cockpit` — Private)**:
+- **`xavdp-pro/podmesh-cockpit` (`xavdp-pro/podmesh-cockpit` — Private)**:
   - Serves `CockpitPage` as the primary root `/` route for restricted operator cluster administration.
 
 ## Milestone History

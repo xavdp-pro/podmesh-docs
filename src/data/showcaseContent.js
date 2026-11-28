@@ -15,7 +15,7 @@ export const showcaseContent = {
       btnExplore: 'Explorer l’Architecture',
     },
     metrics: [
-      { label: 'Quorum Multi-Sites', value: '3/3 Ed25519', sub: 'gbs-p4 ⇄ med-pmox' },
+      { label: 'Quorum Multi-Sites', value: '3/3 Ed25519', sub: 'pve-site-a ⇄ pve-site-b' },
       { label: 'Relocalisation à Chaud', value: '42 ms', sub: 'Downtime Btrfs/ZFS' },
       { label: 'Preuve Survie Op 10', value: '1.1 s', sub: 'Sandbox Boot Restore' },
       { label: 'Empreinte RAM MeshFS', value: '< 64 MiB', sub: 'vs 4 GiB+ par OSD Ceph' },
@@ -105,7 +105,7 @@ export const showcaseContent = {
         { step: '03', title: 'Boot & Health Check', text: 'Exécution du kernel, montage racine, vérification MariaDB/PostgreSQL et checks.json en 1.1s.' },
         { step: '04', title: 'Sceau Numérique Ed25519', text: 'Signature cryptographique de la preuve de survie inscrite de manière immuable au ledger.' },
       ],
-      remoteSyncTitle: 'Remote Sync Inter-Sites : gbs-p4 ⇄ med-pmox',
+      remoteSyncTitle: 'Remote Sync Inter-Sites : pve-site-a ⇄ pve-site-b',
       remoteSyncDesc:
         'Synchronisation chiffrée de datastore à datastore entre les deux datacenters de production. En cas de destruction totale du site primaire, le site secondaire dispose d’une copie qualifiée prête au démarrage immédiat.',
       timeMachineTitle: 'Time-Machine CoW (Copy-on-Write)',
@@ -215,7 +215,7 @@ export const showcaseContent = {
       btnExplore: 'Explore Architecture',
     },
     metrics: [
-      { label: 'Multi-Site Quorum', value: '3/3 Ed25519', sub: 'gbs-p4 ⇄ med-pmox' },
+      { label: 'Multi-Site Quorum', value: '3/3 Ed25519', sub: 'pve-site-a ⇄ pve-site-b' },
       { label: 'Live Migration', value: '42 ms', sub: 'Btrfs/ZFS downtime' },
       { label: 'Survival Seal Op 10', value: '1.1 s', sub: 'Sandbox Boot Restore' },
       { label: 'MeshFS RAM Footprint', value: '< 64 MiB', sub: 'vs 4 GiB+ per Ceph OSD' },
@@ -305,7 +305,7 @@ export const showcaseContent = {
         { step: '03', title: 'Boot & Health Check', text: 'Kernel execution, root mount, database integrity validation and checks.json audit in 1.1s.' },
         { step: '04', title: 'Ed25519 Survival Seal', text: 'Cryptographic signature of the survival proof permanently sealed into the ledger.' },
       ],
-      remoteSyncTitle: 'Inter-Site Remote Sync: gbs-p4 ⇄ med-pmox',
+      remoteSyncTitle: 'Inter-Site Remote Sync: pve-site-a ⇄ pve-site-b',
       remoteSyncDesc:
         'Encrypted datastore-to-datastore replication between dual production datacenters. Complete primary site failure yields zero data loss with secondary standby instant boot.',
       timeMachineTitle: 'Time-Machine CoW (Copy-on-Write)',
@@ -415,7 +415,7 @@ export const showcaseContent = {
       btnExplore: 'Explorar Arquitectura',
     },
     metrics: [
-      { label: 'Quórum Multisitio', value: '3/3 Ed25519', sub: 'gbs-p4 ⇄ med-pmox' },
+      { label: 'Quórum Multisitio', value: '3/3 Ed25519', sub: 'pve-site-a ⇄ pve-site-b' },
       { label: 'Migración en Vivo', value: '42 ms', sub: 'Tiempo de inactividad Btrfs/ZFS' },
       { label: 'Sello Supervivencia Op 10', value: '1.1 s', sub: 'Sandbox Boot Restore' },
       { label: 'Huella RAM MeshFS', value: '< 64 MiB', sub: 'vs 4 GiB+ por OSD Ceph' },
@@ -505,7 +505,7 @@ export const showcaseContent = {
         { step: '03', title: 'Boot y Verificación', text: 'Arranque del kernel, montaje raíz, verificación de base de datos y checks.json en 1.1s.' },
         { step: '04', title: 'Sello Digital Ed25519', text: 'Firma criptográfica de la prueba de supervivencia registrada de forma inmutable en el ledger.' },
       ],
-      remoteSyncTitle: 'Sincronización Remota Intersitio: gbs-p4 ⇄ med-pmox',
+      remoteSyncTitle: 'Sincronización Remota Intersitio: pve-site-a ⇄ pve-site-b',
       remoteSyncDesc:
         'Replicación cifrada entre datastores de centros de datos de producción. La pérdida total del sitio primario permite la recuperación inmediata en el sitio de respaldo.',
       timeMachineTitle: 'Time-Machine CoW (Copy-on-Write)',
@@ -615,13 +615,13 @@ export const cliSnippets = {
     },
     {
       title: 'Relocalisation à chaud en 42ms (Live Migration)',
-      cmd: 'podmesh migrate univ-demo-saas-prod --target=med-pmox-node3199 --verify-btrfs',
+      cmd: 'podmesh migrate univ-demo-saas-prod --target=pve-site-b-node3199 --verify-btrfs',
       desc: 'Transfère l’univers vers le nœud cible sans interruption de trafic ni perte de session.',
     },
     {
       title: 'Vérifier l’état du Quorum Ed25519',
       cmd: 'podmesh quorum status --deep',
-      desc: 'Contrôle la validation cryptographique 3/3 entre les deux sites gbs-p4 et med-pmox.',
+      desc: 'Contrôle la validation cryptographique 3/3 entre les deux sites pve-site-a et pve-site-b.',
     },
     {
       title: 'Déployer un univers client avec isolation userns',
@@ -659,7 +659,7 @@ export const cliSnippets = {
     },
     {
       title: 'Joindre un nœud au cluster MeshFS (avec ou sans PodMesh)',
-      cmd: 'meshfs cluster join --peer=10.10.10.250:9870 --token=mfs_tok_84f9a2e',
+      cmd: 'meshfs cluster join --peer=198.51.100.250:9870 --token=mfs_tok_84f9a2e',
       desc: 'Synchronise immédiatement l’arbre de Merkle et active la réplication élastique.',
     },
     {

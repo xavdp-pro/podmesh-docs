@@ -33,8 +33,8 @@ export default function FractalTree({
   const [expandedNodes, setExpandedNodes] = useState({
     guichet: true,
     'lab-1-foundry': true,
-    'lab-2-med-pmox': true,
-    'lab-3-gbs-p4': true,
+    'lab-2-pve-site-b': true,
+    'lab-3-pve-site-a': true,
     'lab-4-arbiter': false,
     'espace-vox-clinic': true,
     'espace-saas-boutiques': true,

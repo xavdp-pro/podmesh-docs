@@ -522,7 +522,7 @@ export default function PmbsShowcasePage() {
               Connecté au Cluster Proxmox VE & Stockage MeshFS
             </h2>
             <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Dans notre qualification réelle sur le cluster à 2 nœuds (<code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-cluster-a</code> et <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-cluster-b</code>), PMBS a opéré directement sur le point de montage partagé <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">/mnt/pve/shared-meshfs</code> :
+              Dans notre qualification réelle sur le cluster à 2 nœuds (<code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-node-a</code> et <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-node-b</code>), PMBS a opéré directement sur le point de montage partagé <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">/mnt/pve/shared-meshfs</code> :
             </p>
             <ul className="space-y-2 text-xs text-stone-700 dark:text-stone-300 font-mono">
               <li className="flex items-center gap-2">

@@ -1,7 +1,7 @@
 /**
  * Interconnected Clusters & Redundant Multi-WireGuard Mesh Topology
  * Realizes the GBSINFO dual-hub architecture eliminating single points of failure (Anti-SPOF):
- * - Primary Hub: Hub Alpha (Roubaix / OVH DC) - wg-primary (UDP 51820)
+ * - Primary Hub: Hub Alpha (Site-B / OVH DC) - wg-primary (UDP 51820)
  * - Secondary Hub: Hub Beta (Local / Starlink / SDM Backup) - wg-secondary (UDP 51821)
  * - Automatic Failover RTT: < 800ms
  * - Fail-Closed Invariant: Dual ingress paths without route collision (Strict Policy Routing fwmark).
@@ -14,25 +14,25 @@ export const MULTI_CLUSTER_INFRA = {
   clusters: [
     {
       id: 'cluster-alpha',
-      name: 'Cluster Alpha (Production Datacenter Roubaix)',
-      region: 'Roubaix (OVH Cloud)',
+      name: 'Cluster Alpha (Production Datacenter Site-B)',
+      region: 'Site-B (OVH Cloud)',
       role: 'Master Raft Leader & Primary WAN Hub',
       primaryEndpoint: '198.51.100.10:51820',
       secondaryEndpoint: '198.51.100.11:51821',
-      virtualIpRange: '10.87.78.0/24',
+      virtualIpRange: '203.0.113.0/24',
       status: 'PRIMARY_ACTIVE',
       health: 100,
       nodesCount: 3,
       rttMs: 17.6,
       lossPct: 0.0,
       interfaces: [
-        { name: 'wg-primary', ip: '10.87.78.1', status: 'ACTIVE', state: 'ONLINE', trafficMb: 4210 },
-        { name: 'wg-secondary', ip: '10.87.79.1', status: 'STANDBY_HOT', state: 'ONLINE', trafficMb: 340 },
+        { name: 'wg-primary', ip: '203.0.113.1', status: 'ACTIVE', state: 'ONLINE', trafficMb: 4210 },
+        { name: 'wg-secondary', ip: '10.200.1.1', status: 'STANDBY_HOT', state: 'ONLINE', trafficMb: 340 },
       ],
       nodes: [
-        { id: 'node-alpha-1', name: 'alpha-master-1', host: 'gbs-p4', role: 'Raft Leader', cpu: 18.2, ram: 42.1 },
-        { id: 'node-alpha-2', name: 'alpha-worker-2', host: 'gbs-p4', role: 'MeshFS Store', cpu: 14.5, ram: 38.0 },
-        { id: 'node-alpha-3', name: 'alpha-arbiter', host: 'arbiter-node99', role: 'Quorum Witness', cpu: 4.1, ram: 18.9 },
+        { id: 'node-alpha-1', name: 'alpha-master-1', host: 'pve-site-a', role: 'Raft Leader', cpu: 18.2, ram: 42.1 },
+        { id: 'node-alpha-2', name: 'alpha-worker-2', host: 'pve-site-a', role: 'MeshFS Store', cpu: 14.5, ram: 38.0 },
+        { id: 'node-alpha-3', name: 'alpha-arbiter', host: 'arbiter-witness-01', role: 'Quorum Witness', cpu: 4.1, ram: 18.9 },
       ],
     },
     {
@@ -42,19 +42,19 @@ export const MULTI_CLUSTER_INFRA = {
       role: 'Secondary Failover Mirror & Standby Hub',
       primaryEndpoint: '203.0.113.20:51820',
       secondaryEndpoint: '203.0.113.21:51821',
-      virtualIpRange: '10.87.78.0/24',
+      virtualIpRange: '203.0.113.0/24',
       status: 'SECONDARY_HOT_STANDBY',
       health: 100,
       nodesCount: 2,
       rttMs: 18.4,
       lossPct: 0.0,
       interfaces: [
-        { name: 'wg-primary', ip: '10.87.78.2', status: 'ACTIVE', state: 'ONLINE', trafficMb: 3980 },
-        { name: 'wg-secondary', ip: '10.87.79.2', status: 'STANDBY_HOT', state: 'ONLINE', trafficMb: 310 },
+        { name: 'wg-primary', ip: '203.0.113.2', status: 'ACTIVE', state: 'ONLINE', trafficMb: 3980 },
+        { name: 'wg-secondary', ip: '10.200.1.2', status: 'STANDBY_HOT', state: 'ONLINE', trafficMb: 310 },
       ],
       nodes: [
-        { id: 'node-beta-1', name: 'beta-foundry-1', host: 'zaza-desktop', role: 'PMBS Hub', cpu: 22.0, ram: 48.5 },
-        { id: 'node-beta-2', name: 'beta-store-2', host: 'med-pmox', role: 'Merkle Slave', cpu: 19.4, ram: 41.2 },
+        { id: 'node-beta-1', name: 'beta-foundry-1', host: 'foundry-workstation-1', role: 'PMBS Hub', cpu: 22.0, ram: 48.5 },
+        { id: 'node-beta-2', name: 'beta-store-2', host: 'pve-site-b', role: 'Merkle Slave', cpu: 19.4, ram: 41.2 },
       ],
     },
     {
@@ -64,15 +64,15 @@ export const MULTI_CLUSTER_INFRA = {
       role: 'Disaster Recovery Cold Storage & Local Kiosk',
       primaryEndpoint: '203.0.113.30:51820',
       secondaryEndpoint: '203.0.113.31:51821',
-      virtualIpRange: '10.87.78.0/24',
+      virtualIpRange: '203.0.113.0/24',
       status: 'REPLICATED_EDGE',
       health: 100,
       nodesCount: 1,
       rttMs: 24.1,
       lossPct: 0.0,
       interfaces: [
-        { name: 'wg-primary', ip: '10.87.78.3', status: 'ACTIVE', state: 'ONLINE', trafficMb: 890 },
-        { name: 'wg-secondary', ip: '10.87.79.3', status: 'STANDBY_HOT', state: 'ONLINE', trafficMb: 110 },
+        { name: 'wg-primary', ip: '203.0.113.3', status: 'ACTIVE', state: 'ONLINE', trafficMb: 890 },
+        { name: 'wg-secondary', ip: '10.200.1.3', status: 'STANDBY_HOT', state: 'ONLINE', trafficMb: 110 },
       ],
       nodes: [
         { id: 'node-gamma-1', name: 'gamma-dr-1', host: 'dr-node100', role: 'Snapshot Invariance', cpu: 8.9, ram: 28.4 },

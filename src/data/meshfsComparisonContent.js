@@ -292,7 +292,7 @@ export const meshfsComparisonContent = {
           human:
             'MinIO est un excellent serveur S3, mais il ne déduplique pas vos doublons et ne peut pas servir de disque pour vos machines virtuelles Proxmox ou vos conteneurs Podman. Avec MeshFS-S3, 10 copies d’un gros fichier ne prennent la place que d’une seule.',
           geek:
-            'Sur notre qualification Stage 12 (`10.10.10.210`), `podmesh-meshfs-s3` atteint immédiatement un ratio de déduplication mesuré de `2.33x` sur `/metrics`, applique les quotas stricts (`HTTP 507 QuotaExceeded`), le verrouillage WORM (`Object Lock`), le Multipart Upload en $\\mathcal{O}(1)$ par concaténation de listes de hashes (zéro recopie disque !), et le GC universel.',
+            'Sur notre qualification Stage 12 (`198.51.100.210`), `podmesh-meshfs-s3` atteint immédiatement un ratio de déduplication mesuré de `2.33x` sur `/metrics`, applique les quotas stricts (`HTTP 507 QuotaExceeded`), le verrouillage WORM (`Object Lock`), le Multipart Upload en $\\mathcal{O}(1)$ par concaténation de listes de hashes (zéro recopie disque !), et le GC universel.',
           agent:
             'INVARIANT [MINIO-VS-MESHFS-S3]: MinIO CompleteMultipartUpload is O(N) disk I/O with zero cross-object deduplication. MeshFS-S3 CompleteMultipartUpload is O(1) manifest seal with global 4 MiB BLAKE3 deduplication.',
         },
@@ -702,7 +702,7 @@ export const meshfsComparisonContent = {
           human:
             'MinIO is a fast S3 server, but it never deduplicates identical files and cannot power your Proxmox VMs or Podman volumes. With MeshFS-S3, 10 copies of a large file only consume the space of one.',
           geek:
-            'In Stage 12 qualification (`10.10.10.210`), `podmesh-meshfs-s3` delivered a verified `2.33x` deduplication ratio on `/metrics`, strict bucket quotas (`HTTP 507 QuotaExceeded`), WORM Object Lock, O(1) Multipart Upload via hash-list sealing (zero disk copy!), and universal CAS GC.',
+            'In Stage 12 qualification (`198.51.100.210`), `podmesh-meshfs-s3` delivered a verified `2.33x` deduplication ratio on `/metrics`, strict bucket quotas (`HTTP 507 QuotaExceeded`), WORM Object Lock, O(1) Multipart Upload via hash-list sealing (zero disk copy!), and universal CAS GC.',
           agent:
             'INVARIANT [MINIO-VS-MESHFS-S3]: MinIO CompleteMultipartUpload is O(N) disk I/O with zero cross-object deduplication. MeshFS-S3 CompleteMultipartUpload is O(1) manifest seal with global 4 MiB BLAKE3 deduplication.',
         },
@@ -1112,7 +1112,7 @@ export const meshfsComparisonContent = {
           human:
             'MinIO es un gran servidor S3, pero no deduplica archivos repetidos ni puede alimentar tus máquinas virtuales Proxmox o contenedores Podman. Con MeshFS-S3, 10 copias de un archivo grande solo ocupan el espacio de una.',
           geek:
-            'En la calificación Stage 12 (`10.10.10.210`), `podmesh-meshfs-s3` alcanzó un ratio de deduplicación de `2.33x` en `/metrics`, cuotas estrictas (`HTTP 507 QuotaExceeded`), bloqueo WORM, Multipart Upload en O(1) sin recopia en disco, y GC universal.',
+            'En la calificación Stage 12 (`198.51.100.210`), `podmesh-meshfs-s3` alcanzó un ratio de deduplicación de `2.33x` en `/metrics`, cuotas estrictas (`HTTP 507 QuotaExceeded`), bloqueo WORM, Multipart Upload en O(1) sin recopia en disco, y GC universal.',
           agent:
             'INVARIANT [MINIO-VS-MESHFS-S3]: MinIO CompleteMultipartUpload is O(N) disk I/O with zero cross-object deduplication. MeshFS-S3 CompleteMultipartUpload is O(1) manifest seal with global 4 MiB BLAKE3 deduplication.',
         },

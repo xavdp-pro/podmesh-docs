@@ -49,7 +49,7 @@ export default function CockpitPage() {
   const [labs, setLabs] = useState(INITIAL_LABS)
   const [links, setLinks] = useState(INITIAL_WIREGUARD_LINKS)
   const [spaces, setSpaces] = useState(INITIAL_SPACES)
-  const [selectedLabId, setSelectedLabId] = useState('lab-3-gbs-p4')
+  const [selectedLabId, setSelectedLabId] = useState('lab-3-pve-site-a')
   const [activeView, setActiveView] = useState('proxmox') // 'proxmox' par défaut pour les humains habitués à Proxmox !
   const [fractalDim, setFractalDim] = useState('3d') // '3d' ou '2d'
   const [selectedFractalNode, setSelectedFractalNode] = useState({
@@ -68,7 +68,7 @@ export default function CockpitPage() {
       id: 'init-1',
       timestamp: new Date(Date.now() - 14000).toISOString(),
       category: 'quorum',
-      source: 'arbiter-node99',
+      source: 'arbiter-witness-01',
       message: 'Quorum 3/4 validé. STONITH armé, aucun incident split-brain.',
     },
     {
@@ -82,14 +82,14 @@ export default function CockpitPage() {
       id: 'init-3',
       timestamp: new Date(Date.now() - 6000).toISOString(),
       category: 'heartbeat',
-      source: 'gbs-p4',
+      source: 'pve-site-a',
       message: 'Pulsation PURRING (CPU: 28.5%, RAM: 41.2%, IOPS: 4320).',
     },
     {
       id: 'init-4',
       timestamp: new Date(Date.now() - 2000).toISOString(),
       category: 'pmbs',
-      source: 'med-pmox',
+      source: 'pve-site-b',
       message: 'Snapshot atomique Merkle vérifié : zéro dérive POSIX confirmée.',
     },
   ])
