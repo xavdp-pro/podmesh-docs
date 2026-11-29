@@ -1,8 +1,8 @@
-# PodMesh Documentation & Interactive 2D/3D Fractal Cathedral Showcase (`podmesh-docs` v2.5.3)
+# PodMesh Documentation & Interactive 2D/3D Fractal Cathedral Showcase (`podmesh-docs` v2.5.6)
 
 **Official Public Documentation Portal & Didactic Simulator (`https://podmesh.xavdp.pro`)**
 
-`podmesh-docs` is the public documentation and interactive architectural showcase for **PodMesh** (the sovereign distributed container, Btrfs `@spaces`, and MeshFS orchestration engine). Transitioning from the experimental v2.5.3 demonstrator, **v2.5.3** showcases the universal multi-platform architecture (Proxmox VE + TrueNAS + Synology + Windows + Podman), FastCDC / BLAKE3 atomic chunk ingestion, and WireGuard Dual-Hub resilience without SPOF.
+`podmesh-docs` is the public documentation and interactive architectural showcase for **PodMesh** (the sovereign distributed container, Btrfs `@spaces`, and MeshFS orchestration engine). Transitioning from the experimental v2.5.3 demonstrator, **v2.5.6** showcases the universal multi-platform architecture (Proxmox VE + TrueNAS + Synology + Windows + Podman), FastCDC / BLAKE3 atomic chunk ingestion, and WireGuard Dual-Hub resilience without SPOF.
 
 ---
 
@@ -53,4 +53,16 @@ npm start
 - **[LINEAGE.md](LINEAGE.md)** — Evolution and v2.5.3 SHAPER PHOENIX separation record.
 - **[AGENTS.md](AGENTS.md)** — Collaboration rules for AI agents.
 - **[DEDICATION.md](DEDICATION.md)** — Dedication by Xavier de Poorter.
-- **[LICENSE](LICENSE)** — Apache License 2.0.
+- **[LICENSE](LICENSE)** — GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`).
+
+## Work with Xavier de Poorter
+
+I design and build infrastructure, custom applications and SaaS products. If you’re starting a project or need help with an existing system, email me directly at [xavier@xavdp.pro](mailto:xavier@xavdp.pro). A few lines about what you want to build or improve are enough. [Explore my work](https://xavdp.pro/).
+
+---
+
+## Support
+
+If you find this project useful and would like to support its development, you can buy me a coffee:
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/xavdp)
