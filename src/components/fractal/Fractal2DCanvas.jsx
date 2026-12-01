@@ -59,7 +59,7 @@ export default function Fractal2DCanvas({
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-fg-muted font-medium mr-1">Filtrer strate :</span>
           {[
-            { id: 'all', label: 'Tout l’Arbre' },
+            { id: 'all', label: 'Full Tree' },
             { id: 'governors', label: 'Gouverneurs' },
             { id: 'makers', label: 'Makers (Pull)' },
             { id: 'saas', label: 'SaaS Clusters' },
@@ -142,7 +142,7 @@ export default function Fractal2DCanvas({
 
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <span className="text-fg-muted">CPU: <b className="text-fg">{rootGov.metrics.cpuUsage}%</b></span>
-                    <span className="text-fg-muted">RAM: <b className="text-fg">{rootGov.metrics.ramUsageMb} Mo</b></span>
+                    <span className="text-fg-muted">RAM: <b className="text-fg">{rootGov.metrics.ramUsageMb} MB</b></span>
                     <span className="rounded bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-400">
                       {rootGov.status}
                     </span>
@@ -154,7 +154,7 @@ export default function Fractal2DCanvas({
                   <div className="mt-4 pt-3 border-t border-blue-500/20">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
-                        <Zap size={13} /> Makers au service du Gouverneur ({rootGov.makers?.length})
+                        <Zap size={13} /> Makers serving Governor ({rootGov.makers?.length})
                       </span>
                       <span className="text-[10px] text-fg-muted font-mono">Continuous outbound PULL loop with zero TCP listeners</span>
                     </div>
@@ -304,11 +304,11 @@ export default function Fractal2DCanvas({
                                         </div>
                                         <div className="rounded-lg bg-surface p-2 border border-line">
                                           <span className="text-[10px] text-fg-muted block">RAM</span>
-                                          <span className="font-mono font-bold text-fg">{space.metrics.ramUsageMb} / {space.metrics.ramQuotaMb} Mo</span>
+                                          <span className="font-mono font-bold text-fg">{space.metrics.ramUsageMb} / {space.metrics.ramQuotaMb} MB</span>
                                         </div>
                                         <div className="rounded-lg bg-surface p-2 border border-line">
                                           <span className="text-[10px] text-fg-muted block">CAS Storage</span>
-                                          <span className="font-mono font-bold text-fg">{(space.metrics.diskUsageMb / 1024).toFixed(1)} / {(space.metrics.diskQuotaMb / 1024).toFixed(0)} Go</span>
+                                          <span className="font-mono font-bold text-fg">{(space.metrics.diskUsageMb / 1024).toFixed(1)} / {(space.metrics.diskQuotaMb / 1024).toFixed(0)} GB</span>
                                         </div>
                                       </div>
 

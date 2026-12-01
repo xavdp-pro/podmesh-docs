@@ -111,7 +111,7 @@ export default function FractalsPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-black tracking-tight text-fg">
-                  Arbre Fractal Souverain (2D / 3D)
+                  Sovereign Fractal Tree (2D / 3D)
                 </h1>
                 <span className="rounded-full bg-accent/10 border border-accent/30 px-2.5 py-0.5 text-xs font-bold text-accent">
                   Hardware-Agnostic Topology

@@ -1,25 +1,25 @@
 /**
  * PodMesh Sovereign Fractal Tree Data
  * Pure logical architecture independent of physical nodes:
- * Root -> Guichet -> Sovereign Governors -> Makers (Pull Agents) -> SaaS Governors ->
+ * Root -> Gateway -> Sovereign Governors -> Makers (Pull Agents) -> SaaS Governors ->
  * Client Spaces (Vox Clinic, Boutiques WooCommerce, CRM Rep, HDS Health, etc.) ->
  * Stratum 3 Stem Cells (Web UI, API, Private DB on socket, CAS MeshFS, Watchdog)
  */
 
 export const INITIAL_FRACTAL_ROOT = {
   id: 'root-sovereign',
-  name: 'Racine Souveraine PodMesh (Shaper OS v1.15)',
+  name: 'PodMesh Sovereign Root (Shaper OS v1.15)',
   kind: 'Root Governance Authority',
   status: 'PURRING',
   version: '1.15.4-p10',
   contract: 'Govern by Writing (Strict Invariance)',
   totalSpacesCount: 1420, // Scales elastically to 1,000+ isolated spaces
-  activeReplicationQuorum: '3/4 Consensus OpenRaft',
+  activeReplicationQuorum: '3/4 OpenRaft Consensus',
   meshfsIntegrity: '100% Bit-for-Bit Merkle CAS',
   governors: [
     {
       id: 'gov-master-root',
-      name: 'Gouverneur Racine (Flotte & Juridictions)',
+      name: 'Root Governor (Fleet & Jurisdictions)',
       kind: 'Governor Sovereign',
       role: 'Root Authority, Maintains the Master Ledger',
       status: 'PURRING',
@@ -55,14 +55,14 @@ export const INITIAL_FRACTAL_ROOT = {
         {
           id: 'maker-teleport',
           name: 'Teleportation Maker (RAM-to-RAM ZSTD Pipeline)',
-          role: 'Orchestre les bascules sans perte en < 1.6s',
+          role: 'Orchestrates lossless failovers in < 1.6s',
           status: 'STANDBY',
           lastCycle: '1.6s',
           dispatchedTasks: 421,
         },
         {
           id: 'maker-pmbs-vault',
-          name: 'Maker PMBS Archiviste (Merkle CAS)',
+          name: 'PMBS Archivist Maker (Merkle CAS)',
           role: '4 MiB chunk deduplication and immutable WORM retention',
           status: 'ACTIVE_PULL',
           lastCycle: '2.4s',
@@ -72,23 +72,23 @@ export const INITIAL_FRACTAL_ROOT = {
       saasGovernors: [
         {
           id: 'gov-saas-ecommerce',
-          name: 'Gouverneur SaaS Boutiques & E-Commerce',
+          name: 'E-Commerce & Storefront SaaS Governor',
           kind: 'SaaS Cluster Governor',
-          category: 'Vente en Ligne & Multi-Boutiques',
+          category: 'Online Retail & Multi-Storefront',
           status: 'PURRING',
           managedSpacesCount: 480,
           activeSpacesList: [
             {
               id: 'space-boutique-fleuriste',
               name: 'La Paix Florist Storefront Space',
-              clientName: 'Mme. Dupont Fleurs',
+              clientName: 'Dupont Floral Studio',
               category: 'Local Retail Commerce',
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
               replicationNodes: ['node-a-2100', 'node-b-2201', 'node-dr-2400'],
               backupSchedule: 'Hourly (30-day retention)',
-              lastBackup: 'Il y a 14 min (Snapshot Merkle valide)',
+              lastBackup: '14 min ago (Valid Merkle Snapshot)',
               metrics: {
                 cpuUsage: 18.4,
                 ramUsageMb: 840,
@@ -102,7 +102,7 @@ export const INITIAL_FRACTAL_ROOT = {
               cells: [
                 {
                   id: 'cell-shop-web',
-                  name: 'Frontend Boutique & PWA',
+                  name: 'Storefront Frontend & PWA',
                   role: 'Web Delivery Nginx/React',
                   kind: 'Stem Web UI',
                   status: 'UP',
@@ -114,7 +114,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-shop-manager',
-                  name: 'Cockpit Manager Boutique',
+                  name: 'Storefront Manager Cockpit',
                   role: 'Merchant storefront & catalog UI',
                   kind: 'Shop Manager GUI',
                   status: 'UP',
@@ -138,7 +138,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-shop-cas',
-                  name: 'Volume MeshFS Photos & Factures',
+                  name: 'MeshFS Photos & Invoices Volume',
                   role: '4 MiB deduplicated CAS storage',
                   kind: 'MeshFS CAS Storage',
                   status: 'UP',
@@ -152,14 +152,14 @@ export const INITIAL_FRACTAL_ROOT = {
             {
               id: 'space-boutique-artisan',
               name: 'Golden Leather Workshop Space',
-              clientName: 'Atelier Cuir & Maroquinerie',
-              category: 'Artisanat d’Art',
+              clientName: 'Golden Leather Studio',
+              category: 'Fine Craftsmanship',
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
               replicationNodes: ['node-a-2100', 'node-b-2201'],
               backupSchedule: 'Every 6h (90-day retention)',
-              lastBackup: 'Il y a 42 min',
+              lastBackup: '42 min ago',
               metrics: {
                 cpuUsage: 9.2,
                 ramUsageMb: 620,
@@ -173,8 +173,8 @@ export const INITIAL_FRACTAL_ROOT = {
               cells: [
                 {
                   id: 'cell-cuir-web',
-                  name: 'Boutique WordPress / WooCommerce',
-                  role: 'Site vitrine & checkout',
+                  name: 'WordPress / WooCommerce Storefront',
+                  role: 'Storefront & checkout',
                   kind: 'Stem Web UI',
                   status: 'UP',
                   ramMb: 240,
@@ -184,8 +184,8 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-cuir-db',
-                  name: 'MariaDB 11.4 UDS Cuir',
-                  role: 'Base commandes',
+                  name: 'MariaDB 11.4 UDS Leather',
+                  role: 'Orders database',
                   kind: 'Private Socket DB',
                   status: 'UP',
                   ramMb: 280,
@@ -195,7 +195,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-cuir-cas',
-                  name: 'MeshFS Assets Cuir',
+                  name: 'MeshFS Media Assets',
                   role: 'High-resolution media assets',
                   kind: 'MeshFS CAS Storage',
                   status: 'UP',
@@ -225,8 +225,8 @@ export const INITIAL_FRACTAL_ROOT = {
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
               replicationNodes: ['node-a-2100', 'node-b-2201', 'node-dr-2400'],
-              backupSchedule: 'Continu Merkle WAL + Quotidien PMBS',
-              lastBackup: 'Il y a 6 min',
+              backupSchedule: 'Continuous Merkle WAL + Daily PMBS',
+              lastBackup: '6 min ago',
               metrics: {
                 cpuUsage: 24.1,
                 ramUsageMb: 1680,
@@ -252,7 +252,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-vox-aizuchi',
-                  name: 'Aizuchi IA Vocale v3',
+                  name: 'Aizuchi Voice AI v3',
                   role: 'Real-time VAD, STT & TTS synthesis',
                   kind: 'Realtime Neural Engine',
                   status: 'UP',
@@ -265,7 +265,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 {
                   id: 'cell-vox-cockpit',
                   name: 'Vox Operator Cockpit UI',
-                  role: 'Tableau de bord appels & journal',
+                  role: 'Live call dashboard & CDR log',
                   kind: 'Helm / Cockpit UI',
                   status: 'UP',
                   ramMb: 240,
@@ -276,8 +276,8 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-vox-db',
-                  name: 'MariaDB 11.4 Private UDS (Appels & CDR)',
-                  role: 'Ledger d’appels et consentements',
+                  name: 'MariaDB 11.4 Private UDS (Calls & CDR)',
+                  role: 'Call & consent ledger',
                   kind: 'Private Socket DB',
                   status: 'UP',
                   ramMb: 400,
@@ -291,23 +291,23 @@ export const INITIAL_FRACTAL_ROOT = {
         },
         {
           id: 'gov-saas-crm',
-          name: 'Gouverneur SaaS CRM & Relation Client',
+          name: 'CRM & Customer Relations SaaS Governor',
           kind: 'SaaS Cluster Governor',
-          category: 'CRM-Rep & Pipeline Commercial',
+          category: 'CRM-Rep & Sales Pipeline',
           status: 'PURRING',
           managedSpacesCount: 630,
           activeSpacesList: [
             {
               id: 'space-crm-rep-industries',
               name: 'Apex Solutions CRM-Rep Space',
-              clientName: 'Apex Commercialisation & Distribution',
-              category: 'Pipeline Ventes & Suivi Prospects',
+              clientName: 'Apex Sales & Distribution',
+              category: 'Sales Pipeline & Lead Tracking',
               status: 'PURRING',
               slaTeleport: '1.6s',
               replicationStatus: 'ACTIVE',
               replicationNodes: ['node-a-2100', 'node-b-2201'],
               backupSchedule: 'Every 2h (Merkle Snapshot)',
-              lastBackup: 'Il y a 22 min',
+              lastBackup: '22 min ago',
               metrics: {
                 cpuUsage: 14.5,
                 ramUsageMb: 1120,
@@ -322,7 +322,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 {
                   id: 'cell-crm-ui',
                   name: 'Cockpit CRM-Rep Frontend',
-                  role: 'Interface agents commerciaux & mobile',
+                  role: 'Sales rep & mobile UI',
                   kind: 'Stem Web UI',
                   status: 'UP',
                   ramMb: 280,
@@ -333,8 +333,8 @@ export const INITIAL_FRACTAL_ROOT = {
                 },
                 {
                   id: 'cell-crm-engine',
-                  name: 'Moteur Workflows & Automatisations',
-                  role: 'Scoring leads & rappels automatiques',
+                  name: 'Workflow & Automation Engine',
+                  role: 'Lead scoring & automated follow-ups',
                   kind: 'Core Worker Logic',
                   status: 'UP',
                   ramMb: 360,
@@ -345,7 +345,7 @@ export const INITIAL_FRACTAL_ROOT = {
                 {
                   id: 'cell-crm-db',
                   name: 'MariaDB 11.4 Private UDS (CRM Ledger)',
-                  role: 'Fiches clients, contrats & devis',
+                  role: 'Customer records, contracts & quotes',
                   kind: 'Private Socket DB',
                   status: 'UP',
                   ramMb: 480,

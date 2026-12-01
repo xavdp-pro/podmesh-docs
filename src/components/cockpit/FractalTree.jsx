@@ -73,10 +73,10 @@ export default function FractalTree({
               <Layers size={18} />
             </div>
             <h2 className="text-lg font-black tracking-tight text-fg">
-              Arbre Fractal Vivant
+              Live Fractal Tree
             </h2>
             <span className="rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs font-bold text-fg-muted">
-              Guichet ➔ Ateliers ➔ Espaces ➔ Services
+              Gateway ➔ Workshops ➔ Spaces ➔ Services
             </span>
           </div>
           <p className="mt-1 text-xs text-fg-muted">

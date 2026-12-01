@@ -37,14 +37,14 @@ const ITEMS_REGISTRY = {
     metrics: {
       cpu: '24.2 %',
       cpuBar: 24,
-      ram: '38.4 Go / 75.0 Go',
+      ram: '38.4 GB / 75.0 GB',
       ramBar: 51,
-      disk: '184 Go / 1.0 To NVMe',
+      disk: '184 GB / 1.0 TB NVMe',
       diskBar: 18,
-      lease: 'Quorum 3/4 Valide (0 Split-Brain)',
+      lease: 'Valid 3/4 Quorum (0 Split-Brain)',
     },
     services: [
-      { name: 'Guichet Souverain SaaS', type: 'API Gouverneur Raft', status: 'RUNNING', port: 'Unix Socket + 7443', logs: 'Cycle 340 · 0 err' },
+      { name: 'Sovereign SaaS Gateway', type: 'Raft Governor API', status: 'RUNNING', port: 'Unix Socket + 7443', logs: 'Cycle 340 · 0 err' },
       { name: 'Arbiter Fencing STONITH', type: 'CT 1404 Daemon', status: 'RUNNING', port: '198.51.100.204:5000', logs: 'Heartbeat 1000ms OK' },
       { name: 'MeshFS Distributed CAS', type: 'Rust Tokio Daemon', status: 'RUNNING', port: '198.51.100.156:7443', logs: '35,736 chunks · 449ms max' },
       { name: 'Inter-Cluster WireGuard Bridge', type: 'ChaCha20-Poly1305', status: 'ACTIVE', port: '198.51.100.0/24', logs: 'RTT 17.68 ms (WAN)' },
@@ -77,13 +77,13 @@ const ITEMS_REGISTRY = {
     type: 'host',
     status: 'ONLINE',
     subTitle: 'Hyperviseur Physique Principal · Noyau Linux 6.8 Proxmox VE 8.2',
-    specs: '20 vCPUs (Intel Xeon) · 43 Go RAM · NVMe 1 To · LAN 198.51.100.42 / 203.0.113.50',
+    specs: '20 vCPUs (Intel Xeon) · 43 GB RAM · NVMe 1 TB · LAN 198.51.100.42 / 203.0.113.50',
     metrics: {
       cpu: '18.4 %',
       cpuBar: 18,
-      ram: '19.2 Go / 43.0 Go',
+      ram: '19.2 GB / 43.0 GB',
       ramBar: 44,
-      disk: '92 Go / 500 Go NVMe',
+      disk: '92 GB / 500 GB NVMe',
       diskBar: 18,
       lease: 'Primary Local Host (Lab 3 & 4)',
     },
@@ -104,7 +104,7 @@ const ITEMS_REGISTRY = {
       dedupRatio: '3.9x',
       merkleRoot: 'sha256:7a4c90d81234ef...local',
       posixIntegrity: '100% Conforme',
-      retention: 'Cache local NVMe 120 Go',
+      retention: '120 GB Local NVMe Cache',
     },
     wireguard: {
       endpoint: '198.51.100.42 (Local) ➔ 198.51.100.1 (pve-site-b)',
@@ -124,15 +124,15 @@ const ITEMS_REGISTRY = {
     metrics: {
       cpu: '12.1 %',
       cpuBar: 12,
-      ram: '14.8 Go / 32.0 Go',
+      ram: '14.8 GB / 32.0 GB',
       ramBar: 46,
-      disk: '240 Go / 2.0 To SAS/NVMe',
+      disk: '240 GB / 2.0 TB SAS/NVMe',
       diskBar: 12,
       lease: 'Remote Replica Host (Lab 2)',
     },
     services: [
       { name: 'VM 1100 (Node A CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.156', logs: 'CAS Master · MariaDB 39 tables' },
-      { name: 'VM 1101 (Node B CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.157', logs: 'Miroir Synchrone Merkle' },
+      { name: 'VM 1101 (Node B CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.157', logs: 'Synchronous Merkle Mirror' },
       { name: 'VM 1102 (Node C CAS)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.158', logs: 'Quorum Witness Node' },
     ],
     logs: [
@@ -158,19 +158,19 @@ const ITEMS_REGISTRY = {
 
   'vm-2200': {
     id: 'vm-2200',
-    name: 'VM 1200 (Node A - Atelier Actif)',
+    name: 'VM 1200 (Node A - Active Workshop)',
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Fractal Maker Workshop · Autonomous PULL Executor',
-    specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.200',
+    specs: '4 vCPUs · 8 GB RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.200',
     metrics: {
       cpu: '2.4 %',
       cpuBar: 12,
-      ram: '1.2 Go / 8.0 Go',
+      ram: '1.2 GB / 8.0 GB',
       ramBar: 15,
-      disk: '12.4 Go / 50 Go Btrfs',
+      disk: '12.4 GB / 50 GB Btrfs',
       diskBar: 24,
-      lease: 'Epoch 4 (Bail Actif - Single Writer)',
+      lease: 'Epoch 4 (Active Lease - Single Writer)',
     },
     services: [
       { name: 'Space 101 (espace-dupont)', type: 'Full Fractal Space', status: 'RUNNING', port: 'Internal Socket', logs: 'Voice + CRM + Helm' },
@@ -178,7 +178,7 @@ const ITEMS_REGISTRY = {
       { name: 'Podman Runtime Rootless', type: 'OCI Containers', status: 'RUNNING', port: 'Cgroups v2', logs: '3 active containers' },
     ],
     logs: [
-      '[MAKER] PULL query to Guichet: order for espace-dupont executed in 11.75 s.',
+      '[MAKER] PULL query to Gateway: order for espace-dupont executed in 11.75 s.',
       '[PODMAN] Container univ-wmanager-reference-ctr-voice running under PID 14209.',
       '[PODMAN] Container univ-wmanager-reference-ctr-crm running under PID 14220.',
       '[BTRFS] Snapshot snap-dupont-20261024-2200 created in 42 ms.',
@@ -205,13 +205,13 @@ const ITEMS_REGISTRY = {
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Instant Failover Workshop · Ready for Incoming Teleportation',
-    specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.201',
+    specs: '4 vCPUs · 8 GB RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.201',
     metrics: {
       cpu: '1.1 %',
       cpuBar: 6,
-      ram: '840 Mo / 8.0 Go',
+      ram: '840 MB / 8.0 GB',
       ramBar: 10,
-      disk: '8.2 Go / 50 Go Btrfs',
+      disk: '8.2 GB / 50 GB Btrfs',
       diskBar: 16,
       lease: 'Epoch 4 (Standby Receiver Lease)',
     },
@@ -221,7 +221,7 @@ const ITEMS_REGISTRY = {
       { name: 'Socat Zstd Receiver', type: 'Stream RAM-to-RAM', status: 'READY', port: 'Ephemeral internal port', logs: 'Ready for 1.6 s cutover' },
     ],
     logs: [
-      '[MAKER] Standby loop active. Polling Guichet at 2500ms intervals.',
+      '[MAKER] Standby loop active. Polling Gateway at 2500ms intervals.',
       '[STATE] Btrfs subvolume pre-seeded with baseline layers (zstd-1).',
       '[HELM] espace-boutique healthy. Point-of-sale service active.',
       '[FAILOVER] Ready to acquire Single-Writer Lease in < 500 ms upon signal.',
@@ -251,9 +251,9 @@ const ITEMS_REGISTRY = {
     metrics: {
       cpu: '0.4 %',
       cpuBar: 3,
-      ram: '512 Mo / 8.0 Go',
+      ram: '512 MB / 8.0 GB',
       ramBar: 6,
-      disk: '3.1 Go / 50 Go',
+      disk: '3.1 GB / 50 GB',
       diskBar: 6,
       lease: 'Standby Reserve (Dynamic Quorum)',
     },
@@ -268,7 +268,7 @@ const ITEMS_REGISTRY = {
       '[STATUS] Idle reserve. Ready to receive production workloads on demand.',
     ],
     meshfs: {
-      chunks: 'Canary test 8 Mo',
+      chunks: 'Canary test 8 MB',
       dedupRatio: '1.0x',
       merkleRoot: 'sha256:canary-join-drain-verified',
       posixIntegrity: '100% Conforme',
@@ -288,13 +288,13 @@ const ITEMS_REGISTRY = {
     type: 'node',
     status: 'RUNNING',
     subTitle: 'MeshFS Deduplication & Persistence Engine · MariaDB Ledger',
-    specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 198.51.100.156',
+    specs: '4 vCPUs · 8 GB RAM · NVMe 100 GB · IP 198.51.100.156',
     metrics: {
       cpu: '3.2 %',
       cpuBar: 16,
-      ram: '1.8 Go / 8.0 Go',
+      ram: '1.8 GB / 8.0 GB',
       ramBar: 22,
-      disk: '25.1 Go / 100 Go CAS',
+      disk: '25.1 GB / 100 GB CAS',
       diskBar: 25,
       lease: 'CAS Master Lease (Epoch 4)',
     },
@@ -328,13 +328,13 @@ const ITEMS_REGISTRY = {
     type: 'node',
     status: 'RUNNING',
     subTitle: 'Synchronous CAS Mirror · High-Availability Remote Storage',
-    specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 198.51.100.157',
+    specs: '4 vCPUs · 8 GB RAM · NVMe 100 GB · IP 198.51.100.157',
     metrics: {
       cpu: '1.4 %',
       cpuBar: 8,
-      ram: '1.1 Go / 8.0 Go',
+      ram: '1.1 GB / 8.0 GB',
       ramBar: 14,
-      disk: '25.1 Go / 100 Go CAS',
+      disk: '25.1 GB / 100 GB CAS',
       diskBar: 25,
       lease: 'CAS Replica Standby',
     },
@@ -350,7 +350,7 @@ const ITEMS_REGISTRY = {
       dedupRatio: '4.2x',
       merkleRoot: 'sha256:8f9b01c43d7890a2be45ff890123cb45e67890abcdef',
       posixIntegrity: '100% Bit-exact',
-      retention: 'Miroir direct',
+      retention: 'Direct mirror',
     },
     wireguard: {
       endpoint: '198.51.100.157 (LAN Site-B)',
@@ -370,9 +370,9 @@ const ITEMS_REGISTRY = {
     metrics: {
       cpu: '1.8 %',
       cpuBar: 18,
-      ram: '242 Mo / 1024 Mo',
+      ram: '242 MB / 1024 MB',
       ramBar: 24,
-      disk: '4.2 Go / 16 Go Btrfs',
+      disk: '4.2 GB / 16 GB Btrfs',
       diskBar: 26,
       lease: 'Epoch 2 (Verified by Arbiter CT 1404)',
     },
@@ -412,9 +412,9 @@ const ITEMS_REGISTRY = {
     metrics: {
       cpu: '0.9 %',
       cpuBar: 9,
-      ram: '168 Mo / 1024 Mo',
+      ram: '168 MB / 1024 MB',
       ramBar: 16,
-      disk: '2.1 Go / 16 Go Btrfs',
+      disk: '2.1 GB / 16 GB Btrfs',
       diskBar: 13,
       lease: 'Epoch 2 (Verified by Arbiter CT 1404)',
     },
@@ -451,9 +451,9 @@ const ITEMS_REGISTRY = {
     metrics: {
       cpu: '3.2 %',
       cpuBar: 32,
-      ram: '512 Mo / 2048 Mo',
+      ram: '512 MB / 2048 MB',
       ramBar: 25,
-      disk: '18.3 Go / 100 Go CAS',
+      disk: '18.3 GB / 100 GB CAS',
       diskBar: 18,
       lease: 'Epoch 4 (CAS Primary)',
     },
@@ -515,7 +515,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
               </span>
             </div>
             <div className="text-xs text-slate-400">
-              Console d'Exploitation Souveraine · Style Proxmox VE Classique
+              Sovereign Operations Console · Classic Proxmox VE Style
             </div>
           </div>
         </div>
@@ -943,7 +943,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                         <tr className="border-b border-slate-800 text-slate-400">
                           <th className="pb-2 font-medium">Composant / Service</th>
                           <th className="pb-2 font-medium">Type</th>
-                          <th className="pb-2 font-medium">Statut</th>
+                          <th className="pb-2 font-medium">Status</th>
                           <th className="pb-2 font-medium">Endpoint / Port</th>
                           <th className="pb-2 font-medium">Last Event</th>
                         </tr>
@@ -1114,7 +1114,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                 <span className="font-semibold text-slate-100">Architecture Proxmox VE vs PodMesh :</span>{' '}
                 In standard Proxmox, relocating a workload requires copying 30 GB of disk images (5 to 15 minutes of downtime).{' '}
                 With <span className="font-semibold text-emerald-400">PodMesh</span>, live Space relocation completes in{' '}
-                <span className="font-bold text-amber-300">1,60 seconde</span> chrono via Merkle DAG et streaming RAM-to-RAM sans perte de transaction MariaDB.
+                <span className="font-bold text-amber-300">1.60 seconds</span> flat via Merkle DAG and zero-transaction-loss MariaDB RAM-to-RAM streaming.
               </div>
             </div>
           </div>

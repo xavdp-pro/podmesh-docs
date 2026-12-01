@@ -250,7 +250,7 @@ export default function InterconnectedClustersView() {
             <text x="15" y="126" fill="#94a3b8" fontSize="9">RTT: 17.6 ms · Loss: 0%</text>
           </g>
 
-          {/* CLUSTER BETA NODE (Lyon / Beynost) */}
+          {/* CLUSTER BETA NODE (Site-A Regional) */}
           <g
             transform="translate(460, 70)"
             className="cursor-pointer"
@@ -267,13 +267,13 @@ export default function InterconnectedClustersView() {
             <rect x="15" y="15" width="28" height="28" rx="8" fill="#047857" />
             <text x="29" y="34" fill="#ffffff" fontSize="13" fontWeight="bold" textAnchor="middle">β</text>
             <text x="52" y="28" fill="#f8fafc" fontSize="13" fontWeight="bold">Cluster Beta</text>
-            <text x="52" y="42" fill="#94a3b8" fontSize="10">Site Beynost (Fibre+Starlink)</text>
+            <text x="52" y="42" fill="#94a3b8" fontSize="10">Site-A (Fiber+Starlink)</text>
 
             <line x1="15" y1="58" x2="135" y2="58" stroke="#334155" strokeWidth="1" />
-            <text x="15" y="75" fill="#38bdf8" fontSize="10" fontFamily="monospace">wg-primary (OELIS)</text>
+            <text x="15" y="75" fill="#38bdf8" fontSize="10" fontFamily="monospace">wg-primary (Fiber)</text>
             <text x="15" y="92" fill="#fbbf24" fontSize="10" fontFamily="monospace">wg-secondary (Starlink)</text>
             <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Standby Mirror (2 Nodes)</text>
-            <text x="15" y="126" fill="#94a3b8" fontSize="9">Dual WAN Failover Actif</text>
+            <text x="15" y="126" fill="#94a3b8" fontSize="9">Active Dual WAN Failover</text>
           </g>
 
           {/* CLUSTER GAMMA NODE (Edge DR) */}
@@ -305,11 +305,11 @@ export default function InterconnectedClustersView() {
           <g transform="translate(40, 420)">
             <rect width="440" height="40" rx="10" fill="#0f172a" stroke="#334155" />
             <circle cx="20" cy="20" r="5" fill="#10b981" />
-            <text x="32" y="24" fill="#cbd5e1" fontSize="11">Liaison Primaire (Fibre)</text>
+            <text x="32" y="24" fill="#cbd5e1" fontSize="11">Primary Link (Fiber)</text>
             <circle cx="170" cy="20" r="5" fill="#f59e0b" />
-            <text x="182" y="24" fill="#cbd5e1" fontSize="11">Secours (Starlink / LTE)</text>
+            <text x="182" y="24" fill="#cbd5e1" fontSize="11">Backup (Starlink / LTE)</text>
             <circle cx="330" cy="20" r="5" fill="#ec4899" />
-            <text x="342" y="24" fill="#cbd5e1" fontSize="11">Croisement BGP Direct</text>
+            <text x="342" y="24" fill="#cbd5e1" fontSize="11">Direct BGP Cross-Link</text>
           </g>
         </svg>
       </div>

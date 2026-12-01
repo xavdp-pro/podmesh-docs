@@ -165,10 +165,10 @@ export default function InteractiveCathedralShowcase() {
 
           <div className="rounded-2xl border border-line bg-surface-2/40 p-4">
             <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>Stockage MeshFS CAS</span>
+              <span>MeshFS CAS Storage</span>
               <HardDrive size={14} className="text-signal" />
             </span>
-            <p className="mt-1 text-xl font-black font-mono text-signal">FastCDC 4Mo</p>
+            <p className="mt-1 text-xl font-black font-mono text-signal">FastCDC 4 MB</p>
             <p className="text-[10px] text-fg-muted mt-0.5">68.4% Deduplication · Bit-Exact</p>
           </div>
 

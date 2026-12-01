@@ -40,7 +40,7 @@ export default function FractalInspectorPanel({
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-2 text-fg-muted mb-3">
           <Layers size={28} />
         </div>
-        <h3 className="text-base font-bold text-fg">Inspecteur d'Arbre Fractal</h3>
+        <h3 className="text-base font-bold text-fg">Fractal Tree Inspector</h3>
         <p className="mt-1 text-xs text-fg-muted max-w-sm">
           Select any entity in the 2D or 3D view (Governor, Maker, Client Space, or Stem Cell) to inspect real-time telemetry and adjust resource quotas.
         </p>
@@ -76,7 +76,7 @@ export default function FractalInspectorPanel({
         <span className="flex items-center gap-1.5 font-bold">
           🎮 <span>Interactive Sandbox / Simulation Mode</span>
         </span>
-        <span className="text-[10px] font-mono text-amber-400/80">Simulateur visuel interactif sans impact sur le fer</span>
+        <span className="text-[10px] font-mono text-amber-400/80">Interactive visual simulator with zero bare-metal impact</span>
       </div>
 
       {/* Header with Title and Type Badge */}
@@ -91,7 +91,7 @@ export default function FractalInspectorPanel({
           <h3 className="mt-1 text-base font-black text-fg">{name}</h3>
           {data?.clientName && (
             <p className="text-xs text-fg-muted">
-              Client Souverain : <b className="text-fg">{data.clientName}</b>
+              Sovereign Tenant: <b className="text-fg">{data.clientName}</b>
             </p>
           )}
         </div>
@@ -114,9 +114,9 @@ export default function FractalInspectorPanel({
       <div className="mt-4 flex flex-wrap items-center gap-1.5 border-b border-line pb-3 text-xs">
         {[
           { id: 'live', label: 'Live Telemetry (5s)', icon: Activity },
-          { id: 'scaling', label: 'Quotas & Ressources', icon: Sliders },
+          { id: 'scaling', label: 'Quotas & Resources', icon: Sliders },
           { id: 'replication', label: 'Raft Replication', icon: Network },
-          { id: 'backups', label: 'Sauvegardes PMBS', icon: Shield },
+          { id: 'backups', label: 'PMBS Backups', icon: Shield },
           { id: 'meshfs', label: 'MeshFS Storage', icon: HardDrive },
         ].map((tab) => {
           const Icon = tab.icon
@@ -153,7 +153,7 @@ export default function FractalInspectorPanel({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="rounded-xl border border-line bg-surface-2/40 p-3">
               <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-                <span>Charge CPU</span>
+                <span>CPU Load</span>
                 <Cpu size={12} className="text-accent" />
               </span>
               <p className="mt-1 text-base font-black font-mono text-fg">{metrics.cpuUsage}%</p>
@@ -164,11 +164,11 @@ export default function FractalInspectorPanel({
 
             <div className="rounded-xl border border-line bg-surface-2/40 p-3">
               <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-                <span>RAM Active</span>
+                <span>Active RAM</span>
                 <Activity size={12} className="text-signal" />
               </span>
-              <p className="mt-1 text-base font-black font-mono text-fg">{metrics.ramUsageMb} Mo</p>
-              <span className="text-[10px] text-fg-muted font-mono">Quota: {metrics.ramQuotaMb || 2048} Mo</span>
+              <p className="mt-1 text-base font-black font-mono text-fg">{metrics.ramUsageMb} MB</p>
+              <span className="text-[10px] text-fg-muted font-mono">Quota: {metrics.ramQuotaMb || 2048} MB</span>
             </div>
 
             <div className="rounded-xl border border-line bg-surface-2/40 p-3">
@@ -176,8 +176,8 @@ export default function FractalInspectorPanel({
                 <span>CAS Storage</span>
                 <HardDrive size={12} className="text-emerald-400" />
               </span>
-              <p className="mt-1 text-base font-black font-mono text-fg">{(metrics.diskUsageMb / 1024).toFixed(1)} Go</p>
-              <span className="text-[10px] text-fg-muted font-mono">Quota: {(metrics.diskQuotaMb / 1024).toFixed(0)} Go</span>
+              <p className="mt-1 text-base font-black font-mono text-fg">{(metrics.diskUsageMb / 1024).toFixed(1)} GB</p>
+              <span className="text-[10px] text-fg-muted font-mono">Quota: {(metrics.diskQuotaMb / 1024).toFixed(0)} GB</span>
             </div>
 
             <div className="rounded-xl border border-line bg-surface-2/40 p-3">
@@ -193,31 +193,31 @@ export default function FractalInspectorPanel({
           {/* Details & Sockets info */}
           <div className="rounded-xl border border-line bg-surface-2/30 p-3.5 space-y-2 text-xs">
             <h4 className="font-bold text-fg flex items-center gap-1.5">
-              <Shield size={14} className="text-emerald-400" /> Invariants & Juridiction
+              <Shield size={14} className="text-emerald-400" /> Invariants & Jurisdiction
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
               <div className="flex justify-between border-b border-line pb-1">
-                <span className="text-fg-muted">Statut Global :</span>
+                <span className="text-fg-muted">Overall Status:</span>
                 <span className="font-bold text-emerald-400">PURRING (Healthy)</span>
               </div>
               <div className="flex justify-between border-b border-line pb-1">
-                <span className="text-fg-muted">Type d'Isolation :</span>
+                <span className="text-fg-muted">Isolation Type:</span>
                 <span className="font-bold text-fg">Rootless Podman + UDS Socket</span>
               </div>
               <div className="flex justify-between border-b border-line pb-1">
-                <span className="text-fg-muted">Socket MariaDB :</span>
+                <span className="text-fg-muted">MariaDB Socket:</span>
                 <span className="font-bold text-accent truncate">/var/run/shaper/mariadb.sock</span>
               </div>
               <div className="flex justify-between border-b border-line pb-1">
-                <span className="text-fg-muted">SLA Bascule CRIU :</span>
-                <span className="font-bold text-fg">&lt; 1.6 seconde</span>
+                <span className="text-fg-muted">CRIU Failover SLA:</span>
+                <span className="font-bold text-fg">&lt; 1.6 seconds</span>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 2: SCALING & QUOTAS (Ajout dynamique Coeurs, RAM, Disque) */}
+      {/* TAB 2: SCALING & QUOTAS (Dynamic vCPU, RAM & Disk Hot-Scaling) */}
       {activeTab === 'scaling' && (
         <div className="mt-4 space-y-4">
           <p className="text-xs text-fg-muted">
@@ -229,9 +229,9 @@ export default function FractalInspectorPanel({
             <div className="rounded-xl border border-line bg-surface-2/30 p-3 space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="font-bold text-fg flex items-center gap-1.5">
-                  <Cpu size={14} className="text-accent" /> Limite vCPU Coeurs
+                  <Cpu size={14} className="text-accent" /> vCPU Core Limit
                 </span>
-                <span className="font-mono font-bold text-accent">{allocatedCpu} Coeurs</span>
+                <span className="font-mono font-bold text-accent">{allocatedCpu} Cores</span>
               </div>
               <input
                 type="range"
@@ -249,7 +249,7 @@ export default function FractalInspectorPanel({
                 <span className="font-bold text-fg flex items-center gap-1.5">
                   <Activity size={14} className="text-signal" /> RAM Memory Limit
                 </span>
-                <span className="font-mono font-bold text-signal">{allocatedRamMb} Mo ({allocatedRamMb / 1024} Go)</span>
+                <span className="font-mono font-bold text-signal">{allocatedRamMb} MB ({allocatedRamMb / 1024} GB)</span>
               </div>
               <input
                 type="range"
@@ -268,7 +268,7 @@ export default function FractalInspectorPanel({
                 <span className="font-bold text-fg flex items-center gap-1.5">
                   <HardDrive size={14} className="text-emerald-400" /> MeshFS CAS Storage Quota
                 </span>
-                <span className="font-mono font-bold text-emerald-400">{allocatedDiskGb} Go</span>
+                <span className="font-mono font-bold text-emerald-400">{allocatedDiskGb} GB</span>
               </div>
               <input
                 type="range"
@@ -290,7 +290,7 @@ export default function FractalInspectorPanel({
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-xs font-black text-white hover:bg-accent-hover transition-all cursor-pointer shadow-md"
             >
               <Save size={14} />
-              <span>{savingChanges ? 'Application en cours...' : 'Appliquer les Quotas en Direct'}</span>
+              <span>{savingChanges ? 'Applying quotas...' : 'Apply Live Quotas'}</span>
             </button>
           </div>
         </div>
@@ -321,7 +321,7 @@ export default function FractalInspectorPanel({
                       : 'border-line bg-surface text-fg-muted hover:text-fg'
                   }`}
                 >
-                  {factor === 1 ? '1x Solo' : factor === 2 ? '2x Miroir' : '3x Quorum Raft'}
+                  {factor === 1 ? '1x Solo' : factor === 2 ? '2x Mirror' : '3x Raft Quorum'}
                 </button>
               ))}
             </div>
@@ -348,7 +348,7 @@ export default function FractalInspectorPanel({
       {activeTab === 'backups' && (
         <div className="mt-4 space-y-3 text-xs">
           <div className="flex justify-between items-center">
-            <span className="font-bold text-fg">Historique des Sauvegardes Atomiques (PMBS)</span>
+            <span className="font-bold text-fg">Atomic Backup History (PMBS)</span>
             <button
               type="button"
               className="rounded-lg border border-line bg-surface px-2.5 py-1 font-bold text-accent hover:border-accent"
@@ -366,7 +366,7 @@ export default function FractalInspectorPanel({
               <div key={snap.id} className="flex items-center justify-between rounded-lg border border-line bg-surface p-2.5 text-[11px] font-mono">
                 <div>
                   <span className="font-bold text-fg">{snap.date}</span>
-                  <span className="text-fg-muted ml-2">Taille: {snap.size}</span>
+                  <span className="text-fg-muted ml-2">Size: {snap.size}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-fg-muted truncate max-w-[80px]">{snap.hash}</span>
@@ -391,7 +391,7 @@ export default function FractalInspectorPanel({
               <span className="text-base font-bold text-accent font-mono">68.4%</span>
             </div>
             <div className="rounded-lg border border-line bg-surface p-2.5">
-              <span className="text-[10px] text-fg-muted block">Blocs CAS Sains</span>
+              <span className="text-[10px] text-fg-muted block">Healthy CAS Chunks</span>
               <span className="text-base font-bold text-emerald-400 font-mono">35 736 / 35 736</span>
             </div>
           </div>

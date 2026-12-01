@@ -116,7 +116,7 @@ export default function WireGuardTopologyGraph({
               ))}
             </g>
 
-            {/* Guichet Souverain central links to each Lab */}
+            {/* Central Sovereign Gateway links to each Lab */}
             {labs.map((lab) => {
               const c = NODE_COORDS[lab.id]
               if (!c) return null
@@ -221,7 +221,7 @@ export default function WireGuardTopologyGraph({
               )
             })}
 
-            {/* Central Guichet / Ingress Gateway */}
+            {/* Central Ingress Gateway */}
             <g transform={`translate(${GUICHET_COORD.x}, ${GUICHET_COORD.y})`}>
               <circle
                 r="36"
@@ -500,7 +500,7 @@ export default function WireGuardTopologyGraph({
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="rounded-lg border border-line bg-surface p-2.5">
                   <div className="flex justify-between text-[11px] text-fg-muted">
-                    <span>Charge CPU</span>
+                    <span>CPU Load</span>
                     <span className="font-bold">{activeLab.metrics.cpuUsage}%</span>
                   </div>
                   <div className="mt-1.5 h-1.5 w-full rounded-full bg-surface-2 overflow-hidden">

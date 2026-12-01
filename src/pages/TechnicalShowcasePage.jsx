@@ -154,7 +154,7 @@ export default function TechnicalShowcasePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1.5 text-xs font-bold text-fg hover:bg-surface-2 transition-colors shadow-xs"
-              title="Code source PodMesh sur GitHub"
+              title="PodMesh source code on GitHub"
             >
               <GitHubIcon size={15} />
               <span className="hidden sm:inline">GitHub</span>
@@ -380,7 +380,7 @@ podman create --userns=auto --cgroups=split --memory=\${SHAPER_PARAM_QUOTA_RAM_M
 btrfs subvolume snapshot -r /var/lib/podmesh/universes/univ-demo /snapshots/delta-01
 btrfs send -p /snapshots/base /snapshots/delta-01 | ssh worker-replica-host btrfs receive /universes/
 podman container checkpoint univ-demo --leave-running=false
-# Bascule Quorum Ed25519 epoch 42 -> Service Purring`
+# Ed25519 Quorum Failover epoch 42 -> Service Purring`
                             : `// Stratum 3 Client Sandbox
 uid_map: 0 100000 65536
 gid_map: 0 100000 65536

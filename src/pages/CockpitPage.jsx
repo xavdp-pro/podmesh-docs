@@ -97,7 +97,7 @@ export default function CockpitPage() {
   // Dynamic document title
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.title = 'PodMesh Cockpit — Administration & Exploitation Souveraine'
+      document.title = 'PodMesh Cockpit — Sovereign Administration & Operations'
     }
   }, [])
 
@@ -334,10 +334,10 @@ export default function CockpitPage() {
           <div className="flex flex-wrap items-center gap-1">
             {[
               { id: 'all', label: 'Full Cockpit View', icon: LayoutGrid },
-              { id: 'proxmox', label: 'Vue Classique (Arbre Proxmox)', icon: Server },
+              { id: 'proxmox', label: 'Classic View (Proxmox Tree)', icon: Server },
               { id: 'fractal-cathedral', label: 'Fractal Cathedral (2D / 3D)', icon: Sparkles },
               { id: 'interconnected-vpn', label: 'Multi-Clusters WireGuard (Anti-SPOF)', icon: ShieldCheck },
-              { id: 'tree', label: 'Arbre Fractal Vivant', icon: Layers },
+              { id: 'tree', label: 'Live Fractal Tree', icon: Layers },
               { id: 'topology', label: 'Graphe WireGuard (4 Labos)', icon: Network },
               { id: 'events', label: 'Live Stream (SSE)', icon: Terminal },
             ].map((tab) => {
@@ -384,7 +384,7 @@ export default function CockpitPage() {
                   </span>
                 </div>
                 <p className="text-xs text-fg-muted mt-0.5">
-                  Vision pure de gouvernance : Racine ➔ Gouverneur ➔ Makers ➔ SaaS Clusters ➔ 1000+ Espaces Clients ➔ Cellules Souches
+                  Pure governance view: Root ➔ Governor ➔ Makers ➔ SaaS Clusters ➔ 1000+ Client Spaces ➔ Stem Cells
                 </p>
               </div>
 

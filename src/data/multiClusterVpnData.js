@@ -37,8 +37,8 @@ export const MULTI_CLUSTER_INFRA = {
     },
     {
       id: 'cluster-beta',
-      name: 'Cluster Beta (Site Souverain Lyon / Beynost)',
-      region: 'Lyon / Beynost (Dual WAN Fibre + Starlink)',
+      name: 'Cluster Beta (Sovereign Site Site-A Regional)',
+      region: 'Site-A Regional (Dual WAN Fiber + Starlink)',
       role: 'Secondary Failover Mirror & Standby Hub',
       primaryEndpoint: '203.0.113.20:51820',
       secondaryEndpoint: '203.0.113.21:51821',
@@ -59,7 +59,7 @@ export const MULTI_CLUSTER_INFRA = {
     },
     {
       id: 'cluster-gamma',
-      name: 'Cluster Gamma (Site Distant Edge / Boutique DR)',
+      name: 'Cluster Gamma (Remote Edge Site / Retail DR)',
       region: 'Edge On-Premise',
       role: 'Disaster Recovery Cold Storage & Local Kiosk',
       primaryEndpoint: '203.0.113.30:51820',
@@ -84,7 +84,7 @@ export const MULTI_CLUSTER_INFRA = {
   redundantVpnTunnels: [
     {
       id: 'tunnel-alpha-beta-p',
-      channel: 'PRIMARY_LINK (Fibre Principale)',
+      channel: 'PRIMARY_LINK (Primary Fiber)',
       from: 'cluster-alpha',
       to: 'cluster-beta',
       interface: 'wg-primary',
@@ -94,11 +94,11 @@ export const MULTI_CLUSTER_INFRA = {
       status: 'ACTIVE_ROUTED',
       packetLoss: 0.0,
       lastHandshake: '1s ago',
-      spofProtection: 'Maintenir session SIP/VoIP et Raft en direct',
+      spofProtection: 'Maintain live SIP/VoIP and Raft sessions',
     },
     {
       id: 'tunnel-alpha-beta-s',
-      channel: 'SECONDARY_LINK (Lien de Secours Starlink/LTE)',
+      channel: 'SECONDARY_LINK (Starlink/LTE Backup Link)',
       from: 'cluster-alpha',
       to: 'cluster-beta',
       interface: 'wg-secondary',
@@ -108,7 +108,7 @@ export const MULTI_CLUSTER_INFRA = {
       status: 'HOT_STANDBY',
       packetLoss: 0.0,
       lastHandshake: '2s ago',
-      spofProtection: 'Failover automatique sans coupure TCP si la fibre coupe',
+      spofProtection: 'Automatic zero-TCP-drop failover on fiber cut',
     },
     {
       id: 'tunnel-beta-gamma-p',
@@ -122,11 +122,11 @@ export const MULTI_CLUSTER_INFRA = {
       status: 'ACTIVE_ROUTED',
       packetLoss: 0.0,
       lastHandshake: '1s ago',
-      spofProtection: 'Synchronisation Merkle continue des blocs 4Mo',
+      spofProtection: 'Continuous Merkle synchronization of 4 MiB chunks',
     },
     {
       id: 'tunnel-alpha-gamma-s',
-      channel: 'CROSS_FALLBACK_LINK (Routeur Omada/BGP)',
+      channel: 'CROSS_FALLBACK_LINK (BGP Edge Router)',
       from: 'cluster-alpha',
       to: 'cluster-gamma',
       interface: 'wg-secondary',

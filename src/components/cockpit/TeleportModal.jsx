@@ -177,7 +177,7 @@ export default function TeleportModal({
                         <p className="font-bold text-fg truncate">{sp.label}</p>
                         <p className="text-[10px] text-fg-muted truncate">{sp.category}</p>
                         <div className="mt-2 flex items-center justify-between text-[10px]">
-                          <span className="text-fg-muted">Actuellement sur :</span>
+                          <span className="text-fg-muted">Currently on:</span>
                           <span className="font-mono font-bold text-accent">
                             {curLab?.host.split(' ')[0]}
                           </span>
@@ -310,7 +310,7 @@ export default function TeleportModal({
                     <span>3. WireGuard Route Cutover</span>
                   </div>
                   <p className="mt-1 text-[10px] opacity-80">
-                    Reprise Ingress Caddy sans rupture TCP
+                    Zero-TCP-drop Caddy Ingress handoff
                   </p>
                 </div>
 

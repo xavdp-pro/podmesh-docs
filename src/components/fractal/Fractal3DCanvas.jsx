@@ -592,7 +592,7 @@ export default function Fractal3DCanvas({
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500" />
-          <span className="text-slate-300 font-medium">Gouverneur</span>
+          <span className="text-slate-300 font-medium">Governor</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500" />
