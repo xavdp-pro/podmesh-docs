@@ -48,6 +48,8 @@ npm start
 ## Governance & Companion Repositories
 
 - **[xavdp-pro/podmesh](https://github.com/xavdp-pro/podmesh)** — The core Rust bare-metal daemon and CLI (`podmesh-daemon`).
+- **[xavdp-pro/podmesh-meshsql](https://github.com/xavdp-pro/podmesh-meshsql)** — Safe-Rust 1-to-N P2P Distributed SQL Engine (`v2.6.0`, OpenRaft + SQLite WAL + `MSF1` binary wire + 64 KiB BLAKE3 CAS snapshots).
+- **[xavdp-pro/podmesh-meshsql-node](https://github.com/xavdp-pro/podmesh-meshsql-node)** — Official zero-dependency Node.js ESM SDK (`@podmesh/meshsql` `v2.6.0`).
 - **[INTENT.md](INTENT.md)** — Purpose and public sandbox separation rationale.
 - **[LAW.md](LAW.md)** — Read-only sandbox, RFC 5737 hygiene, and Rule 38/0G simulation honesty invariants.
 - **[LINEAGE.md](LINEAGE.md)** — Evolution and v2.5.3 SHAPER PHOENIX separation record.
