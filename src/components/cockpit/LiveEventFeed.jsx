@@ -63,7 +63,7 @@ export default function LiveEventFeed({ events, isConnected, onClear }) {
               <Terminal size={18} />
             </div>
             <h2 className="text-lg font-black tracking-tight text-fg">
-              Flux d'Événements Temps Réel (SSE)
+              Real-Time Event Stream (SSE)
             </h2>
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -82,11 +82,11 @@ export default function LiveEventFeed({ events, isConnected, onClear }) {
                   }`}
                 ></span>
               </span>
-              {isConnected ? 'SSE Connecté (Zero Reload)' : 'Reconnexion SSE...'}
+              {isConnected ? 'SSE Connected (Zero Reload)' : 'Reconnecting SSE...'}
             </span>
           </div>
           <p className="mt-1 text-xs text-fg-muted">
-            Diffusion continue des battements de cœur, débits WireGuard, arbitrage Quorum et télémétrie de téléportation.
+            Continuous stream of cluster heartbeats, WireGuard throughput, Quorum arbitration, and teleportation telemetry.
           </p>
         </div>
 
@@ -135,19 +135,19 @@ export default function LiveEventFeed({ events, isConnected, onClear }) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Rechercher dans le flux..."
+            placeholder="Search event stream..."
             className="w-full rounded-xl border border-line bg-canvas py-1 pl-9 pr-3 text-xs text-fg placeholder-fg-muted focus:border-accent focus:outline-none"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {[
-            { id: 'all', label: 'Tous' },
-            { id: 'teleport', label: 'Téléportation' },
+            { id: 'all', label: 'All' },
+            { id: 'teleport', label: 'Teleportation' },
             { id: 'wireguard', label: 'WireGuard' },
             { id: 'quorum', label: 'Quorum' },
             { id: 'heartbeat', label: 'Heartbeat' },
-            { id: 'pmbs', label: 'PMBS / Stockage' },
+            { id: 'pmbs', label: 'PMBS / Storage' },
           ].map((cat) => (
             <button
               key={cat.id}
@@ -172,7 +172,7 @@ export default function LiveEventFeed({ events, isConnected, onClear }) {
       >
         {filteredEvents.length === 0 ? (
           <div className="flex h-40 items-center justify-center text-xs text-[#82948a]">
-            En attente d'événements du flux...
+            Waiting for stream events...
           </div>
         ) : (
           <div className="space-y-1.5">
@@ -235,7 +235,7 @@ export default function LiveEventFeed({ events, isConnected, onClear }) {
 
       {/* Footer bar */}
       <div className="mt-3 flex items-center justify-between text-[11px] text-fg-muted font-mono">
-        <span>Événements affichés : {filteredEvents.length} / {events.length}</span>
+        <span>Events shown: {filteredEvents.length} / {events.length}</span>
         <span>Latence d'ingestion SSE : &lt; 2 ms</span>
       </div>
     </div>

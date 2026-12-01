@@ -24,7 +24,7 @@ import { meshfsComparisonContent } from '../data/meshfsComparisonContent'
 export default function MeshFsComparisonPage() {
   const { locale } = useI18n()
   const baseContent = meshfsContent[locale] || meshfsContent.fr
-  const cmp = meshfsComparisonContent[locale] || meshfsComparisonContent.fr
+  const cmp = meshfsComparisonContent[locale] || meshfsComparisonContent.en
 
   const [activeAudience, setActiveAudience] = useState('human') // 'human' | 'geek' | 'agent'
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -390,7 +390,7 @@ export default function MeshFsComparisonPage() {
                   {activeAudience === 'geek' && (
                     <div className="p-4 rounded-xl bg-stone-900 text-stone-100 font-mono text-xs leading-relaxed border border-stone-800">
                       <div className="text-emerald-400 font-bold mb-1">
-                        ⚡ Diagnostic Ingénieur & Architecture Système :
+                        ⚡ Systems Engineering & Architecture Analysis:
                       </div>
                       {item.geek}
                     </div>
@@ -400,7 +400,7 @@ export default function MeshFsComparisonPage() {
                     <div className="p-4 rounded-xl bg-purple-950/20 text-purple-800 dark:text-purple-300 font-mono text-xs border border-purple-500/30 leading-relaxed">
                       <div className="flex items-center gap-1.5 font-bold mb-1">
                         <Code2 className="w-3.5 h-3.5" />
-                        <span>Contrat Formel Agent IA (Shaper OS) :</span>
+                        <span>Formal AI Agent Contract (Shaper OS):</span>
                       </div>
                       {item.agent}
                     </div>
@@ -452,7 +452,7 @@ export default function MeshFsComparisonPage() {
       {/* Footer */}
       <footer className="border-t border-[#e3dacb] dark:border-stone-800 px-4 sm:px-8 py-8 mt-16 text-center text-xs text-stone-500 dark:text-stone-400 space-y-2">
         <p>
-          Développé sous l&apos;architecture souveraine <strong>Shaper OS</strong> (Règle 0G &amp; Règle 38) par{' '}
+          Engineered under the sovereign <strong>Shaper OS</strong> architecture (Rule 0G &amp; Rule 38) by{' '}
           <a href="https://xavdp.pro" className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
             Xavier de Poorter
           </a>

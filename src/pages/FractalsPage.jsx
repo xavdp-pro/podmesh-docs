@@ -33,7 +33,7 @@ export default function FractalsPage() {
   const [viewDimension, setViewDimension] = useState('3d') // '3d' ou '2d'
   const [selectedNode, setSelectedNode] = useState({
     id: 'space-boutique-fleuriste',
-    name: 'Espace Boutique Fleuriste de la Paix',
+    name: 'La Paix Florist Storefront Space',
     type: 'space',
     data: INITIAL_FRACTAL_ROOT.governors[0].saasGovernors[0].activeSpacesList[0],
   })
@@ -42,7 +42,7 @@ export default function FractalsPage() {
   const [teleportSpaceId, setTeleportSpaceId] = useState(null)
   const [livePulse, setLivePulse] = useState(0)
 
-  // Simulation de pulsation de métriques temps réel toutes les 3 secondes
+  // Simulated real-time metric pulse every 3 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setLivePulse((p) => p + 1)
@@ -76,7 +76,7 @@ export default function FractalsPage() {
     return () => clearInterval(timer)
   }, [])
 
-  // Mettre à jour l'inspecteur si le nœud sélectionné est modifié dans l'arbre
+  // Refresh inspector when the selected node updates in the tree
   useEffect(() => {
     if (selectedNode?.type === 'space') {
       const allSpaces = fractalData.governors[0].saasGovernors.flatMap((sg) => sg.activeSpacesList)
@@ -114,11 +114,11 @@ export default function FractalsPage() {
                   Arbre Fractal Souverain (2D / 3D)
                 </h1>
                 <span className="rounded-full bg-accent/10 border border-accent/30 px-2.5 py-0.5 text-xs font-bold text-accent">
-                  Indépendant des Nœuds Physiques
+                  Hardware-Agnostic Topology
                 </span>
               </div>
               <p className="text-xs text-fg-muted hidden sm:block">
-                Cathédrale de Gouvernance : Racine ➔ Gouverneur ➔ Makers ➔ SaaS Clusters ➔ 1000+ Espaces Clients ➔ Cellules Souches
+                Governance Cathedral: Root ➔ Governor ➔ Makers ➔ SaaS Clusters ➔ 1,000+ Client Spaces ➔ Stem Cells
               </p>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function FractalsPage() {
                 }`}
               >
                 <Sparkles size={13} />
-                <span>Vue 3D Sphère</span>
+                <span>3D Sphere View</span>
               </button>
               <button
                 type="button"
@@ -148,7 +148,7 @@ export default function FractalsPage() {
                 }`}
               >
                 <Layers size={13} />
-                <span>Vue 2D Dépliée</span>
+                <span>Unfolded 2D View</span>
               </button>
             </div>
 
@@ -164,15 +164,15 @@ export default function FractalsPage() {
 
       {/* CONTENU PRINCIPAL */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-6">
-        {/* BANDEAU DES INDICATEURS CLÉS DU CLUSTER FRACTAL */}
+        {/* FRACTAL CLUSTER KEY METRICS BANNER */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
             <span className="text-[11px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>Espaces Hébergés</span>
+              <span>Hosted Spaces</span>
               <Boxes size={14} className="text-accent" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-fg">{fractalData.totalSpacesCount}+</p>
-            <p className="text-[10px] text-fg-muted mt-0.5">Scalabilité jusqu'à 1000+ espaces sans frottement</p>
+            <p className="text-[10px] text-fg-muted mt-0.5">Frictionless scaling to 1,000+ isolated spaces</p>
           </div>
 
           <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
@@ -181,21 +181,21 @@ export default function FractalsPage() {
               <Shield size={14} className="text-emerald-400" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-emerald-400">3/4 Raft</p>
-            <p className="text-[10px] text-fg-muted mt-0.5">STONITH Armé, zéro split-brain garanti</p>
+            <p className="text-[10px] text-fg-muted mt-0.5">STONITH Armed, zero split-brain guaranteed</p>
           </div>
 
           <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
             <span className="text-[11px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>Intégrité MeshFS CAS</span>
+              <span>MeshFS CAS Integrity</span>
               <HardDrive size={14} className="text-signal" />
             </span>
-            <p className="mt-1 text-xl font-black font-mono text-signal">100% Bit-à-Bit</p>
-            <p className="text-[10px] text-fg-muted mt-0.5">FastCDC 4Mo dédupliqué & vérifié SHA-256</p>
+            <p className="mt-1 text-xl font-black font-mono text-signal">100% Bit-Exact</p>
+            <p className="text-[10px] text-fg-muted mt-0.5">4 MiB FastCDC deduplicated & cryptographically verified</p>
           </div>
 
           <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
             <span className="text-[11px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>SLA Téléportation</span>
+              <span>Teleportation SLA</span>
               <Zap size={14} className="text-amber-400" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-amber-400">&lt; 1.6 s</p>
@@ -203,7 +203,7 @@ export default function FractalsPage() {
           </div>
         </div>
 
-        {/* SECTION SPLIT-VIEW : VISUALISATION 2D/3D À GAUCHE + INSPECTEUR TEMPS RÉEL À DROITE */}
+        {/* SPLIT VIEW: 2D/3D VISUALIZATION LEFT + LIVE INSPECTOR RIGHT */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* ZONE VISUELLE (8 COLONNES) */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-4">
@@ -233,7 +233,7 @@ export default function FractalsPage() {
         </div>
       </main>
 
-      {/* MODAL DE TÉLÉPORTATION 1-CLIC */}
+      {/* 1-CLICK TELEPORTATION MODAL */}
       <TeleportModal
         isOpen={teleportModalOpen}
         onClose={() => setTeleportModalOpen(false)}

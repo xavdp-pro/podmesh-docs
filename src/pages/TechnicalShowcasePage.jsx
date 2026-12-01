@@ -75,7 +75,7 @@ export default function TechnicalShowcasePage() {
     })
   }
 
-  const content = showcaseContent[locale] || showcaseContent.fr
+  const content = showcaseContent[locale] || showcaseContent.en
 
   function copyToClipboard(text, id) {
     if (navigator?.clipboard?.writeText) {
@@ -100,7 +100,7 @@ export default function TechnicalShowcasePage() {
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
               className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-fg-muted hover:text-fg hover:bg-surface-2 lg:hidden shadow-xs"
-              aria-label="Ouvrir le sommaire"
+              aria-label="Open contents"
             >
               <Menu size={18} />
             </button>
@@ -110,8 +110,8 @@ export default function TechnicalShowcasePage() {
               type="button"
               onClick={toggleSidebar}
               className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors shadow-xs"
-              title={sidebarCollapsed ? 'Déplier le sommaire' : 'Replier le sommaire'}
-              aria-label={sidebarCollapsed ? 'Déplier le sommaire' : 'Replier le sommaire'}
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               {sidebarCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
             </button>
@@ -144,7 +144,7 @@ export default function TechnicalShowcasePage() {
             <Link
               to="/cockpit"
               className="flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-black text-accent hover:bg-accent hover:text-white transition-all shadow-xs"
-              title="Accéder au Cockpit Web PodMesh ('Proxmox en beaucoup mieux')"
+              title="Open PodMesh Web Cockpit"
             >
               <Zap size={14} className="animate-pulse" />
               <span>Cockpit Live</span>
@@ -181,7 +181,7 @@ export default function TechnicalShowcasePage() {
         />
 
         <main className="min-w-0 flex-1 space-y-8">
-          {/* Bannière Doctrinale Shaper OS : Tandem Humain ⇄ Agent IA & Sélecteur de Niveau */}
+          {/* Shaper OS Banner: Human ⇄ AI Agent Tandem & Perspective Selector */}
           <PerspectiveTandemSection
             tandemData={content.tandem}
             githubData={content.github}
@@ -191,7 +191,7 @@ export default function TechnicalShowcasePage() {
           />
 
           <AnimatePresence mode="wait">
-          {/* TAB 0: CATHÉDRALE FRACTALE 2D / 3D & MULTI-CLUSTERS ANTI-SPOF */}
+          {/* TAB 0: 2D / 3D FRACTAL CATHEDRAL & ANTI-SPOF MULTI-CLUSTER MESH */}
           {activeTab === 'cathedrale' && (
             <motion.div
               key="cathedrale"
@@ -259,7 +259,7 @@ export default function TechnicalShowcasePage() {
                 currentPerspective={currentPerspective}
               />
 
-              {/* 4 Strates Interactive Explorer */}
+              {/* 4 Strata Interactive Explorer */}
               <section className="space-y-4">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div>
@@ -274,7 +274,7 @@ export default function TechnicalShowcasePage() {
                 {/* SVG Visual Schema SHAPER OS v1.15 */}
                 <StrataSvgDiagram activeStrate={activeStrate} onSelectStrate={setActiveStrate} />
 
-                {/* Strate Tabs */}
+                {/* Stratum Tabs */}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {content.podmesh.strata.map((st) => (
                     <button
@@ -289,7 +289,7 @@ export default function TechnicalShowcasePage() {
                     >
                       <div className="flex items-center justify-between">
                         <span className="rounded-lg bg-accent px-2 py-0.5 text-xs font-black text-accent-fg">
-                          Strate {st.num}
+                          Stratum {st.num}
                         </span>
                         {activeStrate === st.num && <CheckCircle2 size={16} className="text-accent" />}
                       </div>
@@ -299,7 +299,7 @@ export default function TechnicalShowcasePage() {
                   ))}
                 </div>
 
-                {/* Active Strate Deep Dive Card */}
+                {/* Active Stratum Deep Dive Card */}
                 {(() => {
                   const curr = content.podmesh.strata.find((s) => s.num === activeStrate) || content.podmesh.strata[0]
                   return (
@@ -328,7 +328,7 @@ export default function TechnicalShowcasePage() {
                         </div>
                         <div className="rounded-xl border border-line bg-surface-2/40 p-4">
                           <p className="text-[11px] font-bold uppercase tracking-wider text-fg-faint">
-                            Politique Réseau
+                            Network Policy
                           </p>
                           <p className="mt-1.5 text-xs text-fg leading-relaxed">{curr.network}</p>
                         </div>
@@ -345,12 +345,12 @@ export default function TechnicalShowcasePage() {
                       {/* Code Sample / Protocol Snippet */}
                       <div className="mt-5 rounded-xl border border-line bg-canvas p-4 font-mono text-xs text-fg">
                         <div className="flex items-center justify-between text-[11px] text-fg-faint pb-2 border-b border-line">
-                          <span>{activeStrate === '1' ? 'POST /api/makers/poll Protocol' : activeStrate === '2' ? 'Recette Maker scellée' : 'Runtime cgroups v2 & userns'}</span>
+                          <span>{activeStrate === '1' ? 'POST /api/makers/poll Protocol' : activeStrate === '2' ? 'Sealed Maker recipe' : 'Runtime cgroups v2 & userns'}</span>
                           <span className="text-emerald-500 font-semibold">Strict SHA-256 Digest ✓</span>
                         </div>
                         <pre className="mt-3 overflow-x-auto text-[11px] leading-relaxed text-fg-muted">
                           {activeStrate === '1'
-                            ? `// Gouverneur de Strate 1 : Réponse canonique de travail
+                            ? `// Stratum 1 Governor: Canonical work assignment response
 {
   "ok": true,
   "work": [
@@ -368,20 +368,20 @@ export default function TechnicalShowcasePage() {
 }`
                             : activeStrate === '2'
                             ? `#!/usr/bin/env bash
-# Maker Strate 2 : Recette stamp.sh scellée
+# Stratum 2 Maker: Sealed stamp.sh recipe
 set -euo pipefail
 ROW_ID="$1"; CLASS="$2"; MATRIX="$3"; DIGEST="$4"
-# Vérification d'intégrité avant tout travail :
+# Cryptographic digest check before execution:
 REAL_DIGEST=$(b3sum "/var/lib/podmesh/matrices/\${MATRIX}.tar" | awk '{print $1}')
 [[ "blake3:\${REAL_DIGEST}" == "\${DIGEST}" ]] || exit 3
 podman create --userns=auto --cgroups=split --memory=\${SHAPER_PARAM_QUOTA_RAM_MB}m "\${MATRIX}"`
                             : activeStrate === '0'
-                            ? `# Strate 0 Sovereign Manager : Relocalisation à chaud 42ms
+                            ? `# Stratum 0 Sovereign Manager : Live Relocation 42ms
 btrfs subvolume snapshot -r /var/lib/podmesh/universes/univ-demo /snapshots/delta-01
 btrfs send -p /snapshots/base /snapshots/delta-01 | ssh worker-replica-host btrfs receive /universes/
 podman container checkpoint univ-demo --leave-running=false
 # Bascule Quorum Ed25519 epoch 42 -> Service Purring`
-                            : `// Strate 3 Client Sandbox
+                            : `// Stratum 3 Client Sandbox
 uid_map: 0 100000 65536
 gid_map: 0 100000 65536
 cgroups.controllers: cpu memory io pids
@@ -432,7 +432,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                 currentPerspective={currentPerspective}
               />
 
-              {/* SVG Topologie Fédérée Multi-Sites & PMBS Sync */}
+              {/* Multi-Site Federated Topology & PMBS Sync SVG */}
               <FederationDualLabSvgDiagram />
 
               {/* Op 10 Sandbox Boot Restore Interactive Wizard */}
@@ -450,7 +450,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                     onClick={() => setOp10Step((prev) => (prev + 1) % 4)}
                     className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-500"
                   >
-                    <Play size={14} /> Simuler Étape Suivante ({op10Step + 1}/4)
+                    <Play size={14} /> Simulate Next Step ({op10Step + 1}/4)
                   </button>
                 </div>
 
@@ -476,7 +476,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                               isCurrent ? 'bg-emerald-500 text-white' : 'bg-surface-2 text-fg-muted'
                             }`}
                           >
-                            Étape {s.step}
+                            Step {s.step}
                           </span>
                           {isPassed && <CheckCircle2 size={16} className="text-emerald-500" />}
                         </div>
@@ -492,7 +492,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
                     Op 10 Sandbox Container: <span className="text-emerald-600 dark:text-emerald-400 font-bold">pmbs-sandbox-boot-val-3199</span> (Duration: 1.1s • Health: PURRING)
                   </span>
-                  <span className="text-[11px] text-fg-muted">Signature Ed25519 Certifiée</span>
+                  <span className="text-[11px] text-fg-muted">Certified Ed25519 Signature</span>
                 </div>
               </section>
 
@@ -509,7 +509,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                     <br />
                     Chunking: <span className="text-accent font-semibold">Content-Defined 4MB Fixed-CAS</span>
                     <br />
-                    Taux Déduplication : <span className="text-emerald-500 font-bold">8.4x (88% économie stockage)</span>
+                    Deduplication Ratio: <span className="text-emerald-500 font-bold">8.4x (88% storage saved)</span>
                   </div>
                 </div>
 
@@ -520,7 +520,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                   </div>
                   <p className="text-xs leading-relaxed text-fg-muted">{content.pmbs.remoteSyncDesc}</p>
                   <div className="rounded-xl border border-line bg-surface-2 p-3 font-mono text-[11px] text-fg-muted">
-                    Flux Inter-Sites: <span className="text-fg font-bold">Datacenter Alpha (Région A) ⇄ Datacenter Beta (Région B)</span>
+                    Cross-Site Flow: <span className="text-fg font-bold">Datacenter Alpha (Region A) ⇄ Datacenter Beta (Region B)</span>
                     <br />
                     Chiffrement: <span className="text-sky-500 font-semibold">ChaCha20-Poly1305 over WireGuard</span>
                     <br />
@@ -573,7 +573,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                 currentPerspective={currentPerspective}
               />
 
-              {/* SVG Moteur Distribué Dédupliqué & Arbre de Merkle */}
+              {/* Deduplicated Distributed Engine & Merkle Tree SVG */}
               <MeshFsSvgDiagram />
 
               {/* Merkle Tree & Multi Engines Grid */}
@@ -612,8 +612,8 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                     {[
                       { name: 'ZFS Pool (zpool)', note: 'ARC Cache & Scrub natif' },
                       { name: 'Btrfs CoW', note: 'Subvolumes & Send/Receive' },
-                      { name: 'LVM Thin-Pool', note: 'Provisionnement élastique' },
-                      { name: 'ext4 Standard', note: 'Compatibilité universelle' },
+                      { name: 'LVM Thin-Pool', note: 'Elastic thin provisioning' },
+                      { name: 'ext4 Standard', note: 'Universal Linux compatibility' },
                     ].map((eng) => (
                       <div key={eng.name} className="rounded-xl border border-line bg-surface-2 p-3">
                         <p className="font-bold text-xs text-fg">{eng.name}</p>
@@ -632,7 +632,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                     {content.meshfs.cephComparisonTitle}
                   </h3>
                   <span className="rounded-full bg-danger/10 px-3 py-1 text-xs font-bold text-danger">
-                    Zéro Dépendance OSD
+                    Zero Ceph OSD Overhead
                   </span>
                 </div>
 
@@ -726,7 +726,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                       className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-[11px] font-semibold text-fg hover:bg-surface-2"
                     >
                       {copiedText === 'pve-cmd' ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
-                      <span>{copiedText === 'pve-cmd' ? 'Copié !' : 'Copier'}</span>
+                      <span>{copiedText === 'pve-cmd' ? 'Copied!' : 'Copy'}</span>
                     </button>
                   </div>
                   <pre className="mt-3 text-accent font-bold select-all">
@@ -737,7 +737,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                 {/* Storage.cfg Snippet */}
                 <div className="rounded-xl border border-line bg-surface-2/40 p-4 space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-fg">
-                    <span>Configuration automatique dans /etc/pve/storage.cfg</span>
+                    <span>Automated registration in /etc/pve/storage.cfg</span>
                     <span className="font-mono text-[11px] text-fg-muted">plugin: PVE::Storage::Custom::PodMeshPlugin</span>
                   </div>
                   <pre className="rounded-lg bg-canvas p-3 font-mono text-[11px] text-fg-muted overflow-x-auto leading-relaxed">
@@ -774,7 +774,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
               {/* APT Quickstart One-Liner */}
               <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-3">
                 <h3 className="text-sm font-bold text-fg flex items-center gap-2">
-                  <Zap className="text-amber-500" size={16} /> Configuration Rapide du Dépôt APT (Debian 12 / Ubuntu 24.04)
+                  <Zap className="text-amber-500" size={16} /> Quick Signed APT Repository Setup (Debian 13 / Trixie)
                 </h3>
                 <div className="relative rounded-xl border border-line bg-canvas p-3 font-mono text-xs text-fg">
                   <div className="flex items-center justify-between">
@@ -793,7 +793,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                       className="ml-2 flex shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 text-[11px] font-semibold text-fg hover:bg-surface-2"
                     >
                       {copiedText === 'apt-setup' ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
-                      <span>{copiedText === 'apt-setup' ? 'Copié' : 'Copier'}</span>
+                      <span>{copiedText === 'apt-setup' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
                 </div>
@@ -832,7 +832,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                           className="flex items-center gap-1 text-[11px] text-accent font-semibold hover:underline shrink-0 ml-2"
                         >
                           {copiedText === pkg.name ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
-                          <span>{copiedText === pkg.name ? 'Copié' : 'Copier'}</span>
+                          <span>{copiedText === pkg.name ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
                     </div>
@@ -849,7 +849,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                       {content.downloads.cliTitle}
                     </h3>
                     <p className="text-xs text-fg-muted mt-1">
-                      Commandes administratives validées sous SHAPER OS v1.15.
+                      Verified administrative CLI commands under SHAPER OS v1.15.
                     </p>
                   </div>
 
@@ -887,7 +887,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
                           ) : (
                             <Copy size={12} />
                           )}
-                          <span>{copiedText === `cli-${cliCategory}-${idx}` ? 'Copié' : 'Copier'}</span>
+                          <span>{copiedText === `cli-${cliCategory}-${idx}` ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
                       <p className="font-sans text-[11px] text-fg-muted mt-1 mb-2.5">{snippet.desc}</p>
@@ -941,7 +941,7 @@ network: veth-podmesh-prod <-> br-client-isolated`}
           <div className="flex items-center gap-3">
             <span className="site-display text-lg font-black tracking-tight text-fg">PodMesh</span>
             <div className="h-4 w-[1px] bg-line opacity-80" aria-hidden="true" />
-            <span className="text-xs text-fg-muted font-medium">Documentation Technique Publique &amp; Spécifications Souveraines</span>
+            <span className="text-xs text-fg-muted font-medium">Public Technical Documentation &amp; Sovereign Architecture Specifications</span>
           </div>
           <div className="flex items-center gap-4 text-xs text-fg-muted">
             <span>SHAPER OS v1.15</span>

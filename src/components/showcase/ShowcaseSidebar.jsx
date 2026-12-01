@@ -134,10 +134,10 @@ export default function ShowcaseSidebar({
   onToggleCollapsed,
   mobileOpen,
   onCloseMobile,
-  locale = 'fr',
+  locale = 'en',
 }) {
   const drawerRef = useRef(null)
-  const lang = UI_TEXT[locale] || UI_TEXT.fr
+  const lang = UI_TEXT[locale] || UI_TEXT.en
 
   // Close mobile drawer on Escape key
   useEffect(() => {

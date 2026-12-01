@@ -1,14 +1,14 @@
 /**
- * PodMesh Cockpit — Base de données et Modèle d'état temps réel
- * Reflète l'architecture souveraine SHAPER OS v1.15 et les 4 laboratoires :
- * Lab 1 Fonderie, Lab 2 pve-site-b, Lab 3 pve-site-a, Lab 4 Arbiter/Fencing.
+ * PodMesh Cockpit — Real-Time Cluster State & Topology Model
+ * Models the sovereign SHAPER OS v1.15 architecture across 4 laboratories:
+ * Lab 1 Foundry, Lab 2 pve-site-b, Lab 3 pve-site-a, Lab 4 Arbiter/Fencing.
  */
 
 export const INITIAL_LABS = [
   {
     id: 'lab-1-foundry',
     label: 'Lab 1 — Fonderie & Registres',
-    sublabel: 'Station Hôte Baremetal & Hub PMBS',
+    sublabel: 'Bare-Metal Workstation Host & PMBS Hub',
     host: 'foundry-node-01',
     ip: '203.0.113.10',
     wgIp: '203.0.113.14',
@@ -36,13 +36,13 @@ export const INITIAL_LABS = [
   },
   {
     id: 'lab-2-pve-site-b',
-    label: 'Lab 2 — pve-site-b (Témoin)',
-    sublabel: 'Sanctuaire de Stabilité Proxmox 8 Baseline',
+    label: 'Lab 2 — pve-site-b (Witness)',
+    sublabel: 'Proxmox 8 Baseline Stability Sanctuary',
     host: 'pve-site-b',
     ip: '203.0.113.20',
     wgIp: '10.200.0.203',
     wgInterface: 'wg-podmesh',
-    role: 'Laboratoire Témoin & Sanctuaire Haute Disponibilité',
+    role: 'Witness Lab & High-Availability Sanctuary',
     specs: {
       cpu: '8 vCPUs Intel Xeon E5',
       ram: '16 Go ECC',
@@ -68,18 +68,18 @@ export const INITIAL_LABS = [
       { id: '9110', name: 'podmesh-build', ip: '198.51.100.30', role: 'Builder', state: 'RUNNING' },
       { id: '9111', name: 'podmesh-registry', ip: '198.51.100.31', role: 'OCI Cache', state: 'RUNNING' },
     ],
-    tags: ['Témoin', 'Proxmox 8', '50 Conteneurs', 'Baseline'],
+    tags: ['Witness', 'Proxmox 8', '50 Containers', 'Baseline'],
     color: '#0f6b46', // Accent Green
   },
   {
     id: 'lab-3-pve-site-a',
     label: 'Lab 3 — pve-site-a (Haute Vitesse)',
-    sublabel: 'Laboratoire Haute Fréquence & Live CRIU',
+    sublabel: 'High-Frequency Lab & Live CRIU',
     host: 'pve-site-a',
     ip: '203.0.113.30',
     wgIp: '203.0.113.50',
     wgInterface: 'wg-podmesh',
-    role: 'Intégration Continue, Live Migration CRIU & Injection Chaos',
+    role: 'Continuous Integration, Live CRIU Migration & Chaos Drills',
     specs: {
       cpu: '20 vCPUs Proxmox 9.2.21',
       ram: '43 Go RAM disponible',
@@ -109,7 +109,7 @@ export const INITIAL_LABS = [
     ip: '198.51.100.99',
     wgIp: '203.0.113.99',
     wgInterface: 'wg-podmesh',
-    role: 'Témoin Impartial, Quorum 3/4 & Fencing STONITH Automatique',
+    role: 'Impartial Witness, 3/4 Quorum & Automated STONITH Fencing',
     specs: {
       cpu: '4 vCPUs Impartial',
       ram: '4 Go ECC',
@@ -127,7 +127,7 @@ export const INITIAL_LABS = [
     health: 100,
     publicKey: 'PubK:3c6b8401e4a19b48c7d0e1f2a3b4c5d6e7f8a9b0',
     residentSpaces: [],
-    quorumVotes: '3 / 4 Validé (Majorité absolue)',
+    quorumVotes: '3 / 4 Verified (Strict Majority)',
     stonithArmed: true,
     splitBrainIncidents: 0,
     tags: ['Arbiter', 'Quorum', 'STONITH', 'Fencing'],
@@ -213,9 +213,9 @@ export const INITIAL_WIREGUARD_LINKS = [
 export const INITIAL_SPACES = [
   {
     id: 'espace-vox-clinic',
-    label: 'Espace Vox Clinic & Softphone',
-    category: 'Téléphonie & IA Aizuchi Temps Réel',
-    description: 'Univers complet SIP/WebRTC, streaming audio bidirectionnel, agent IA réactif et passerelle VoIP.',
+    label: 'Vox Clinic & Softphone Space',
+    category: 'Real-Time Telephony & Aizuchi Voice AI',
+    description: 'Complete SIP/WebRTC space with bidirectional audio streaming, low-latency voice AI agent, and VoIP gateway.',
     currentLab: 'lab-3-pve-site-a',
     stratum: 2,
     authority: 'Govern by Writing (MariaDB 11.4 vox_ledger)',
@@ -228,7 +228,7 @@ export const INITIAL_SPACES = [
     services: [
       {
         id: 'svc-vox-sipgw',
-        name: 'Passerelle SIP & WebRTC (SuperSipGw)',
+        name: 'SIP & WebRTC Gateway (SuperSipGw)',
         kind: 'Ingress / VoIP Daemon',
         port: 5060,
         protocol: 'UDP/TCP/TLS',
@@ -265,9 +265,9 @@ export const INITIAL_SPACES = [
   },
   {
     id: 'espace-saas-boutiques',
-    label: 'Espace SaaS Boutiques & Commerce',
+    label: 'SaaS Storefronts & Commerce Space',
     category: 'E-Commerce & Gestion Multi-Tenant',
-    description: 'Univers de boutiques souveraines avec isolation userns-v1 et synchronisation instantanée.',
+    description: 'Sovereign multi-storefront space with strict userns-v1 isolation and instant CAS synchronization.',
     currentLab: 'lab-2-pve-site-b',
     stratum: 2,
     authority: 'Govern by Writing (MariaDB 11.4 demo_governor_ledger)',
@@ -318,9 +318,9 @@ export const INITIAL_SPACES = [
   },
   {
     id: 'espace-ged-hds',
-    label: 'Espace Clinique GED & Consentements HDS',
-    category: 'Santé HDS & Données Critiques',
-    description: 'Gestion Électronique des Documents médicaux scellés cryptographiquement et audit d\'accès immuable.',
+    label: 'Clinical DMS & Healthcare Consent Space',
+    category: 'Healthcare Compliance & Critical Records',
+    description: 'Cryptographically sealed medical document management with immutable access audit trails.',
     currentLab: 'lab-2-pve-site-b',
     stratum: 2,
     authority: 'Scellage Cryptographique SHA-256 + Invariance POSIX',
@@ -333,7 +333,7 @@ export const INITIAL_SPACES = [
     services: [
       {
         id: 'svc-ged-app',
-        name: 'Interface Consultation Médecins & Patients',
+        name: 'Physician & Patient Consultation Portal',
         kind: 'HDS Medical Web UI',
         port: 8092,
         protocol: 'HTTPS',
@@ -342,7 +342,7 @@ export const INITIAL_SPACES = [
       },
       {
         id: 'svc-ged-vault',
-        name: 'Coffre-Fort Numérique & Signatures ED25519',
+        name: 'Cryptographic Vault & Ed25519 Signatures',
         kind: 'Immutable Audit Vault',
         port: 8443,
         protocol: 'mTLS',
@@ -370,9 +370,9 @@ export const INITIAL_SPACES = [
   },
   {
     id: 'espace-meshfs-ledger',
-    label: 'Espace Registre Merkle & Deduplication CAS',
-    category: 'Infrastructure Système & Stockage Distribué',
-    description: 'Moteur central de déduplication CAS (Ratio 1.12x), synchronisation incrémentale et vérification Merkle DAG.',
+    label: 'Merkle Registry & CAS Deduplication Space',
+    category: 'System Infrastructure & Distributed Storage',
+    description: 'Core CAS deduplication engine (1.12x ratio), incremental synchronization, and Merkle DAG verification.',
     currentLab: 'lab-1-foundry',
     stratum: 2,
     authority: 'Loi Btrfs/ZFS Snapshot & Contrat Hash Merkle',
@@ -385,7 +385,7 @@ export const INITIAL_SPACES = [
     services: [
       {
         id: 'svc-meshfs-engine',
-        name: 'Démon MeshFS CAS & Merkle Verifier',
+        name: 'MeshFS CAS Daemon & Merkle Verifier',
         kind: 'Storage Core Daemon',
         port: 9472,
         protocol: 'gRPC / TCP',
@@ -418,7 +418,7 @@ export const GUICHET_SOVEREIGN_NODE = {
   id: 'guichet-edge-ingress',
   label: 'Guichet Souverain (Edge Gate)',
   stratum: 0,
-  role: 'Point d\'Entrée & Orchestration Frontale L4-L7',
+  role: 'L4-L7 Ingress & Edge Orchestration Gateway',
   protocols: ['HTTPS (443)', 'HTTP/3 QUIC', 'WireGuard (51820)', 'SIP/TLS (5061)', 'gRPC (9472)'],
   certificates: 'Automatiques Let\'s Encrypt / ZeroSSL (ED25519 + RSA 4096)',
   ingressStatus: 'PURRING',

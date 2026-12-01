@@ -136,7 +136,7 @@ export const MULTI_CLUSTER_INFRA = {
       status: 'HOT_STANDBY',
       packetLoss: 0.0,
       lastHandshake: '3s ago',
-      spofProtection: 'Contournement immédiat si le site central est déconnecté',
+      spofProtection: 'Immediate direct mesh bypass if the primary hub becomes unreachable',
     },
   ],
 }

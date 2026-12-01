@@ -62,11 +62,11 @@ export default function WireGuardTopologyGraph({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
               </span>
-              Mesh 100% Chiffré ChaCha20-Poly1305
+              100% Encrypted ChaCha20-Poly1305 Mesh
             </span>
           </div>
           <p className="mt-1 text-xs text-fg-muted">
-            Topologie pair-à-pair sans SPOF · Handshake permanent &lt; 5s · Arbitrage Quorum 3/4 Anti Split-Brain
+            Zero-SPOF peer-to-peer topology · Persistent handshake &lt; 5s · 3/4 Anti-Split-Brain Quorum
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function WireGuardTopologyGraph({
             }`}
           >
             <Radio size={14} className={meshPingActive ? 'animate-pulse text-accent' : ''} />
-            {meshPingActive ? 'Sondage Mesh RTT...' : 'Vérifier RTT Mesh'}
+            {meshPingActive ? 'Probing Mesh RTT...' : 'Probe Mesh RTT'}
           </button>
         </div>
       </div>
@@ -354,7 +354,7 @@ export default function WireGuardTopologyGraph({
                         className="fill-current text-[10px] font-bold"
                         fill="var(--color-fg, #10231b)"
                       >
-                        {residentCount} Espace{residentCount > 1 ? 's' : ''} actif{residentCount > 1 ? 's' : ''}
+                        {residentCount} active Space{residentCount !== 1 ? 's' : ''}
                       </text>
                     </g>
                   )}
@@ -391,7 +391,7 @@ export default function WireGuardTopologyGraph({
           {/* Quick interactive hint */}
           <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-md border border-line bg-surface/90 px-2.5 py-1 text-[11px] text-fg-muted backdrop-blur-sm">
             <Info size={13} className="text-accent" />
-            <span>Cliquez sur un Lab pour inspecter ses conteneurs ou sur une liaison pour voir le flux.</span>
+            <span>Click any Lab node to inspect its workloads or click any tunnel link to inspect live traffic.</span>
           </div>
         </div>
 
@@ -408,7 +408,7 @@ export default function WireGuardTopologyGraph({
                   onClick={() => setSelectedLink(null)}
                   className="text-xs font-semibold text-fg-muted hover:text-fg"
                 >
-                  Fermer
+                  Close
                 </button>
               </div>
 
@@ -417,7 +417,7 @@ export default function WireGuardTopologyGraph({
                   {labs.find((l) => l.id === selectedLink.from)?.host} ⇄ {labs.find((l) => l.id === selectedLink.to)?.host}
                 </h3>
                 <p className="mt-1 text-xs text-fg-muted">
-                  Tunnel chiffré permanent direct sans proxy intermédiaire
+                  Direct persistent encrypted tunnel with zero intermediate proxy
                 </p>
               </div>
 
@@ -431,11 +431,11 @@ export default function WireGuardTopologyGraph({
                   <p className="text-base font-black text-fg">Il y a {selectedLink.lastHandshakeSeconds}s</p>
                 </div>
                 <div className="rounded-lg border border-line bg-surface p-2.5">
-                  <span className="text-[11px] text-fg-muted">Débit TX</span>
+                  <span className="text-[11px] text-fg-muted">TX Throughput</span>
                   <p className="text-sm font-bold text-signal">{selectedLink.txSpeedMb} Mb/s</p>
                 </div>
                 <div className="rounded-lg border border-line bg-surface p-2.5">
-                  <span className="text-[11px] text-fg-muted">Débit RX</span>
+                  <span className="text-[11px] text-fg-muted">RX Throughput</span>
                   <p className="text-sm font-bold text-warm">{selectedLink.rxSpeedMb} Mb/s</p>
                 </div>
               </div>
@@ -450,7 +450,7 @@ export default function WireGuardTopologyGraph({
                   <span className="font-bold text-accent">{selectedLink.packetLoss}%</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-fg-muted">État MTU</span>
+                  <span className="text-fg-muted">MTU Status</span>
                   <span className="font-mono text-fg">1420 octets (Clamp MSS)</span>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export default function WireGuardTopologyGraph({
                 <div className="flex items-center gap-2">
                   <Server size={16} className="text-accent" />
                   <span className="text-xs font-bold uppercase tracking-wider text-fg-muted">
-                    Fiche Nœud Laboratoire
+                    Lab Node Inspector
                   </span>
                 </div>
                 <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-bold text-accent">
@@ -484,13 +484,13 @@ export default function WireGuardTopologyGraph({
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-fg-muted">
-                    <Zap size={13} /> Mémoire Vive
+                    <Zap size={13} /> System RAM
                   </span>
                   <span className="font-semibold text-fg">{activeLab.specs.ram}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-fg-muted">
-                    <HardDrive size={13} /> Stockage Local
+                    <HardDrive size={13} /> Local Storage
                   </span>
                   <span className="font-semibold text-fg">{activeLab.specs.storage}</span>
                 </div>
@@ -513,7 +513,7 @@ export default function WireGuardTopologyGraph({
 
                 <div className="rounded-lg border border-line bg-surface p-2.5">
                   <div className="flex justify-between text-[11px] text-fg-muted">
-                    <span>RAM Utilisée</span>
+                    <span>Used RAM</span>
                     <span className="font-bold">{activeLab.metrics.ramUsage}%</span>
                   </div>
                   <div className="mt-1.5 h-1.5 w-full rounded-full bg-surface-2 overflow-hidden">
@@ -532,7 +532,7 @@ export default function WireGuardTopologyGraph({
                   <span className="font-bold text-fg">{activeLab.wgIp}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-fg-muted">IP Réseau Local:</span>
+                  <span className="text-fg-muted">Local LAN IP:</span>
                   <span className="text-fg">{activeLab.ip}</span>
                 </div>
                 <div className="truncate text-[10px] text-fg-muted">
@@ -543,14 +543,14 @@ export default function WireGuardTopologyGraph({
               {/* Resident Spaces in this Lab */}
               <div>
                 <h4 className="mb-2 text-xs font-bold text-fg flex items-center justify-between">
-                  <span>Espaces résidents ({activeLab.residentSpaces?.length || 0})</span>
+                  <span>Resident spaces ({activeLab.residentSpaces?.length || 0})</span>
                   {activeLab.residentSpaces?.length > 0 && (
                     <button
                       type="button"
                       onClick={() => onOpenTeleport && onOpenTeleport(activeLab.residentSpaces[0])}
                       className="text-[11px] font-bold text-accent hover:underline flex items-center gap-1"
                     >
-                      <ArrowRightLeft size={12} /> Téléporter
+                      <ArrowRightLeft size={12} /> Teleport
                     </button>
                   )}
                 </h4>
@@ -578,8 +578,8 @@ export default function WireGuardTopologyGraph({
                 ) : (
                   <p className="rounded-lg border border-dashed border-line p-3 text-center text-xs text-fg-muted">
                     {activeLab.id === 'lab-4-arbiter'
-                      ? 'Nœud Quorum & STONITH Dédié (Aucun espace applicatif pour pure impartialité)'
-                      : 'Aucun espace résident actuellement.'}
+                      ? 'Dedicated Quorum & STONITH Witness Node (Zero application workloads for strict impartiality)'
+                      : 'No resident spaces currently assigned.'}
                   </p>
                 )}
               </div>

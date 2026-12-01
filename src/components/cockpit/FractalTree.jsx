@@ -80,7 +80,7 @@ export default function FractalTree({
             </span>
           </div>
           <p className="mt-1 text-xs text-fg-muted">
-            Hiérarchie souveraine SHAPER OS v1.15 : isolation étanche des juridictions, de la Strate 0 (Hôte) aux Briques Strate 3.
+            Sovereign SHAPER OS v1.15 hierarchy: strict jurisdictional isolation from Stratum 0 (Host) to Stratum 3 Components.
           </p>
         </div>
 
@@ -90,14 +90,14 @@ export default function FractalTree({
             onClick={expandAll}
             className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-fg-muted hover:border-accent hover:text-fg"
           >
-            Déplier Tout
+            Expand All
           </button>
           <button
             type="button"
             onClick={collapseAll}
             className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-fg-muted hover:border-accent hover:text-fg"
           >
-            Replier Tout
+            Collapse All
           </button>
         </div>
       </div>
@@ -110,7 +110,7 @@ export default function FractalTree({
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Filtrer un atelier, espace ou service..."
+            placeholder="Filter labs, spaces, or services..."
             className="w-full rounded-xl border border-line bg-canvas py-1.5 pl-9 pr-3 text-xs text-fg placeholder-fg-muted focus:border-accent focus:outline-none"
           />
         </div>
@@ -128,7 +128,7 @@ export default function FractalTree({
                   : 'bg-surface-2 text-fg-muted hover:text-fg'
               }`}
             >
-              {key === 'all' ? 'Tous' : key}
+              {key === 'all' ? 'All' : key}
             </button>
           ))}
         </div>
@@ -163,7 +163,7 @@ export default function FractalTree({
 
               <div className="flex items-center gap-4 text-xs font-mono">
                 <div className="hidden sm:block text-right">
-                  <span className="text-fg-muted text-[11px]">Débit Global</span>
+                  <span className="text-fg-muted text-[11px]">Aggregate Throughput</span>
                   <p className="font-bold text-signal">
                     ▼ {guichet.inboundBandwidthMbps} Mb/s · ▲ {guichet.outboundBandwidthMbps} Mb/s
                   </p>
@@ -192,11 +192,11 @@ export default function FractalTree({
                       </p>
                     </div>
                     <div className="rounded-lg border border-line bg-surface-2/50 p-2.5">
-                      <span className="text-[11px] text-fg-muted">Sécurité & Certificats</span>
+                      <span className="text-[11px] text-fg-muted">Security & Certificates</span>
                       <p className="mt-1 font-semibold text-fg">{guichet.certificates}</p>
                     </div>
                     <div className="rounded-lg border border-line bg-surface-2/50 p-2.5">
-                      <span className="text-[11px] text-fg-muted">Connexions Actives</span>
+                      <span className="text-[11px] text-fg-muted">Active Connections</span>
                       <p className="mt-1 text-sm font-black text-accent">
                         {guichet.activeConnections.toLocaleString()} sessions TLS
                       </p>
@@ -275,7 +275,7 @@ export default function FractalTree({
                         {/* Hardware summary bar */}
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs">
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-fg">Hôte :</span>
+                            <span className="font-semibold text-fg">Host:</span>
                             <span className="font-mono text-fg-muted">{lab.host}</span>
                             <span className="text-line">|</span>
                             <span className="font-mono text-fg-muted">WG: {lab.wgIp}</span>
@@ -285,7 +285,7 @@ export default function FractalTree({
                           </div>
                         </div>
 
-                        {/* LEVEL 2 : ESPACES RESIDENTS DANS CET ATELIER */}
+                        {/* LEVEL 2: RESIDENT SPACES IN THIS LAB */}
                         <div className="space-y-2.5 pl-3 sm:pl-5 border-l-2 border-line">
                           {residentSpacesList.length > 0 ? (
                             residentSpacesList.map((space) => {
@@ -315,7 +315,7 @@ export default function FractalTree({
                                       <div>
                                         <div className="flex items-center gap-2">
                                           <span className="rounded bg-warm/15 px-1 py-0.2 text-[9px] font-black uppercase text-warm">
-                                            ESPACE
+                                            SPACE
                                           </span>
                                           <h5 className="text-xs font-black text-fg">{space.label}</h5>
                                         </div>
@@ -332,10 +332,10 @@ export default function FractalTree({
                                           onOpenTeleport(space.id)
                                         }}
                                         className="inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-bold text-accent transition-all hover:bg-accent hover:text-white shadow-xs"
-                                        title="Déplacement à chaud sous SLA 1,6 s"
+                                        title="Live relocation within 1.6 s SLA"
                                       >
                                         <ArrowRightLeft size={13} />
-                                        <span>Téléporter 1-Clic</span>
+                                        <span>1-Click Teleport</span>
                                       </button>
                                       <span className="rounded bg-accent/10 px-2 py-0.5 text-[10px] font-bold text-accent">
                                         PURRING
@@ -359,17 +359,17 @@ export default function FractalTree({
                                         {/* Teleport SLA & Metrics */}
                                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface p-2 text-[11px]">
                                           <span className="text-fg-muted font-medium">
-                                            SLA Déplacement : <b className="text-accent">{space.teleportDowntimeSla}</b>
+                                            Teleport SLA: <b className="text-accent">{space.teleportDowntimeSla}</b>
                                           </span>
                                           <span className="text-fg-muted font-mono">
-                                            RAM: {space.memUsageMb} Mo · CPU: {space.cpuUsage}% · Stockage: {space.storageMb} Mo
+                                            RAM: {space.memUsageMb} MB · CPU: {space.cpuUsage}% · Storage: {space.storageMb} MB
                                           </span>
                                         </div>
 
-                                        {/* LEVEL 3 : SERVICES (Briques Internes Strate 3) */}
+                                        {/* LEVEL 3: SERVICES (Stratum 3 Internal Components) */}
                                         <div className="space-y-1.5">
                                           <span className="text-[10px] font-bold uppercase tracking-wider text-fg-muted">
-                                            Services & Briques Strate 3 ({space.services.length})
+                                            Stratum 3 Services & Components ({space.services.length})
                                           </span>
                                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             {space.services.map((svc) => (
@@ -412,8 +412,8 @@ export default function FractalTree({
                           ) : (
                             <div className="rounded-lg border border-dashed border-line bg-surface p-3 text-center text-xs text-fg-muted">
                               {lab.id === 'lab-4-arbiter'
-                                ? 'Atelier Témoin Quorum & Fencing STONITH dédié (zéro espace applicatif pour pureté d\'arbitrage).'
-                                : 'Aucun espace résident dans cet atelier.'}
+                                ? 'Dedicated Quorum Witness & STONITH Fencing Node (zero application workloads for impartial arbitration).'
+                                : 'No resident spaces in this lab.'}
                             </div>
                           )}
                         </div>

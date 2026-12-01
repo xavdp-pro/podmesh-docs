@@ -51,7 +51,7 @@ export default function Fractal2DCanvas({
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Rechercher un espace (ex: Fleuriste, Vox Clinic, CRM-Rep, MariaDB)..."
+            placeholder="Search spaces (e.g. Florist, Vox Clinic, CRM-Rep, MariaDB)..."
             className="w-full rounded-xl border border-line bg-canvas py-2 pl-9 pr-3 text-xs text-fg placeholder-fg-muted focus:border-accent focus:outline-none"
           />
         </div>
@@ -83,7 +83,7 @@ export default function Fractal2DCanvas({
 
       {/* 2D FRACTAL VISUAL TREE STRUCTURE */}
       <div className="space-y-6">
-        {/* ÉTAGE 0 : RACINE SOUVERAINE */}
+        {/* STAGE 0: SOVEREIGN ROOT */}
         <div className="rounded-2xl border-2 border-indigo-500/40 bg-gradient-to-r from-indigo-950/20 via-surface to-surface p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
             <div className="flex items-center gap-3">
@@ -98,15 +98,15 @@ export default function Fractal2DCanvas({
                   </span>
                 </div>
                 <p className="text-xs text-fg-muted mt-0.5">
-                  Quorum Consensus: <b className="text-emerald-400">{root.activeReplicationQuorum}</b> · Intégrité Stockage: <b className="text-accent">{root.meshfsIntegrity}</b>
+                  Quorum Consensus: <b className="text-emerald-400">{root.activeReplicationQuorum}</b> · Storage Integrity: <b className="text-accent">{root.meshfsIntegrity}</b>
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <span className="text-[10px] uppercase font-bold text-fg-muted">Capacité Totale</span>
-                <p className="text-xs font-mono font-bold text-fg">{root.totalSpacesCount}+ Espaces Actifs</p>
+                <span className="text-[10px] uppercase font-bold text-fg-muted">Total Capacity</span>
+                <p className="text-xs font-mono font-bold text-fg">{root.totalSpacesCount}+ Active Spaces</p>
               </div>
               <button
                 type="button"
@@ -118,7 +118,7 @@ export default function Fractal2DCanvas({
             </div>
           </div>
 
-          {/* ÉTAGE 1 : GOUVERNEUR RACINE & MASTER LEDGER */}
+          {/* STAGE 1: ROOT GOVERNOR & MASTER LEDGER */}
           {rootGov && (
             <div className="mt-5 space-y-5">
               <div
@@ -156,7 +156,7 @@ export default function Fractal2DCanvas({
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
                         <Zap size={13} /> Makers au service du Gouverneur ({rootGov.makers?.length})
                       </span>
-                      <span className="text-[10px] text-fg-muted font-mono">Cycle Pull continu sans écoute TCP</span>
+                      <span className="text-[10px] text-fg-muted font-mono">Continuous outbound PULL loop with zero TCP listeners</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -180,7 +180,7 @@ export default function Fractal2DCanvas({
                           <p className="text-[10px] text-fg-muted mt-1 truncate">{maker.role}</p>
                           <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-fg-muted border-t border-line/60 pt-1">
                             <span>Cycle: {maker.lastCycle}</span>
-                            <span>{maker.dispatchedTasks} tâches</span>
+                            <span>{maker.dispatchedTasks} tasks</span>
                           </div>
                         </div>
                       ))}
@@ -189,15 +189,15 @@ export default function Fractal2DCanvas({
                 )}
               </div>
 
-              {/* ÉTAGE 2 : GOUVERNEURS SAAS CLUSTERS (Boutiques, Telecom, CRM-Rep...) */}
+              {/* STAGE 2: DOMAIN SAAS GOVERNORS (Commerce, Telecom, CRM-Rep...) */}
               {(filterLevel === 'all' || filterLevel === 'saas' || filterLevel === 'spaces') && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
-                      <Layers size={14} /> Gouverneurs SaaS Métiers ({rootGov.saasGovernors?.length})
+                      <Layers size={14} /> Domain SaaS Governors ({rootGov.saasGovernors?.length})
                     </h4>
                     <span className="text-[11px] text-fg-muted">
-                      1 Gouverneur SaaS pilote N Espaces Clients indépendamment des nœuds physiques
+                      1 SaaS Governor orchestrates N Client Spaces independently of physical hosts
                     </span>
                   </div>
 
@@ -237,7 +237,7 @@ export default function Fractal2DCanvas({
                               <div>
                                 <h5 className="font-bold text-fg text-sm">{sg.name}</h5>
                                 <p className="text-[11px] text-fg-muted">
-                                  {sg.category} · <b className="text-emerald-400">{sg.managedSpacesCount} Espaces Gérés</b>
+                                  {sg.category} · <b className="text-emerald-400">{sg.managedSpacesCount} Managed Spaces</b>
                                 </p>
                               </div>
                             </div>
@@ -259,7 +259,7 @@ export default function Fractal2DCanvas({
                             </div>
                           </div>
 
-                          {/* ÉTAGE 3 : ESPACES CLIENTS DÉPLOYÉS */}
+                          {/* STAGE 3: DEPLOYED CLIENT SPACES */}
                           {!isCollapsed && (
                             <div className="p-4 space-y-4">
                               <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
@@ -307,16 +307,16 @@ export default function Fractal2DCanvas({
                                           <span className="font-mono font-bold text-fg">{space.metrics.ramUsageMb} / {space.metrics.ramQuotaMb} Mo</span>
                                         </div>
                                         <div className="rounded-lg bg-surface p-2 border border-line">
-                                          <span className="text-[10px] text-fg-muted block">Stockage CAS</span>
+                                          <span className="text-[10px] text-fg-muted block">CAS Storage</span>
                                           <span className="font-mono font-bold text-fg">{(space.metrics.diskUsageMb / 1024).toFixed(1)} / {(space.metrics.diskQuotaMb / 1024).toFixed(0)} Go</span>
                                         </div>
                                       </div>
 
-                                      {/* ÉTAGE 4 : CELLULES SOUCHES DE L'ESPACE (Stem Cells) */}
+                                      {/* STAGE 4: SPACE STEM CELLS */}
                                       <div className="mt-3 pt-2.5 border-t border-line space-y-1.5">
                                         <span className="text-[10px] font-bold uppercase tracking-wider text-fg-muted flex items-center justify-between">
                                           <span>Cellules Applicatives ({space.cells?.length})</span>
-                                          <span className="font-mono text-accent">SLA Téléport: {space.slaTeleport}</span>
+                                          <span className="font-mono text-accent">Teleport SLA: {space.slaTeleport}</span>
                                         </span>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -360,7 +360,7 @@ export default function Fractal2DCanvas({
                                           }}
                                           className="text-accent hover:underline font-bold flex items-center gap-1"
                                         >
-                                          <ArrowRightLeft size={12} /> Téléporter (1,6 s)
+                                          <ArrowRightLeft size={12} /> Teleport (1,6 s)
                                         </button>
                                       </div>
                                     </div>

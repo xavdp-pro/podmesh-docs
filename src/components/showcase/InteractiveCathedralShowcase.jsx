@@ -41,18 +41,18 @@ export default function InteractiveCathedralShowcase() {
   const [activeSubTab, setActiveSubTab] = useState('3d') // '3d', '2d', 'multicluster-vpn'
   const [selectedNode, setSelectedNode] = useState({
     id: 'space-boutique-fleuriste',
-    name: 'Espace Boutique Fleuriste de la Paix',
+    name: 'La Paix Florist Storefront Space',
     type: 'space',
     data: INITIAL_FRACTAL_ROOT.governors[0].saasGovernors[0].activeSpacesList[0],
   })
 
-  // Mode Source : Simulation Démo interactive vs Vérité Réelle du Fer (Labos connectés)
+  // Telemetry source mode: Interactive Simulation vs Live Hardware Iron
   const [dataSourceMode, setDataSourceMode] = useState('simulation') // 'simulation' ou 'live_hardware'
   const [teleportModalOpen, setTeleportModalOpen] = useState(false)
   const [teleportSpaceId, setTeleportSpaceId] = useState(null)
   const [livePulse, setLivePulse] = useState(0)
 
-  // Pulsation de télémétrie vivante toutes les 3 secondes
+  // Live telemetry heartbeat every 3 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setLivePulse((p) => p + 1)
@@ -115,30 +115,30 @@ export default function InteractiveCathedralShowcase() {
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400">
                 <ShieldCheck size={14} />
-                <span>100% Souverain · Sans Hyperviseur Propriétaire</span>
+                <span>100% Sovereign · Zero Proprietary Hypervisor Lock-In</span>
               </span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-fg">
-              Cathédrale Fractale & Interconnexion Multi-Clusters
+              Fractal Cathedral & Multi-Cluster Mesh Interconnect
             </h2>
             <p className="text-xs sm:text-sm text-fg-muted max-w-3xl leading-relaxed">
-              S'affranchit de la vision matérielle restrictive des hyperviseurs. La <strong>Racine</strong> tient le Master Ledger sur socket Unix privé, pilote les <strong>Makers</strong> (Pull Loops), qui régulent les <strong>SaaS Clusters</strong> (Boutiques, Téléphonie Vox Clinic, CRM-Rep) abritant chacun jusqu'à <strong>1000+ Espaces Clients étanches</strong>.
+              Decouples logical orchestration from physical host boundaries. The <strong>Root</strong> maintains the Master Ledger over a private Unix socket and drives outbound <strong>Makers</strong> (Pull Loops) governing domain <strong>SaaS Clusters</strong> (Commerce, Vox Clinic Telephony, CRM-Rep), each hosting <strong>1,000+ isolated Client Spaces</strong>.
             </p>
           </div>
 
-          {/* Mode Switcher : Démo interactive type jeu vidéo */}
+          {/* Mode Switcher: Interactive Didactic Simulator */}
           <div className="flex flex-col items-end gap-2">
             <div className="flex items-center rounded-2xl border border-amber-500/30 bg-amber-500/10 p-1 text-xs font-bold shadow-xs">
               <span className="rounded-xl px-3 py-1.5 flex items-center gap-1.5 bg-amber-500 text-slate-950 font-black">
                 <Radio size={13} />
-                <span>DÉMONSTRATEUR DIDACTIQUE (MODE JEU VIDÉO)</span>
+                <span>DIDACTIC SIMULATOR (INTERACTIVE SANDBOX)</span>
               </span>
             </div>
 
             <span className="text-[10px] font-mono text-fg-muted flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span>Simulation visuelle sans action directe sur le fer · Zéro impact réel</span>
+              <span>Visual simulation with zero live host mutation · Rule 38 compliant</span>
             </span>
           </div>
         </div>
@@ -147,16 +147,16 @@ export default function InteractiveCathedralShowcase() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-2xl border border-line bg-surface-2/40 p-4">
             <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>Capacité Constellation</span>
+              <span>Constellation Capacity</span>
               <Boxes size={14} className="text-accent" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-fg">{fractalData.totalSpacesCount}+</p>
-            <p className="text-[10px] text-fg-muted mt-0.5">Espaces clients isolés sans overhead</p>
+            <p className="text-[10px] text-fg-muted mt-0.5">Isolated client spaces with near-zero overhead</p>
           </div>
 
           <div className="rounded-2xl border border-line bg-surface-2/40 p-4">
             <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>Réseau Anti-SPOF</span>
+              <span>Anti-SPOF Mesh</span>
               <Network size={14} className="text-emerald-400" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-emerald-400">Double Hub WG</p>
@@ -169,12 +169,12 @@ export default function InteractiveCathedralShowcase() {
               <HardDrive size={14} className="text-signal" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-signal">FastCDC 4Mo</p>
-            <p className="text-[10px] text-fg-muted mt-0.5">68,4% Déduplication · Bit-à-Bit</p>
+            <p className="text-[10px] text-fg-muted mt-0.5">68.4% Deduplication · Bit-Exact</p>
           </div>
 
           <div className="rounded-2xl border border-line bg-surface-2/40 p-4">
             <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-              <span>Bascule d'Espace SLA</span>
+              <span>Space Failover SLA</span>
               <Zap size={14} className="text-amber-400" />
             </span>
             <p className="mt-1 text-xl font-black font-mono text-amber-400">&lt; 1,6 s</p>
@@ -182,12 +182,12 @@ export default function InteractiveCathedralShowcase() {
           </div>
         </div>
 
-        {/* Navigation Toolbar (3D Sphère, 2D Arbre, Multi-Clusters WireGuard Anti-SPOF) */}
+        {/* Navigation Toolbar (3D Sphere, 2D Tree, Multi-Cluster Anti-SPOF WireGuard) */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface-2/60 p-2 shadow-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { id: '3d', label: 'Cathédrale 3D Sphère', icon: Sparkles },
-              { id: '2d', label: 'Arbre Déplié 2D & Makers', icon: Layers },
+              { id: '3d', label: '3D Cathedral Sphere', icon: Sparkles },
+              { id: '2d', label: 'Unfolded 2D Tree & Makers', icon: Layers },
               { id: 'multicluster-vpn', label: 'Interconnexion Multi-Clusters (Anti-SPOF)', icon: ShieldCheck },
             ].map((tab) => {
               const Icon = tab.icon
@@ -215,7 +215,7 @@ export default function InteractiveCathedralShowcase() {
               to="/fractale"
               className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline"
             >
-              <span>Plein Écran Dédié</span>
+              <span>Dedicated Fullscreen</span>
               <ArrowRight size={13} />
             </Link>
           </div>

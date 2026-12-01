@@ -50,11 +50,11 @@ export default function CockpitPage() {
   const [links, setLinks] = useState(INITIAL_WIREGUARD_LINKS)
   const [spaces, setSpaces] = useState(INITIAL_SPACES)
   const [selectedLabId, setSelectedLabId] = useState('lab-3-pve-site-a')
-  const [activeView, setActiveView] = useState('proxmox') // 'proxmox' par défaut pour les humains habitués à Proxmox !
+  const [activeView, setActiveView] = useState('proxmox') // 'proxmox' view by default for operators familiar with Proxmox VE
   const [fractalDim, setFractalDim] = useState('3d') // '3d' ou '2d'
   const [selectedFractalNode, setSelectedFractalNode] = useState({
     id: 'space-boutique-fleuriste',
-    name: 'Espace Boutique Fleuriste de la Paix',
+    name: 'La Paix Florist Storefront Space',
     type: 'space',
     data: INITIAL_FRACTAL_ROOT.governors[0].saasGovernors[0].activeSpacesList[0],
   })
@@ -69,14 +69,14 @@ export default function CockpitPage() {
       timestamp: new Date(Date.now() - 14000).toISOString(),
       category: 'quorum',
       source: 'arbiter-witness-01',
-      message: 'Quorum 3/4 validé. STONITH armé, aucun incident split-brain.',
+      message: '3/4 Quorum verified. STONITH armed, zero split-brain incidents.',
     },
     {
       id: 'init-2',
       timestamp: new Date(Date.now() - 10000).toISOString(),
       category: 'wireguard',
       source: 'wg-podmesh',
-      message: 'Handshake mutuel ChaCha20-Poly1305 confirmé sur les 6 liaisons.',
+      message: 'Mutual ChaCha20-Poly1305 handshake confirmed across all 6 links.',
     },
     {
       id: 'init-3',
@@ -90,7 +90,7 @@ export default function CockpitPage() {
       timestamp: new Date(Date.now() - 2000).toISOString(),
       category: 'pmbs',
       source: 'pve-site-b',
-      message: 'Snapshot atomique Merkle vérifié : zéro dérive POSIX confirmée.',
+      message: 'Atomic Merkle snapshot verified: zero POSIX drift confirmed.',
     },
   ])
 
@@ -156,8 +156,8 @@ export default function CockpitPage() {
           source: randLab?.host.split(' ')[0] || 'mesh',
           message:
             Math.random() > 0.6
-              ? `Pulsation PURRING régulière : nœud souverain sain.`
-              : `Synchronisation paquets WireGuard (0.0% perte, débit nominal).`,
+              ? `Steady PURRING heartbeat: sovereign node healthy.`
+              : `WireGuard packet sync nominal (0.0% loss, steady throughput).`,
         }
         setEvents((prev) => [...prev.slice(-150), simEv])
       }
@@ -225,7 +225,7 @@ export default function CockpitPage() {
       timestamp: new Date().toISOString(),
       category: 'teleport',
       source: 'teleport-daemon',
-      message: `🚀 Téléportation achevée en 1.60 s chrono ! Espace ${spaceId} déplacé : ${proof.fromLab} ➔ ${targetLabId} (Downtime: ${proof.downtimeMs} ms, SHA256: ${proof.sha256Digest.slice(0, 16)}...)`,
+      message: `🚀 Teleportation completed in 1.60 s! Space ${spaceId} relocated: ${proof.fromLab} ➔ ${targetLabId} (Downtime: ${proof.downtimeMs} ms, SHA256: ${proof.sha256Digest.slice(0, 16)}...)`,
       metrics: {
         duration: '1.60 s',
         downtime: `${proof.downtimeMs} ms`,
@@ -274,7 +274,7 @@ export default function CockpitPage() {
                 </span>
               </div>
               <p className="text-xs text-fg-muted">
-                Interface Temps Réel · 4 Labos en Quorum · Téléportation 1-Clic
+                Real-Time Control Tower · 4 Labs in Quorum · 1-Click Teleportation
               </p>
             </div>
           </div>
@@ -283,14 +283,14 @@ export default function CockpitPage() {
           <div className="hidden lg:flex items-center gap-3 text-xs font-mono">
             <div className="rounded-lg border border-line bg-surface-2 px-3 py-1.5">
               <span className="text-fg-muted">Labos : </span>
-              <span className="font-bold text-accent">4 / 4 Actifs</span>
+              <span className="font-bold text-accent">4 / 4 Active</span>
             </div>
             <div className="rounded-lg border border-line bg-surface-2 px-3 py-1.5">
               <span className="text-fg-muted">Conteneurs : </span>
               <span className="font-bold text-fg">{totalContainers}</span>
             </div>
             <div className="rounded-lg border border-line bg-surface-2 px-3 py-1.5">
-              <span className="text-fg-muted">Débit Mesh : </span>
+              <span className="text-fg-muted">Mesh Throughput: </span>
               <span className="font-bold text-signal">412 Mb/s</span>
             </div>
             <div className="rounded-lg border border-line bg-surface-2 px-3 py-1.5">
@@ -304,7 +304,7 @@ export default function CockpitPage() {
             <a
               href="/docs"
               className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-2 px-3 py-2 text-xs font-bold text-fg-muted hover:text-fg hover:border-accent transition-colors"
-              title="Accéder au site officiel de documentation et vitrine technique (podmesh.xavdp.pro)"
+              title="Open official documentation & technical showcase (podmesh.xavdp.pro)"
             >
               <ExternalLink size={14} />
               <span className="hidden sm:inline">Vitrine & Doc</span>
@@ -316,12 +316,12 @@ export default function CockpitPage() {
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-xs font-black text-white shadow-md transition-all hover:bg-accent-hover hover:shadow-lg active:scale-95 cursor-pointer"
             >
               <ArrowRightLeft size={15} />
-              <span>Téléportation 1-Clic (1,6 s)</span>
+              <span>1-Click Teleport (1.6 s)</span>
             </button>
 
             <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-line bg-surface-2 text-xs font-mono text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>MeshFS CAS: Synchronisé</span>
+              <span>MeshFS CAS: Synchronized</span>
             </div>
           </div>
         </div>
@@ -333,13 +333,13 @@ export default function CockpitPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-2 shadow-xs">
           <div className="flex flex-wrap items-center gap-1">
             {[
-              { id: 'all', label: 'Vue Complète Cockpit', icon: LayoutGrid },
+              { id: 'all', label: 'Full Cockpit View', icon: LayoutGrid },
               { id: 'proxmox', label: 'Vue Classique (Arbre Proxmox)', icon: Server },
-              { id: 'fractal-cathedral', label: 'Cathédrale Fractale (2D / 3D)', icon: Sparkles },
+              { id: 'fractal-cathedral', label: 'Fractal Cathedral (2D / 3D)', icon: Sparkles },
               { id: 'interconnected-vpn', label: 'Multi-Clusters WireGuard (Anti-SPOF)', icon: ShieldCheck },
               { id: 'tree', label: 'Arbre Fractal Vivant', icon: Layers },
               { id: 'topology', label: 'Graphe WireGuard (4 Labos)', icon: Network },
-              { id: 'events', label: 'Flux Temps Réel (SSE)', icon: Terminal },
+              { id: 'events', label: 'Live Stream (SSE)', icon: Terminal },
             ].map((tab) => {
               const Icon = tab.icon
               const isActive = activeView === tab.id
@@ -362,8 +362,8 @@ export default function CockpitPage() {
           </div>
 
           <div className="flex items-center gap-2 px-3 text-xs font-mono text-fg-muted">
-            <span>Dernière réconciliation :</span>
-            <span className="font-bold text-accent">À l'instant</span>
+            <span>Last reconciliation:</span>
+            <span className="font-bold text-accent">Just now</span>
           </div>
         </div>
 
@@ -377,10 +377,10 @@ export default function CockpitPage() {
                     <Sparkles size={16} />
                   </span>
                   <h3 className="text-base font-black text-fg">
-                    Cathédrale Fractale Souveraine (2D / 3D)
+                    Sovereign Fractal Cathedral (2D / 3D)
                   </h3>
                   <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-bold text-emerald-400">
-                    S'affranchit des Nœuds Physiques
+                    Decoupled from Physical Hosts
                   </span>
                 </div>
                 <p className="text-xs text-fg-muted mt-0.5">
@@ -400,7 +400,7 @@ export default function CockpitPage() {
                     }`}
                   >
                     <Sparkles size={13} />
-                    <span>Vue 3D Sphère</span>
+                    <span>3D Sphere View</span>
                   </button>
                   <button
                     type="button"
@@ -412,7 +412,7 @@ export default function CockpitPage() {
                     }`}
                   >
                     <Layers size={13} />
-                    <span>Vue 2D Dépliée</span>
+                    <span>Unfolded 2D View</span>
                   </button>
                 </div>
               </div>

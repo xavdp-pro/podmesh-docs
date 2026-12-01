@@ -25,15 +25,15 @@ import {
   ExternalLink,
 } from 'lucide-react'
 
-// Base de connaissances complète de l'arbre Proxmox VE PodMesh
+// Complete Proxmox VE PodMesh resource tree model
 const ITEMS_REGISTRY = {
   datacenter: {
     id: 'datacenter',
     name: 'Datacenter (Alliance Shaper OS)',
     type: 'datacenter',
     status: 'ONLINE',
-    subTitle: 'Cluster Fédéré Souverain · Quorum 3/4 STONITH · Réplication Merkle MeshFS',
-    specs: '2 Hôtes physiques · 5 Nœuds KVM/LXC · 3 Espaces fractals actifs',
+    subTitle: 'Sovereign Federated Cluster · 3/4 STONITH Quorum · MeshFS Merkle Replication',
+    specs: '2 Physical Hosts · 5 KVM/LXC Nodes · 3 Active Fractal Spaces',
     metrics: {
       cpu: '24.2 %',
       cpuBar: 24,
@@ -46,8 +46,8 @@ const ITEMS_REGISTRY = {
     services: [
       { name: 'Guichet Souverain SaaS', type: 'API Gouverneur Raft', status: 'RUNNING', port: 'Unix Socket + 7443', logs: 'Cycle 340 · 0 err' },
       { name: 'Arbiter Fencing STONITH', type: 'CT 1404 Daemon', status: 'RUNNING', port: '198.51.100.204:5000', logs: 'Heartbeat 1000ms OK' },
-      { name: 'MeshFS Distributed CAS', type: 'Daemon Rust Tokio', status: 'RUNNING', port: '198.51.100.156:7443', logs: '35 736 blocs · 449ms max' },
-      { name: 'Pont WireGuard Inter-Cluster', type: 'ChaCha20-Poly1305', status: 'ACTIVE', port: '198.51.100.0/24', logs: 'RTT 17.68 ms (WAN)' },
+      { name: 'MeshFS Distributed CAS', type: 'Rust Tokio Daemon', status: 'RUNNING', port: '198.51.100.156:7443', logs: '35,736 chunks · 449ms max' },
+      { name: 'Inter-Cluster WireGuard Bridge', type: 'ChaCha20-Poly1305', status: 'ACTIVE', port: '198.51.100.0/24', logs: 'RTT 17.68 ms (WAN)' },
     ],
     logs: [
       '[QUORUM] OpenRaft consensus verified across 3 voter nodes (Node 9200, 9201, 9100).',
@@ -61,13 +61,13 @@ const ITEMS_REGISTRY = {
       dedupRatio: '4.2x',
       merkleRoot: 'sha256:8f9b01c43d7890a2be45ff890123cb45e67890abcdef',
       posixIntegrity: '100% Bit-for-Bit exact',
-      retention: 'Consolidée (30j journal + 365j archive)',
+      retention: 'Consolidated (30d journal + 365d archive)',
     },
     wireguard: {
       endpoint: '198.51.100.10:51820 ➔ 198.51.100.42:51820',
       rtt: '17.68 ms',
       txRx: '484.8 Mb/s (RAM-to-RAM direct)',
-      cipher: 'ChaCha20-Poly1305 (GEM-001 Zéro port public)',
+      cipher: 'ChaCha20-Poly1305 (GEM-001 Zero public ports)',
     },
   },
 
@@ -85,12 +85,12 @@ const ITEMS_REGISTRY = {
       ramBar: 44,
       disk: '92 Go / 500 Go NVMe',
       diskBar: 18,
-      lease: 'Hôte Local Maître (Lab 3 & 4)',
+      lease: 'Primary Local Host (Lab 3 & 4)',
     },
     services: [
-      { name: 'VM 1200 (Node A)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.200', logs: 'Atelier Actif (Espace Dupont)' },
+      { name: 'VM 1200 (Node A)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.200', logs: 'Active Workshop (Dupont Space)' },
       { name: 'VM 1201 (Node B)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.201', logs: 'Atelier Standby (Boutique)' },
-      { name: 'VM 1202 (Node C)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.202', logs: 'Réserve Join/Drain Validée' },
+      { name: 'VM 1202 (Node C)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.202', logs: 'Validated Join/Drain Reserve' },
       { name: 'CT 1404 (Arbiter)', type: 'LXC Debian 12', status: 'RUNNING', port: '198.51.100.204', logs: 'Single-Writer Lease Keeper' },
     ],
     logs: [
@@ -119,8 +119,8 @@ const ITEMS_REGISTRY = {
     name: 'pve-site-b (OVH Site-B Lab 2)',
     type: 'host',
     status: 'ONLINE',
-    subTitle: 'Hyperviseur Distant Cloud Souverain · Pôle de Réplication & Stockage CAS',
-    specs: '16 vCPUs (AMD EPYC) · 32 Go RAM · Stockage CAS 2 To · IP 198.51.100.10',
+    subTitle: 'Remote Sovereign Cloud Hypervisor · Replication & CAS Storage Hub',
+    specs: '16 vCPUs (AMD EPYC) · 32 GB RAM · 2 TB CAS Storage · IP 198.51.100.10',
     metrics: {
       cpu: '12.1 %',
       cpuBar: 12,
@@ -128,12 +128,12 @@ const ITEMS_REGISTRY = {
       ramBar: 46,
       disk: '240 Go / 2.0 To SAS/NVMe',
       diskBar: 12,
-      lease: 'Hôte Distant Réplique (Lab 2)',
+      lease: 'Remote Replica Host (Lab 2)',
     },
     services: [
       { name: 'VM 1100 (Node A CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.156', logs: 'CAS Master · MariaDB 39 tables' },
       { name: 'VM 1101 (Node B CAS)', type: 'KVM Debian 13', status: 'RUNNING', port: '198.51.100.157', logs: 'Miroir Synchrone Merkle' },
-      { name: 'VM 1102 (Node C CAS)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.158', logs: 'Nœud Témoin Quorum' },
+      { name: 'VM 1102 (Node C CAS)', type: 'KVM Debian 13', status: 'STANDBY', port: '198.51.100.158', logs: 'Quorum Witness Node' },
     ],
     logs: [
       '[CAS-ENGINE] MeshFS daemon listening on 198.51.100.156:7443. Ingestion p99: 402 ms.',
@@ -145,8 +145,8 @@ const ITEMS_REGISTRY = {
       chunks: '35 736 blocs',
       dedupRatio: '4.2x',
       merkleRoot: 'sha256:8f9b01c43d7890a2be45ff890123cb45e67890abcdef',
-      posixIntegrity: '100% Bit-exact (Zéro dérive)',
-      retention: 'Stockage Froid & Chaud Intégré',
+      posixIntegrity: '100% Bit-exact (Zero drift)',
+      retention: 'Integrated Hot & Cold Storage',
     },
     wireguard: {
       endpoint: '198.51.100.10 (Site-B) ➔ 198.51.100.2 (pve-site-a)',
@@ -161,7 +161,7 @@ const ITEMS_REGISTRY = {
     name: 'VM 1200 (Node A - Atelier Actif)',
     type: 'node',
     status: 'RUNNING',
-    subTitle: 'Atelier de Fabrication Fractal (Maker) · Exécuteur PULL Autonome',
+    subTitle: 'Fractal Maker Workshop · Autonomous PULL Executor',
     specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.200',
     metrics: {
       cpu: '2.4 %',
@@ -173,9 +173,9 @@ const ITEMS_REGISTRY = {
       lease: 'Epoch 4 (Bail Actif - Single Writer)',
     },
     services: [
-      { name: 'Espace 101 (espace-dupont)', type: 'Espace Fractal Complet', status: 'RUNNING', port: 'Socket Interne', logs: 'Voix + CRM + Helm' },
-      { name: 'PodMesh Maker Daemon', type: 'Loop PULL Autonome', status: 'RUNNING', port: 'IPC /run/shaper', logs: 'Cycle 142 · 0 incident' },
-      { name: 'Podman Runtime Rootless', type: 'Conteneurs OCI', status: 'RUNNING', port: 'Cgroups v2', logs: '3 conteneurs actifs' },
+      { name: 'Space 101 (espace-dupont)', type: 'Full Fractal Space', status: 'RUNNING', port: 'Internal Socket', logs: 'Voice + CRM + Helm' },
+      { name: 'PodMesh Maker Daemon', type: 'Loop PULL Autonome', status: 'RUNNING', port: 'IPC /run/shaper', logs: 'Cycle 142 · 0 incidents' },
+      { name: 'Podman Runtime Rootless', type: 'OCI Containers', status: 'RUNNING', port: 'Cgroups v2', logs: '3 active containers' },
     ],
     logs: [
       '[MAKER] PULL query to Guichet: order for espace-dupont executed in 11.75 s.',
@@ -192,10 +192,10 @@ const ITEMS_REGISTRY = {
       retention: 'Snapshots Btrfs horaires',
     },
     wireguard: {
-      endpoint: '198.51.100.200 (LAN privé pve-site-a)',
+      endpoint: '198.51.100.200 (pve-site-a private LAN)',
       rtt: '0.12 ms (LAN)',
       txRx: 'Local vSwitch bridge',
-      cipher: 'Encapsulé dans pont wg-site-b',
+      cipher: 'Encapsulated over wg-site-b bridge',
     },
   },
 
@@ -204,7 +204,7 @@ const ITEMS_REGISTRY = {
     name: 'VM 1201 (Node B - Atelier Standby)',
     type: 'node',
     status: 'RUNNING',
-    subTitle: 'Atelier de Bascule Immédiate · Prêt pour Réception de Téléportation',
+    subTitle: 'Instant Failover Workshop · Ready for Incoming Teleportation',
     specs: '4 vCPUs · 8 Go RAM · Btrfs /var/lib/shaper/spaces · IP 198.51.100.201',
     metrics: {
       cpu: '1.1 %',
@@ -213,17 +213,17 @@ const ITEMS_REGISTRY = {
       ramBar: 10,
       disk: '8.2 Go / 50 Go Btrfs',
       diskBar: 16,
-      lease: 'Epoch 4 (Bail Veille - Standby Récepteur)',
+      lease: 'Epoch 4 (Standby Receiver Lease)',
     },
     services: [
-      { name: 'Espace 102 (espace-boutique)', type: 'Espace Fractal Caisse', status: 'RUNNING', port: 'Socket Interne', logs: 'POS + Helm' },
-      { name: 'PodMesh Maker Daemon', type: 'Loop PULL Autonome', status: 'RUNNING', port: 'IPC /run/shaper', logs: 'Cycle 142 · 0 incident' },
-      { name: 'Socat Zstd Receiver', type: 'Stream RAM-to-RAM', status: 'READY', port: 'Port interne temporaire', logs: 'Prêt pour 1.6 s cutover' },
+      { name: 'Space 102 (espace-boutique)', type: 'POS Fractal Space', status: 'RUNNING', port: 'Internal Socket', logs: 'POS + Helm' },
+      { name: 'PodMesh Maker Daemon', type: 'Loop PULL Autonome', status: 'RUNNING', port: 'IPC /run/shaper', logs: 'Cycle 142 · 0 incidents' },
+      { name: 'Socat Zstd Receiver', type: 'Stream RAM-to-RAM', status: 'READY', port: 'Ephemeral internal port', logs: 'Ready for 1.6 s cutover' },
     ],
     logs: [
       '[MAKER] Standby loop active. Polling Guichet at 2500ms intervals.',
       '[STATE] Btrfs subvolume pre-seeded with baseline layers (zstd-1).',
-      '[HELM] espace-boutique nominal. Caisse enregistreuse active.',
+      '[HELM] espace-boutique healthy. Point-of-sale service active.',
       '[FAILOVER] Ready to acquire Single-Writer Lease in < 500 ms upon signal.',
     ],
     meshfs: {
@@ -234,20 +234,20 @@ const ITEMS_REGISTRY = {
       retention: 'Snapshots Btrfs',
     },
     wireguard: {
-      endpoint: '198.51.100.201 (LAN privé pve-site-a)',
+      endpoint: '198.51.100.201 (pve-site-a private LAN)',
       rtt: '0.14 ms (LAN)',
       txRx: 'Local vSwitch bridge',
-      cipher: 'Encapsulé dans pont wg-site-b',
+      cipher: 'Encapsulated over wg-site-b bridge',
     },
   },
 
   'vm-2202': {
     id: 'vm-2202',
-    name: 'VM 1202 (Node C - Réserve Join/Drain)',
+    name: 'VM 1202 (Node C - Join/Drain Reserve)',
     type: 'node',
     status: 'READY',
-    subTitle: 'Nœud d\'Expansion Dynamique · Intégration / Évacuation à Chaud en 2,5 s',
-    specs: '4 vCPUs · 8 Go RAM · NVMe Dédié · IP 198.51.100.202 / 198.51.100.154',
+    subTitle: 'Dynamic Expansion Node · 2.5 s Hot Join / Live Drain',
+    specs: '4 vCPUs · 8 GB RAM · Dedicated NVMe · IP 198.51.100.202 / 198.51.100.154',
     metrics: {
       cpu: '0.4 %',
       cpuBar: 3,
@@ -255,15 +255,15 @@ const ITEMS_REGISTRY = {
       ramBar: 6,
       disk: '3.1 Go / 50 Go',
       diskBar: 6,
-      lease: 'Standby Réserve (Quorum Dynamique)',
+      lease: 'Standby Reserve (Dynamic Quorum)',
     },
     services: [
-      { name: 'PodMesh Agent Daemon', type: 'Hot Membership Hook', status: 'READY', port: 'IPC', logs: 'Qualifié Join: 2.5s, Drain: 7.2s' },
+      { name: 'PodMesh Agent Daemon', type: 'Hot Membership Hook', status: 'READY', port: 'IPC', logs: 'Qualified Join: 2.5s, Drain: 7.2s' },
       { name: 'MeshFS Learner Sync', type: 'Raft Learner Service', status: 'READY', port: '198.51.100.202:7443', logs: 'Canary 8MB Bit-exact' },
     ],
     logs: [
       '[MEMBERSHIP] Cluster join benchmark: 2,504 ms (Hot addition, 0 daemon restart).',
-      '[DRAIN] Cluster drain benchmark: 7,292 ms (Evacuation propre vers 9200/9201).',
+      '[DRAIN] Cluster drain benchmark: 7,292 ms (Clean live drain to 9200/9201).',
       '[QUORUM] Quorum transition from 2 to 3 voters and back to 2 voters verified.',
       '[STATUS] Idle reserve. Ready to receive production workloads on demand.',
     ],
@@ -272,10 +272,10 @@ const ITEMS_REGISTRY = {
       dedupRatio: '1.0x',
       merkleRoot: 'sha256:canary-join-drain-verified',
       posixIntegrity: '100% Conforme',
-      retention: 'Évacué lors du drain',
+      retention: 'Drained cleanly on node evacuation',
     },
     wireguard: {
-      endpoint: '198.51.100.202 (LAN privé pve-site-a)',
+      endpoint: '198.51.100.202 (pve-site-a private LAN)',
       rtt: '0.12 ms',
       txRx: 'Standby',
       cipher: 'ChaCha20-Poly1305',
@@ -287,7 +287,7 @@ const ITEMS_REGISTRY = {
     name: 'VM 1100 (Node A Site-B - CAS Master)',
     type: 'node',
     status: 'RUNNING',
-    subTitle: 'Moteur de Déduplication & Persistance MeshFS · Ledger MariaDB',
+    subTitle: 'MeshFS Deduplication & Persistence Engine · MariaDB Ledger',
     specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 198.51.100.156',
     metrics: {
       cpu: '3.2 %',
@@ -300,7 +300,7 @@ const ITEMS_REGISTRY = {
     },
     services: [
       { name: 'MeshFS CAS Storage Daemon', type: 'Tokio Rust Engine', status: 'RUNNING', port: '7443', logs: 'p99: 402ms (< SLA 3s)' },
-      { name: 'MariaDB Transaction Ledger', type: 'Base Souveraine 39 Tables', status: 'RUNNING', port: 'Unix Socket Uniquement', logs: 'Zéro port TCP ouvert' },
+      { name: 'MariaDB Transaction Ledger', type: '39-Table Sovereign Database', status: 'RUNNING', port: 'Unix Socket Only', logs: 'Zero open TCP ports' },
     ],
     logs: [
       '[CAS] Storage pool active: 25.1 GB total, 16.7 GB available.',
@@ -311,12 +311,12 @@ const ITEMS_REGISTRY = {
       chunks: '35 736 blocs',
       dedupRatio: '4.2x',
       merkleRoot: 'sha256:8f9b01c43d7890a2be45ff890123cb45e67890abcdef',
-      posixIntegrity: '100% Bit-exact (Zéro dérive)',
+      posixIntegrity: '100% Bit-exact (Zero drift)',
       retention: 'Pool de Production',
     },
     wireguard: {
       endpoint: '198.51.100.156 (LAN Site-B) ➔ 198.51.100.1',
-      rtt: '17.68 ms vers pve-site-a',
+      rtt: '17.68 ms to pve-site-a',
       txRx: '484.8 Mb/s WAN',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -324,10 +324,10 @@ const ITEMS_REGISTRY = {
 
   'vm-2101': {
     id: 'vm-2101',
-    name: 'VM 1101 (Node B Site-B - Réplique)',
+    name: 'VM 1101 (Node B Site-B - Replica)',
     type: 'node',
     status: 'RUNNING',
-    subTitle: 'Miroir CAS Synchrone · Haute Disponibilité Stockage Distant',
+    subTitle: 'Synchronous CAS Mirror · High-Availability Remote Storage',
     specs: '4 vCPUs · 8 Go RAM · NVMe 100 Go · IP 198.51.100.157',
     metrics: {
       cpu: '1.4 %',
@@ -354,7 +354,7 @@ const ITEMS_REGISTRY = {
     },
     wireguard: {
       endpoint: '198.51.100.157 (LAN Site-B)',
-      rtt: '0.11 ms vers 9100',
+      rtt: '0.11 ms to 9100',
       txRx: 'LAN interne',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -365,8 +365,8 @@ const ITEMS_REGISTRY = {
     name: '101 (espace-dupont)',
     type: 'space',
     status: 'RUNNING',
-    subTitle: 'Espace Métier Complet · Voix Asterisk SIP + CRM Dolibarr + Vigile Maestro',
-    specs: 'Juridiction étanche : /var/lib/shaper/spaces/espace-dupont sur VM 1200',
+    subTitle: 'Full Business Space · Asterisk SIP Voice + CRM + Maestro Watchdog',
+    specs: 'Isolated jurisdiction: /var/lib/shaper/spaces/espace-dupont on VM 1200',
     metrics: {
       cpu: '1.8 %',
       cpuBar: 18,
@@ -374,12 +374,12 @@ const ITEMS_REGISTRY = {
       ramBar: 24,
       disk: '4.2 Go / 16 Go Btrfs',
       diskBar: 26,
-      lease: 'Epoch 2 (Vérifié Arbiter CT 1404)',
+      lease: 'Epoch 2 (Verified by Arbiter CT 1404)',
     },
     services: [
-      { name: 'Service Téléphonie Voix', type: 'Asterisk SIP Trunk', status: 'RUNNING', port: 'SIP 5060/UDP', logs: '142 appels actifs simultanés' },
-      { name: 'Service Facturation / CRM', type: 'Dolibarr + MariaDB', status: 'RUNNING', port: 'Unix Socket /run/shaper/crm.sock', logs: '39 tables synchronisées' },
-      { name: 'Service Helm (Vigile Espace)', type: 'Cadencé par Maestro', status: 'RUNNING', port: 'IPC Local', logs: 'Cycle 142 · 0 incident' },
+      { name: 'Voice Telephony Service', type: 'Asterisk SIP Trunk', status: 'RUNNING', port: 'SIP 5060/UDP', logs: '142 concurrent active calls' },
+      { name: 'Billing & CRM Service', type: 'Dolibarr + MariaDB', status: 'RUNNING', port: 'Unix Socket /run/shaper/crm.sock', logs: '39 synchronized tables' },
+      { name: 'Helm Watchdog Service', type: 'Paced by Maestro', status: 'RUNNING', port: 'IPC Local', logs: 'Cycle 142 · 0 incidents' },
     ],
     logs: [
       '[SIP] 142 audio streams routed through RTP engine. Jitter: 0.8 ms, Loss: 0.00%.',
@@ -391,13 +391,13 @@ const ITEMS_REGISTRY = {
       chunks: '1 240 blocs CAS',
       dedupRatio: '3.8x',
       merkleRoot: 'sha256:dupont-merkle-live-v2',
-      posixIntegrity: '100% Bit-exact (Permissions & UIDs préservés)',
-      retention: 'Sauvegardé quotidiennement via PMBS',
+      posixIntegrity: '100% Bit-exact (Permissions & UIDs preserved)',
+      retention: 'Backed up daily via PMBS',
     },
     wireguard: {
-      endpoint: 'Hébergé sur VM 1200 (Local Lab 3 pve-site-a)',
-      rtt: '17.68 ms vers cible Site-B (pve-site-b)',
-      txRx: 'Prêt pour migration RAM-to-RAM en 1,60 s',
+      endpoint: 'Hosted on VM 1200 (Local Lab 3 pve-site-a)',
+      rtt: '17.68 ms to Site-B target (pve-site-b)',
+      txRx: 'Ready for 1.60 s RAM-to-RAM migration',
       cipher: 'ChaCha20-Poly1305',
     },
   },
@@ -407,8 +407,8 @@ const ITEMS_REGISTRY = {
     name: '102 (espace-boutique-marseille)',
     type: 'space',
     status: 'RUNNING',
-    subTitle: 'Espace Métier Caisse · Terminal Point de Vente (POS) + Vigile Maestro',
-    specs: 'Juridiction étanche : /var/lib/shaper/spaces/espace-boutique-marseille sur VM 1201',
+    subTitle: 'Retail POS Space · Point-of-Sale Terminal + Maestro Watchdog',
+    specs: 'Isolated jurisdiction: /var/lib/shaper/spaces/espace-boutique-marseille on VM 1201',
     metrics: {
       cpu: '0.9 %',
       cpuBar: 9,
@@ -416,11 +416,11 @@ const ITEMS_REGISTRY = {
       ramBar: 16,
       disk: '2.1 Go / 16 Go Btrfs',
       diskBar: 13,
-      lease: 'Epoch 2 (Vérifié Arbiter CT 1404)',
+      lease: 'Epoch 2 (Verified by Arbiter CT 1404)',
     },
     services: [
-      { name: 'Service Caisse Enregistreuse', type: 'POS Point of Sale', status: 'RUNNING', port: 'Unix Socket Local', logs: '18 tickets encaissés / min' },
-      { name: 'Service Helm (Vigile Espace)', type: 'Cadencé par Maestro', status: 'RUNNING', port: 'IPC Local', logs: 'Cycle 142 · 0 incident' },
+      { name: 'Point-of-Sale Register Service', type: 'POS Point of Sale', status: 'RUNNING', port: 'Local Unix Socket', logs: '18 receipts processed / min' },
+      { name: 'Helm Watchdog Service', type: 'Paced by Maestro', status: 'RUNNING', port: 'IPC Local', logs: 'Cycle 142 · 0 incidents' },
     ],
     logs: [
       '[POS] Receipt printer queue cleared. Ticket #4028 printed.',
@@ -431,11 +431,11 @@ const ITEMS_REGISTRY = {
       dedupRatio: '3.2x',
       merkleRoot: 'sha256:boutique-merkle-live',
       posixIntegrity: '100% Bit-exact',
-      retention: 'Sauvegarde PMBS active',
+      retention: 'Active PMBS backup',
     },
     wireguard: {
-      endpoint: 'Hébergé sur VM 1201 (Local Lab 3 pve-site-a)',
-      rtt: '17.68 ms vers Site-B',
+      endpoint: 'Hosted on VM 1201 (Local Lab 3 pve-site-a)',
+      rtt: '17.68 ms to Site-B',
       txRx: 'Nominal',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -446,8 +446,8 @@ const ITEMS_REGISTRY = {
     name: '201 (espace-stockage-cas)',
     type: 'space',
     status: 'RUNNING',
-    subTitle: 'Espace Stockage Distant · Moteur CAS MeshFS + Grand Livre MariaDB',
-    specs: 'Juridiction étanche : /var/lib/meshfs/cas sur VM 1100 (OVH Site-B)',
+    subTitle: 'Remote CAS Storage Space · MeshFS Engine + MariaDB Ledger',
+    specs: 'Isolated jurisdiction: /var/lib/meshfs/cas on VM 1100 (OVH Site-B)',
     metrics: {
       cpu: '3.2 %',
       cpuBar: 32,
@@ -455,11 +455,11 @@ const ITEMS_REGISTRY = {
       ramBar: 25,
       disk: '18.3 Go / 100 Go CAS',
       diskBar: 18,
-      lease: 'Epoch 4 (Maître CAS)',
+      lease: 'Epoch 4 (CAS Primary)',
     },
     services: [
-      { name: 'MeshFS CAS Storage Node', type: 'Engine Rust Tokio', status: 'RUNNING', port: '7443', logs: '35 736 blocs indexés' },
-      { name: 'Grand Livre MariaDB', type: 'Base Distribuée 39 tables', status: 'RUNNING', port: 'Unix Socket', logs: 'Zero socket leak' },
+      { name: 'MeshFS CAS Storage Node', type: 'Engine Rust Tokio', status: 'RUNNING', port: '7443', logs: '35,736 indexed chunks' },
+      { name: 'MariaDB Master Ledger', type: '39-table Distributed Database', status: 'RUNNING', port: 'Unix Socket', logs: 'Zero socket leak' },
     ],
     logs: [
       '[CAS] Block verification: 35,736 chunks validated bit-for-bit.',
@@ -470,11 +470,11 @@ const ITEMS_REGISTRY = {
       dedupRatio: '4.2x',
       merkleRoot: 'sha256:8f9b01c43d7890a2be45ff890123cb45e67890abcdef',
       posixIntegrity: '100% Conforme',
-      retention: 'Stockage Fédéré',
+      retention: 'Federated Storage',
     },
     wireguard: {
       endpoint: 'VM 1100 (pve-site-b Site-B)',
-      rtt: '17.68 ms vers pve-site-a',
+      rtt: '17.68 ms to pve-site-a',
       txRx: '484.8 Mb/s',
       cipher: 'ChaCha20-Poly1305',
     },
@@ -528,7 +528,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
             className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded text-xs font-semibold shadow transition cursor-pointer"
           >
             <ArrowRightLeft className="w-3.5 h-3.5" />
-            <span>Téléporter Espace (1,6 s)</span>
+            <span>Teleport Space (1.6 s)</span>
           </button>
           <div className="h-5 w-px bg-slate-700" />
           <div className="flex items-center gap-1.5 text-xs text-slate-300 font-mono bg-slate-950/60 px-2.5 py-1 rounded border border-slate-800">
@@ -538,7 +538,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
         </div>
       </div>
 
-      {/* 2. Corps divisé en 2 : Arborescence à gauche + Panneau central à droite */}
+      {/* 2. Split layout: Resource tree on the left + Inspector panel on the right */}
       <div className="grid grid-cols-12 min-h-[580px]">
         {/* SIDEBAR GAUCHE : ARBRE TRADITIONNEL PROXMOX */}
         <div className="col-span-12 md:col-span-4 lg:col-span-3 bg-slate-950/90 border-r border-slate-800 p-3 select-none overflow-y-auto">
@@ -577,7 +577,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
 
             {expandedNodes.datacenter && (
               <div className="pl-3 space-y-1">
-                {/* HÔTE 1 : pve-site-a */}
+                {/* HOST 1: pve-site-a */}
                 <div
                   onClick={() => setSelectedItemId('pve-site-a')}
                   className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
@@ -701,12 +701,12 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                       }`}
                     >
                       <Boxes className="w-3 h-3 text-purple-400" />
-                      <span className="truncate">VM 1202 (Node C Réserve)</span>
+                      <span className="truncate">VM 1202 (Node C Reserve)</span>
                     </div>
                   </div>
                 )}
 
-                {/* HÔTE 2 : pve-site-b */}
+                {/* HOST 2: pve-site-b */}
                 <div
                   onClick={() => setSelectedItemId('pve-site-b')}
                   className={`flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer transition ${
@@ -797,16 +797,16 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
           </div>
         </div>
 
-        {/* PANNEAU CENTRAL : ONGLETS ET VUES DÉTAILLÉES */}
+        {/* MAIN PANEL: TABS AND DETAILED INSPECTOR VIEWS */}
         <div className="col-span-12 md:col-span-8 lg:col-span-9 bg-slate-900 flex flex-col">
           {/* BARRE D'ONGLETS PROXMOX */}
           <div className="bg-slate-800/50 border-b border-slate-700/80 px-4 flex space-x-1 overflow-x-auto text-xs font-medium">
             {[
-              { id: 'summary', label: 'Résumé (Summary)' },
+              { id: 'summary', label: 'Summary' },
               { id: 'services', label: 'Services & Composants' },
               { id: 'console', label: 'Console Logs (Helm)' },
-              { id: 'meshfs', label: 'Stockage MeshFS CAS' },
-              { id: 'wireguard', label: 'Réseau WireGuard' },
+              { id: 'meshfs', label: 'MeshFS CAS Storage' },
+              { id: 'wireguard', label: 'WireGuard Mesh' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -823,9 +823,9 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
             ))}
           </div>
 
-          {/* CONTENU RÉACTIF DE L'ONGLET SÉLECTIONNÉ */}
+          {/* ACTIVE TAB CONTENT */}
           <div className="p-5 flex-1 overflow-y-auto space-y-5">
-            {/* EN-TÊTE DYNAMIQUE DE L'ÉLÉMENT SÉLECTIONNÉ */}
+            {/* SELECTED RESOURCE HEADER */}
             <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 p-4 rounded-xl border border-slate-800 shadow-md">
               <div>
                 <div className="flex items-center gap-2">
@@ -853,18 +853,18 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                     className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold flex items-center gap-1.5 shadow transition cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
-                    <span>Téléporter vers pve-site-b (1,6 s)</span>
+                    <span>Teleport to pve-site-b (1.6 s)</span>
                   </button>
                 )}
                 {selectedItemId === 'vm-2202' && (
                   <span className="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs font-mono border border-indigo-500/30">
-                    Prêt pour injection à chaud (2.5s)
+                    Ready for hot join (2.5s)
                   </span>
                 )}
               </div>
             </div>
 
-            {/* VUE 1 : RÉSUMÉ (SUMMARY) */}
+            {/* VIEW 1: SUMMARY */}
             {activeTab === 'summary' && (
               <div className="space-y-5">
                 {/* 4 Jauges Proxmox VE */}
@@ -887,7 +887,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
 
                   <div className="bg-slate-800/60 border border-slate-700/60 rounded-lg p-3 min-w-0">
                     <div className="text-xs text-slate-400 flex items-center justify-between">
-                      <span>Mémoire RAM</span>
+                      <span>RAM Memory</span>
                       <Activity className="w-3.5 h-3.5 text-sky-400" />
                     </div>
                     <div className="text-base font-bold text-slate-100 mt-1 truncate" title={currentItem.metrics.ram}>
@@ -903,7 +903,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
 
                   <div className="bg-slate-800/60 border border-slate-700/60 rounded-lg p-3 min-w-0">
                     <div className="text-xs text-slate-400 flex items-center justify-between">
-                      <span>Stockage Dédié</span>
+                      <span>Dedicated Storage</span>
                       <HardDrive className="w-3.5 h-3.5 text-purple-400" />
                     </div>
                     <div className="text-base font-bold text-slate-100 mt-1 truncate" title={currentItem.metrics.disk}>
@@ -931,11 +931,11 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                   </div>
                 </div>
 
-                {/* Tableau synthétique des composants */}
+                {/* Component summary table */}
                 <div className="bg-slate-950/40 border border-slate-800 rounded-lg p-4">
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
                     <Layers className="w-4 h-4 text-emerald-400" />
-                    <span>Éléments Actifs Associés</span>
+                    <span>Associated Active Resources</span>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
@@ -944,8 +944,8 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                           <th className="pb-2 font-medium">Composant / Service</th>
                           <th className="pb-2 font-medium">Type</th>
                           <th className="pb-2 font-medium">Statut</th>
-                          <th className="pb-2 font-medium">Point d'Accès / Port</th>
-                          <th className="pb-2 font-medium">Dernier Événement</th>
+                          <th className="pb-2 font-medium">Endpoint / Port</th>
+                          <th className="pb-2 font-medium">Last Event</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-800/60 font-mono text-slate-300">
@@ -974,7 +974,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                 <div className="bg-slate-950/40 border border-slate-800 rounded-lg p-4">
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
                     <Boxes className="w-4 h-4 text-purple-400" />
-                    <span>Détail des Services et Conteneurs supervisés</span>
+                    <span>Supervised Services & Containers</span>
                   </div>
                   <div className="space-y-3">
                     {currentItem.services.map((srv, idx) => (
@@ -1013,7 +1013,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                       <Terminal className="w-4 h-4 text-amber-400" />
                       <span>Console Logs Directe · {currentItem.id}</span>
                     </div>
-                    <span className="text-[10px] text-emerald-400">● FLUX TEMPS RÉEL ACTIF</span>
+                    <span className="text-[10px] text-emerald-400">● LIVE STREAM ACTIVE</span>
                   </div>
                   <div className="space-y-1.5 text-slate-300 max-h-80 overflow-y-auto">
                     {currentItem.logs.map((log, idx) => (
@@ -1024,36 +1024,36 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                         </span>
                       </div>
                     ))}
-                    <div className="text-slate-500 pt-2 animate-pulse">_ Curseur en attente du prochain événement...</div>
+                    <div className="text-slate-500 pt-2 animate-pulse">_ Waiting for next stream event...</div>
                   </div>
                 </div>
               </div>
             )}
 
-            {/* VUE 4 : STOCKAGE MESHFS CAS */}
+            {/* VIEW 4: MESHFS CAS STORAGE */}
             {activeTab === 'meshfs' && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-slate-950/50 border border-slate-800 rounded-lg p-4 space-y-2">
                     <div className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                       <Database className="w-4 h-4 text-purple-400" />
-                      <span>Métriques Content Addressable Storage (CAS)</span>
+                      <span>Content-Addressable Storage (CAS) Metrics</span>
                     </div>
                     <div className="text-xs space-y-1.5 text-slate-400 pt-2 font-mono">
                       <div className="flex justify-between">
-                        <span>Blocs CAS indexés :</span>
+                        <span>Indexed CAS chunks:</span>
                         <span className="font-bold text-slate-100">{currentItem.meshfs.chunks}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Facteur de déduplication :</span>
+                        <span>Deduplication ratio:</span>
                         <span className="font-bold text-emerald-400">{currentItem.meshfs.dedupRatio}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Intégrité POSIX :</span>
+                        <span>POSIX integrity:</span>
                         <span className="font-bold text-emerald-400">{currentItem.meshfs.posixIntegrity}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Politique de rétention :</span>
+                        <span>Retention policy:</span>
                         <span className="font-bold text-slate-200">{currentItem.meshfs.retention}</span>
                       </div>
                     </div>
@@ -1069,7 +1069,7 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                         {currentItem.meshfs.merkleRoot}
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        Vérification cryptographique bit-à-bit conforme à la Règle 38 : zéro corruption, zéro lock fantôme.
+                        Bit-exact cryptographic verification compliant with Rule 38: zero corruption, zero stale locks.
                       </div>
                     </div>
                   </div>
@@ -1077,13 +1077,13 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
               </div>
             )}
 
-            {/* VUE 5 : RÉSEAU WIREGUARD */}
+            {/* VIEW 5: WIREGUARD MESH */}
             {activeTab === 'wireguard' && (
               <div className="space-y-4">
                 <div className="bg-slate-950/50 border border-slate-800 rounded-lg p-4 space-y-3">
                   <div className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                     <Network className="w-4 h-4 text-sky-400" />
-                    <span>Liaison Chiffrée WireGuard GEM-001</span>
+                    <span>GEM-001 Encrypted WireGuard Link</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 font-mono text-xs">
                     <div className="bg-slate-900 p-3 rounded border border-slate-800">
@@ -1091,15 +1091,15 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
                       <div className="font-bold text-slate-200 mt-1">{currentItem.wireguard.endpoint}</div>
                     </div>
                     <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                      <div className="text-slate-400 text-[11px]">Latence RTT mesurée :</div>
+                      <div className="text-slate-400 text-[11px]">Measured RTT latency:</div>
                       <div className="font-bold text-emerald-400 mt-1">{currentItem.wireguard.rtt}</div>
                     </div>
                     <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                      <div className="text-slate-400 text-[11px]">Débit transit :</div>
+                      <div className="text-slate-400 text-[11px]">Transit throughput:</div>
                       <div className="font-bold text-sky-400 mt-1">{currentItem.wireguard.txRx}</div>
                     </div>
                     <div className="bg-slate-900 p-3 rounded border border-slate-800">
-                      <div className="text-slate-400 text-[11px]">Chiffrement & Sécurité :</div>
+                      <div className="text-slate-400 text-[11px]">Encryption & Security:</div>
                       <div className="font-bold text-purple-300 mt-1 truncate">{currentItem.wireguard.cipher}</div>
                     </div>
                   </div>
@@ -1107,13 +1107,13 @@ export default function ClassicProxmoxView({ onOpenTeleport }) {
               </div>
             )}
 
-            {/* NOTE PÉDAGOGIQUE BAS DE PAGE */}
+            {/* ARCHITECTURE COMPARISON FOOTNOTE */}
             <div className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-3 text-xs text-slate-300 flex items-start gap-2.5">
               <Zap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-slate-100">Architecture Proxmox VE vs PodMesh :</span>{' '}
-                Sous Proxmox standard, déplacer une machine nécessite de recopier 30 Go de disque lourd (5 à 15 min d'interruption).{' '}
-                Sous <span className="font-semibold text-emerald-400">PodMesh</span>, la migration d'Espace s'effectue en{' '}
+                In standard Proxmox, relocating a workload requires copying 30 GB of disk images (5 to 15 minutes of downtime).{' '}
+                With <span className="font-semibold text-emerald-400">PodMesh</span>, live Space relocation completes in{' '}
                 <span className="font-bold text-amber-300">1,60 seconde</span> chrono via Merkle DAG et streaming RAM-to-RAM sans perte de transaction MariaDB.
               </div>
             </div>

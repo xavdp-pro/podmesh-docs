@@ -9,8 +9,8 @@ export function coverage(feature) {
   return { validated, total: feature.checks.length, percentage: Math.round(100 * validated / feature.checks.length) }
 }
 
-export default function ValidationPage({ locale = 'fr' }) {
-  const lang = validationCopy[locale] ? locale : 'fr'
+export default function ValidationPage({ locale = 'en' }) {
+  const lang = validationCopy[locale] ? locale : 'en'
   const copy = validationCopy[lang]
   const timestamp = snapshot.updatedAtUTC || `${snapshot.updatedAt}T12:00:00Z`
   const date = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).format(new Date(timestamp))

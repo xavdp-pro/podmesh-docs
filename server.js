@@ -65,7 +65,7 @@ const server = http.createServer((req, res) => {
       'Connection': 'keep-alive',
       'Access-Control-Allow-Origin': '*',
     })
-    res.write(`data: ${JSON.stringify({ id: 'welcome', timestamp: new Date().toISOString(), category: 'quorum', source: 'guichet', message: 'Flux SSE Cockpit connecté (Sovereign WireGuard Mesh)' })}\n\n`)
+    res.write(`data: ${JSON.stringify({ id: 'welcome', timestamp: new Date().toISOString(), category: 'quorum', source: 'guichet', message: 'Cockpit SSE stream connected (Sovereign WireGuard Mesh)' })}\n\n`)
 
     sseClients.add(res)
     req.on('close', () => {
@@ -88,7 +88,7 @@ const server = http.createServer((req, res) => {
           timestamp: new Date().toISOString(),
           category: 'teleport',
           source: 'teleport-orchestrator',
-          message: `🚀 Téléportation 1-Clic validée en 1.60 s pour ${payload.spaceId || 'espace'} vers ${payload.targetLabId || 'lab'}. Downtime: 42 ms.`,
+          message: `🚀 1-Click Teleportation completed in 1.60 s for ${payload.spaceId || 'space'} to ${payload.targetLabId || 'lab'}. Downtime: 42 ms.`,
           payload,
         }
         broadcastSse(teleportEvent)

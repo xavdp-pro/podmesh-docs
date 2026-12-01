@@ -59,7 +59,7 @@ export default function InterconnectedClustersView() {
             return { ...tun, status: 'FIBRE_CUT_DOWN', packetLoss: 100.0 }
           }
           if (tun.id === 'tunnel-alpha-beta-s') {
-            return { ...tun, status: 'ACTIVE_HOT_FAILOVER', spofProtection: 'FAILOVER ENGAGÉ : Trafic basculé sur Starlink en 780ms' }
+            return { ...tun, status: 'ACTIVE_HOT_FAILOVER', spofProtection: 'FAILOVER ENGAGED: Traffic switched to Starlink backup in 780ms' }
           }
           return tun
         }),
@@ -89,14 +89,14 @@ export default function InterconnectedClustersView() {
                   Interconnexion Multi-Clusters & Double Hub WireGuard (Anti-SPOF)
                 </h3>
                 <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-400">
-                  Zéro Point Unique de Rupture
+                  Zero Single Point of Failure
                 </span>
                 <span className="rounded-full bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[10px] font-black text-amber-300">
                   SIMULATION DIDACTIQUE
                 </span>
               </div>
               <p className="text-xs text-fg-muted mt-0.5">
-                Deux tunnels WireGuard parallèles (Fibre + Starlink / Backup) avec Policy Routing fwmark étanche · Simulation didactique de failover.
+                Dual parallel WireGuard tunnels (Fiber + Starlink / Backup) with isolated fwmark policy routing · Didactic failover simulator.
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function InterconnectedClustersView() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-400 hover:bg-rose-500/20 transition-all cursor-pointer"
             >
               <AlertTriangle size={14} className={simulatingFailover ? 'animate-spin' : ''} />
-              <span>{simulatingFailover ? 'Bascule en cours...' : 'Simuler Coupure Fibre (Test Anti-SPOF)'}</span>
+              <span>{simulatingFailover ? 'Failing over...' : 'Simulate Fiber Cut (Anti-SPOF Drill)'}</span>
             </button>
           ) : (
             <button
@@ -120,7 +120,7 @@ export default function InterconnectedClustersView() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-400 hover:bg-emerald-500/20 transition-all cursor-pointer"
             >
               <CheckCircle2 size={14} />
-              <span>Rétablir Liaisons Nominales</span>
+              <span>Restore Primary Links</span>
             </button>
           )}
         </div>
@@ -130,7 +130,7 @@ export default function InterconnectedClustersView() {
       <div className="relative overflow-hidden rounded-2xl border border-line bg-slate-950 p-4 shadow-xl select-none">
         <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-700/60 text-xs text-slate-300">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-bold">Topologie Physique & VPN Maillé</span>
+          <span className="font-bold">Physical Topology & Mesh VPN</span>
           <span className="text-[10px] text-slate-400 font-mono">({infra.clusters.length} Clusters · {infra.redundantVpnTunnels.length} Tunnels)</span>
         </div>
 
@@ -246,7 +246,7 @@ export default function InterconnectedClustersView() {
             <line x1="15" y1="58" x2="135" y2="58" stroke="#334155" strokeWidth="1" />
             <text x="15" y="75" fill="#38bdf8" fontSize="10" fontFamily="monospace">wg-primary :51820</text>
             <text x="15" y="92" fill="#fbbf24" fontSize="10" fontFamily="monospace">wg-secondary :51821</text>
-            <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Raft Master (3 Nœuds)</text>
+            <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Raft Leader (3 Nodes)</text>
             <text x="15" y="126" fill="#94a3b8" fontSize="9">RTT: 17.6 ms · Loss: 0%</text>
           </g>
 
@@ -272,7 +272,7 @@ export default function InterconnectedClustersView() {
             <line x1="15" y1="58" x2="135" y2="58" stroke="#334155" strokeWidth="1" />
             <text x="15" y="75" fill="#38bdf8" fontSize="10" fontFamily="monospace">wg-primary (OELIS)</text>
             <text x="15" y="92" fill="#fbbf24" fontSize="10" fontFamily="monospace">wg-secondary (Starlink)</text>
-            <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Standby Mirror (2 Nœuds)</text>
+            <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Standby Mirror (2 Nodes)</text>
             <text x="15" y="126" fill="#94a3b8" fontSize="9">Dual WAN Failover Actif</text>
           </g>
 
@@ -298,7 +298,7 @@ export default function InterconnectedClustersView() {
             <line x1="15" y1="58" x2="135" y2="58" stroke="#334155" strokeWidth="1" />
             <text x="15" y="75" fill="#38bdf8" fontSize="10" fontFamily="monospace">wg-primary :51820</text>
             <text x="15" y="92" fill="#ec4899" fontSize="10" fontFamily="monospace">wg-secondary :51821</text>
-            <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Stockage Froid Merkle</text>
+            <text x="15" y="112" fill="#4ade80" fontSize="10" fontWeight="bold">Cold Merkle Vault</text>
           </g>
 
           {/* Anti-SPOF Legend badge inside SVG */}
@@ -345,7 +345,7 @@ export default function InterconnectedClustersView() {
           {/* Dual Interfaces on this Cluster */}
           <div className="space-y-2">
             <h5 className="text-xs font-bold text-fg uppercase tracking-wider text-fg-muted">
-              Interfaces Réseau WireGuard ({selectedCluster.interfaces.length})
+              WireGuard Network Interfaces ({selectedCluster.interfaces.length})
             </h5>
             <div className="space-y-2">
               {selectedCluster.interfaces.map((iface) => (
@@ -363,7 +363,7 @@ export default function InterconnectedClustersView() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-fg-muted text-[11px]">{iface.trafficMb} Mo transférés</span>
+                    <span className="text-fg-muted text-[11px]">{iface.trafficMb} MB transferred</span>
                     <span className={`rounded px-1.5 py-0.2 text-[10px] font-bold ${
                       iface.status === 'ACTIVE'
                         ? 'bg-emerald-500/10 text-emerald-400'
@@ -403,7 +403,7 @@ export default function InterconnectedClustersView() {
 
           <div className="rounded-xl border border-line bg-surface-2/40 p-3.5 space-y-2 text-xs">
             <h5 className="font-bold text-fg flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-emerald-400" /> Règle Canonique Anti-SPOF PodMesh
+              <ShieldCheck size={14} className="text-emerald-400" /> PodMesh Canonical Anti-SPOF Rule
             </h5>
             <p className="text-xs text-fg-muted leading-relaxed">
               {selectedTunnel.spofProtection}
@@ -423,17 +423,17 @@ export default function InterconnectedClustersView() {
           {/* Multi-Hub Failover Protocol Highlights */}
           <div className="rounded-xl border border-line bg-surface p-3.5 space-y-2 text-xs">
             <span className="text-[10px] font-bold uppercase tracking-wider text-fg-muted">
-              Mécanisme de Failover Invariant
+              Invariant Failover Mechanism
             </span>
             <ul className="space-y-1.5 text-[11px] text-fg-muted list-disc pl-4">
               <li>
-                <strong className="text-fg">Policy Routing fwmark :</strong> Chaque interface WireGuard possède sa propre table de routage (`rt_tables 200` et `201`), empêchant tout écrasement de passerelle par défaut.
+                <strong className="text-fg">fwmark Policy Routing:</strong> Each WireGuard interface owns an isolated routing table (`rt_tables 200` and `201`), preventing default-gateway collisions.
               </li>
               <li>
-                <strong className="text-fg">Bascule sans interruption SIP :</strong> Le tunnel secondaire pré-établi absorbe immédiatement les flux RTP/VoIP dès détection d'un packet loss &gt; 5% sur 3 handshakes.
+                <strong className="text-fg">Zero-Drop SIP Failover:</strong> The pre-warmed secondary tunnel absorbs RTP/VoIP streams immediately whenever packet loss exceeds 5% across 3 handshakes.
               </li>
               <li>
-                <strong className="text-fg">Pas de port public non maîtrisé :</strong> Seul le port UDP négocié répond. Tout scan extérieur hors whitelist est ignoré silencieusement (Règle GEM-001).
+                <strong className="text-fg">Zero Uncontrolled Public Ports:</strong> Only authenticated WireGuard UDP peers receive responses; unauthenticated external probes are silently dropped (Rule GEM-001).
               </li>
             </ul>
           </div>

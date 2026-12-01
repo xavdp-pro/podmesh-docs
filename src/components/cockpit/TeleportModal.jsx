@@ -133,10 +133,10 @@ export default function TeleportModal({
             </div>
             <div>
               <h2 className="text-base font-black text-fg">
-                Téléportation d'Espace 1-Clic (SLA 1,6 s)
+                1-Click Space Teleportation (1.6 s SLA)
               </h2>
               <p className="text-xs text-fg-muted">
-                Déplacement à chaud sans perte de session via CRIU 3.19 + Déduplication Merkle
+                Zero-session-drop live relocation via CRIU 3.19 + Merkle CAS Deduplication
               </p>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function TeleportModal({
           {currentPhase !== 5 && (
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-fg-muted">1. Choisir l'Espace à téléporter :</label>
+                <label className="text-xs font-bold text-fg-muted">1. Select Space to teleport:</label>
                 <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {spaces.map((sp) => {
                     const isSelected = selectedSpaceId === sp.id
@@ -238,7 +238,7 @@ export default function TeleportModal({
                 <div className="flex items-center gap-2">
                   <Clock size={16} className="text-accent animate-spin" />
                   <span className="text-xs font-bold uppercase tracking-wider text-fg-muted">
-                    Chronomètre Haute Précision :
+                    High-Precision Stopwatch:
                   </span>
                 </div>
                 <span className="font-mono text-xl font-black text-accent tabular-nums">
@@ -272,7 +272,7 @@ export default function TeleportModal({
                     <span>1. Pre-dump & Merkle CAS</span>
                   </div>
                   <p className="mt-1 text-[10px] opacity-80">
-                    Delta différentiel Btrfs/MeshFS 42ms
+                    42ms differential Btrfs/MeshFS delta
                   </p>
                 </div>
 
@@ -291,7 +291,7 @@ export default function TeleportModal({
                     <span>2. Freeze CRIU & Checkpoint</span>
                   </div>
                   <p className="mt-1 text-[10px] opacity-80">
-                    Capture mémoire atomique sans fuite
+                    Leak-free atomic memory checkpoint
                   </p>
                 </div>
 
@@ -307,7 +307,7 @@ export default function TeleportModal({
                 >
                   <div className="flex items-center gap-1.5">
                     {currentPhase >= 4 ? <CheckCircle2 size={14} /> : <RefreshCw size={14} className={currentPhase === 3 ? 'animate-spin' : ''} />}
-                    <span>3. Bascule Routage WireGuard</span>
+                    <span>3. WireGuard Route Cutover</span>
                   </div>
                   <p className="mt-1 text-[10px] opacity-80">
                     Reprise Ingress Caddy sans rupture TCP
@@ -326,10 +326,10 @@ export default function TeleportModal({
                 >
                   <div className="flex items-center gap-1.5">
                     {currentPhase >= 5 ? <CheckCircle2 size={14} /> : <RefreshCw size={14} className={currentPhase === 4 ? 'animate-spin' : ''} />}
-                    <span>4. Restauration Podman & Thaw</span>
+                    <span>4. Podman Restore & Thaw</span>
                   </div>
                   <p className="mt-1 text-[10px] opacity-80">
-                    Dégel instantané & validation statut PURRING
+                    Instant process thaw & PURRING health verification
                   </p>
                 </div>
               </div>
@@ -345,16 +345,16 @@ export default function TeleportModal({
             >
               <div className="flex items-center gap-2 text-accent font-bold text-sm">
                 <ShieldCheck size={18} />
-                <span>Téléportation réussie en 1,60 s chrono !</span>
+                <span>Teleportation completed in 1.60 s!</span>
               </div>
               <p className="text-fg-muted leading-relaxed">
-                L'espace <b>{activeSpace.label}</b> est maintenant actif et opérationnel sur{' '}
-                <b>{targetLab.label}</b> sans aucune perte de paquet ni rupture de session TCP.
+                Space <b>{activeSpace.label}</b> is now active and healthy on{' '}
+                <b>{targetLab.label}</b> with zero packet loss and zero TCP session drops.
               </p>
               <div className="rounded-lg border border-accent/20 bg-surface p-2.5 font-mono text-[10px] text-fg-muted space-y-1">
                 <div>Preuve SHA-256 : <span className="text-accent font-bold">{resultProof.sha256Digest}</span></div>
-                <div>Dérive POSIX : <span className="text-accent font-bold">0 octet (Invariance stricte qualifiée)</span></div>
-                <div>Temps d'interruption mesuré (Downtime) : <span className="text-accent font-bold">42 ms</span></div>
+                <div>POSIX Drift: <span className="text-accent font-bold">0 bytes (Qualified strict invariance)</span></div>
+                <div>Measured cutover downtime: <span className="text-accent font-bold">42 ms</span></div>
               </div>
             </motion.div>
           )}
@@ -364,10 +364,10 @@ export default function TeleportModal({
         <div className="flex items-center justify-between border-t border-line bg-surface-2/60 px-6 py-4">
           <span className="text-xs text-fg-muted">
             {isTeleporting
-              ? 'Téléportation en cours...'
+              ? 'Teleportation in progress...'
               : currentPhase === 5
-              ? 'Cycle de téléportation achevé avec succès.'
-              : 'Prêt pour exécution sous mandat sécurisé.'}
+              ? 'Teleportation cycle completed.'
+              : 'Ready to execute under signed mandate.'}
           </span>
 
           <div className="flex items-center gap-2">
@@ -377,7 +377,7 @@ export default function TeleportModal({
                 onClick={onClose}
                 className="rounded-xl bg-accent px-5 py-2 text-xs font-bold text-white transition-all hover:bg-accent-hover shadow-sm"
               >
-                Fermer le Cockpit
+                Close Modal
               </button>
             ) : (
               <>
@@ -387,7 +387,7 @@ export default function TeleportModal({
                   onClick={onClose}
                   className="rounded-xl border border-line bg-surface px-4 py-2 text-xs font-semibold text-fg-muted hover:text-fg disabled:opacity-50"
                 >
-                  Annuler
+                  Cancel
                 </button>
                 <button
                   type="button"
@@ -396,7 +396,7 @@ export default function TeleportModal({
                   className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2 text-xs font-black text-white transition-all hover:bg-accent-hover disabled:opacity-50 shadow-sm"
                 >
                   <Zap size={14} />
-                  <span>{isTeleporting ? 'Téléportation...' : 'Téléporter Maintenant (1,6 s)'}</span>
+                  <span>{isTeleporting ? 'Teleporting...' : 'Teleport Now (1.6 s)'}</span>
                 </button>
               </>
             )}

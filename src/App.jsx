@@ -10,32 +10,32 @@ import PmbsShowcasePage from './pages/PmbsShowcasePage'
 import ValidationPage from './pages/ValidationPage'
 import FractalsPage from './pages/FractalsPage'
 
-// Détection intelligente du domaine pour séparer nettement :
-// 1. pmbs.xavdp.pro     --> Showcase dédié PMBS v2.3.0 (Backup & Rétention)
-// 2. meshfs.xavdp.pro   --> Showcase dédié MeshFS v2.3.0 (Stockage CAS 4Mo)
-// 3. podmesh.xavdp.pro  --> Site documentaire & vitrine officielle PodMesh
-// 4. podmesh0.xavdp.pro & localhost:7620 --> Cockpit d'exploitation & administration pure
+// Domain-aware routing separating public showcases from the operator cockpit:
+// 1. pmbs.xavdp.pro     --> Dedicated PMBS showcase (Backup & Retention)
+// 2. meshfs.xavdp.pro   --> Dedicated MeshFS showcase (4 MiB CAS Storage)
+// 3. podmesh.xavdp.pro  --> Official PodMesh documentation & technical showcase
+// 4. podmesh0.xavdp.pro & localhost:7620 --> Operator administration cockpit
 const getInitialView = () => {
   if (typeof window === 'undefined') return 'cockpit'
   const host = window.location.hostname
   const search = window.location.search
 
-  // Sous-domaine dédié pmbs.xavdp.pro, backup.xavdp.pro ou paramètre explicite ?pmbs
+  // Dedicated pmbs.xavdp.pro / backup.xavdp.pro subdomain or explicit ?pmbs query
   if (host === 'pmbs.xavdp.pro' || host === 'backup.xavdp.pro' || search.includes('pmbs')) {
     return 'pmbs'
   }
 
-  // Sous-domaine dédié meshfs.xavdp.pro ou paramètre explicite ?meshfs
+  // Dedicated meshfs.xavdp.pro subdomain or explicit ?meshfs query
   if (host === 'meshfs.xavdp.pro' || search.includes('meshfs')) {
     return 'meshfs'
   }
 
-  // Sur le domaine public de documentation podmesh.xavdp.pro (sans param admin) -> Vitrine PodMesh
+  // On public podmesh.xavdp.pro domain (without admin flag) -> PodMesh Showcase
   if (host === 'podmesh.xavdp.pro' && !search.includes('admin') && !search.includes('cockpit')) {
     return 'showcase'
   }
 
-  // Par défaut sur localhost, 127.0.0.1, port 7620, ou sous-domaine podmesh0 -> COCKPIT D'EXPLOITATION
+  // Default on localhost, 127.0.0.1, port 7620, or podmesh0 -> OPERATOR COCKPIT
   return 'cockpit'
 }
 
@@ -46,7 +46,7 @@ export default function App() {
     <I18nProvider>
       <BrowserRouter>
         <Routes>
-          {/* Racine dynamique selon le domaine : */}
+          {/* Domain-resolved root route: */}
           {/* pmbs.xavdp.pro -> PmbsShowcasePage */}
           {/* meshfs.xavdp.pro -> MeshFsShowcasePage */}
           {/* podmesh.xavdp.pro -> TechnicalShowcasePage */}
@@ -66,7 +66,7 @@ export default function App() {
             }
           />
 
-          {/* Routes directes explicites */}
+          {/* Explicit direct routes */}
           <Route path="/pmbs" element={<PmbsShowcasePage />} />
           <Route path="/backup" element={<PmbsShowcasePage />} />
           <Route path="/meshfs" element={<MeshFsShowcasePage />} />

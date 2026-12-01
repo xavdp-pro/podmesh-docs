@@ -42,7 +42,7 @@ export default function FractalInspectorPanel({
         </div>
         <h3 className="text-base font-bold text-fg">Inspecteur d'Arbre Fractal</h3>
         <p className="mt-1 text-xs text-fg-muted max-w-sm">
-          Sélectionnez n'importe quel élément dans la vue 2D ou 3D (Gouverneur, Maker, Espace Client ou Cellule Souche) pour afficher sa télémétrie en temps réel et piloter ses quotas.
+          Select any entity in the 2D or 3D view (Governor, Maker, Client Space, or Stem Cell) to inspect real-time telemetry and adjust resource quotas.
         </p>
       </div>
     )
@@ -71,10 +71,10 @@ export default function FractalInspectorPanel({
 
   return (
     <div className="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-xs">
-      {/* Banner Sandbox Pédagogique */}
+      {/* Didactic Sandbox Banner */}
       <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 flex items-center justify-between">
         <span className="flex items-center gap-1.5 font-bold">
-          🎮 <span>Mode Jeu Vidéo / Sandbox Didactique</span>
+          🎮 <span>Interactive Sandbox / Simulation Mode</span>
         </span>
         <span className="text-[10px] font-mono text-amber-400/80">Simulateur visuel interactif sans impact sur le fer</span>
       </div>
@@ -104,7 +104,7 @@ export default function FractalInspectorPanel({
               className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3 py-1.5 text-xs font-black text-white hover:bg-accent-hover transition-all"
             >
               <ArrowRightLeft size={13} />
-              <span>Téléporter (1.6s)</span>
+              <span>Teleport (1.6s)</span>
             </button>
           )}
         </div>
@@ -113,11 +113,11 @@ export default function FractalInspectorPanel({
       {/* Tabs navigation */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5 border-b border-line pb-3 text-xs">
         {[
-          { id: 'live', label: 'Télémétrie Live (5s)', icon: Activity },
+          { id: 'live', label: 'Live Telemetry (5s)', icon: Activity },
           { id: 'scaling', label: 'Quotas & Ressources', icon: Sliders },
-          { id: 'replication', label: 'Réplication Raft', icon: Network },
+          { id: 'replication', label: 'Raft Replication', icon: Network },
           { id: 'backups', label: 'Sauvegardes PMBS', icon: Shield },
-          { id: 'meshfs', label: 'Stockage MeshFS', icon: HardDrive },
+          { id: 'meshfs', label: 'MeshFS Storage', icon: HardDrive },
         ].map((tab) => {
           const Icon = tab.icon
           const isActive = activeTab === tab.id
@@ -143,11 +143,11 @@ export default function FractalInspectorPanel({
       {successToast && (
         <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-400">
           <CheckCircle2 size={16} />
-          <span>Modifications des ressources propagées en &lt; 200ms dans le Master Ledger !</span>
+          <span>Resource quota updates propagated in &lt; 200ms to the Master Ledger!</span>
         </div>
       )}
 
-      {/* TAB 1: LIVE METRICS (Télémétrie temps réel 5s) */}
+      {/* TAB 1: LIVE METRICS (5s real-time telemetry) */}
       {activeTab === 'live' && (
         <div className="mt-4 space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -173,7 +173,7 @@ export default function FractalInspectorPanel({
 
             <div className="rounded-xl border border-line bg-surface-2/40 p-3">
               <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-                <span>Stockage CAS</span>
+                <span>CAS Storage</span>
                 <HardDrive size={12} className="text-emerald-400" />
               </span>
               <p className="mt-1 text-base font-black font-mono text-fg">{(metrics.diskUsageMb / 1024).toFixed(1)} Go</p>
@@ -182,7 +182,7 @@ export default function FractalInspectorPanel({
 
             <div className="rounded-xl border border-line bg-surface-2/40 p-3">
               <span className="text-[10px] uppercase font-bold text-fg-muted flex items-center justify-between">
-                <span>I/O Débit</span>
+                <span>I/O Throughput</span>
                 <Zap size={12} className="text-amber-400" />
               </span>
               <p className="mt-1 text-base font-black font-mono text-fg">{metrics.iops || 420} IOPS</p>
@@ -198,7 +198,7 @@ export default function FractalInspectorPanel({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
               <div className="flex justify-between border-b border-line pb-1">
                 <span className="text-fg-muted">Statut Global :</span>
-                <span className="font-bold text-emerald-400">PURRING (Opérationnel)</span>
+                <span className="font-bold text-emerald-400">PURRING (Healthy)</span>
               </div>
               <div className="flex justify-between border-b border-line pb-1">
                 <span className="text-fg-muted">Type d'Isolation :</span>
@@ -221,7 +221,7 @@ export default function FractalInspectorPanel({
       {activeTab === 'scaling' && (
         <div className="mt-4 space-y-4">
           <p className="text-xs text-fg-muted">
-            Ajustez à chaud les limites d'allocation de l'Espace. Ces quotas sont appliqués instantanément via les cgroups v2 sans redémarrage de la machine hôte.
+            Hot-adjust Space resource limits. Quotas apply immediately via cgroups v2 without restarting the host.
           </p>
 
           <div className="space-y-3">
@@ -247,7 +247,7 @@ export default function FractalInspectorPanel({
             <div className="rounded-xl border border-line bg-surface-2/30 p-3 space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="font-bold text-fg flex items-center gap-1.5">
-                  <Activity size={14} className="text-signal" /> Limite Mémoire RAM
+                  <Activity size={14} className="text-signal" /> RAM Memory Limit
                 </span>
                 <span className="font-mono font-bold text-signal">{allocatedRamMb} Mo ({allocatedRamMb / 1024} Go)</span>
               </div>
@@ -266,7 +266,7 @@ export default function FractalInspectorPanel({
             <div className="rounded-xl border border-line bg-surface-2/30 p-3 space-y-1.5">
               <div className="flex justify-between text-xs">
                 <span className="font-bold text-fg flex items-center gap-1.5">
-                  <HardDrive size={14} className="text-emerald-400" /> Quota Stockage MeshFS CAS
+                  <HardDrive size={14} className="text-emerald-400" /> MeshFS CAS Storage Quota
                 </span>
                 <span className="font-mono font-bold text-emerald-400">{allocatedDiskGb} Go</span>
               </div>
@@ -296,17 +296,17 @@ export default function FractalInspectorPanel({
         </div>
       )}
 
-      {/* TAB 3: REPLICATION (Gérer au niveau Espace ou Global) */}
+      {/* TAB 3: REPLICATION (Space & Cluster Quorum Policy) */}
       {activeTab === 'replication' && (
         <div className="mt-4 space-y-4 text-xs">
           <p className="text-fg-muted">
-            Politique de réplication active de l'Espace à travers le quorum OpenRaft et le maillage WireGuard chiffré.
+            Active Space replication policy across the OpenRaft quorum and encrypted WireGuard mesh.
           </p>
 
           <div className="rounded-xl border border-line bg-surface-2/30 p-3 space-y-3">
             <div className="flex justify-between items-center">
-              <span className="font-bold text-fg">Facteur de Réplication Actuel :</span>
-              <span className="font-mono font-bold text-accent">{replicationFactor} Nœuds Redondants</span>
+              <span className="font-bold text-fg">Current Replication Factor:</span>
+              <span className="font-mono font-bold text-accent">{replicationFactor} Redundant Nodes</span>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
@@ -328,15 +328,15 @@ export default function FractalInspectorPanel({
 
             <div className="rounded-lg bg-surface p-2.5 border border-line space-y-1.5 font-mono text-[11px]">
               <div className="flex justify-between">
-                <span className="text-fg-muted">Nœud Maître Actuel :</span>
+                <span className="text-fg-muted">Current Leader Node:</span>
                 <span className="text-fg font-bold">node-a-2100 (pve-site-a)</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-fg-muted">Nœuds Suiveurs Raft :</span>
+                <span className="text-fg-muted">Raft Follower Nodes:</span>
                 <span className="text-fg">node-b-2201, node-dr-2400</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-fg-muted">Délai Sync Journal WAL :</span>
+                <span className="text-fg-muted">WAL Sync Latency:</span>
                 <span className="text-emerald-400 font-bold">&lt; 12 ms</span>
               </div>
             </div>
@@ -353,15 +353,15 @@ export default function FractalInspectorPanel({
               type="button"
               className="rounded-lg border border-line bg-surface px-2.5 py-1 font-bold text-accent hover:border-accent"
             >
-              Créer Snapshot Immédiat
+              Create Instant Snapshot
             </button>
           </div>
 
           <div className="space-y-2">
             {[
-              { id: 'snap-1', date: 'Aujourd’hui 10:15', size: '142 Mo', hash: 'e8a4...3b21', status: 'VALIDÉ' },
-              { id: 'snap-2', date: 'Aujourd’hui 09:15', size: '138 Mo', hash: 'c9f1...84a2', status: 'VALIDÉ' },
-              { id: 'snap-3', date: 'Aujourd’hui 08:15', size: '139 Mo', hash: '12d7...e5a1', status: 'VALIDÉ' },
+              { id: 'snap-1', date: 'Today 10:15', size: '142 MB', hash: 'e8a4...3b21', status: 'VERIFIED' },
+              { id: 'snap-2', date: 'Today 09:15', size: '138 MB', hash: 'c9f1...84a2', status: 'VERIFIED' },
+              { id: 'snap-3', date: 'Today 08:15', size: '139 MB', hash: '12d7...e5a1', status: 'VERIFIED' },
             ].map((snap) => (
               <div key={snap.id} className="flex items-center justify-between rounded-lg border border-line bg-surface p-2.5 text-[11px] font-mono">
                 <div>
@@ -382,12 +382,12 @@ export default function FractalInspectorPanel({
       {activeTab === 'meshfs' && (
         <div className="mt-4 space-y-3 text-xs">
           <p className="text-fg-muted">
-            État du système de fichiers distribué dédupliqué MeshFS (blocs de 4 Mo découpés par FastCDC et scellés SHA-256).
+            MeshFS deduplicated distributed filesystem status (4 MiB FastCDC chunks sealed with cryptographic digests).
           </p>
 
           <div className="grid grid-cols-2 gap-2 text-center">
             <div className="rounded-lg border border-line bg-surface p-2.5">
-              <span className="text-[10px] text-fg-muted block">Taux de Déduplication</span>
+              <span className="text-[10px] text-fg-muted block">Deduplication Ratio</span>
               <span className="text-base font-bold text-accent font-mono">68.4%</span>
             </div>
             <div className="rounded-lg border border-line bg-surface p-2.5">
@@ -398,7 +398,7 @@ export default function FractalInspectorPanel({
 
           <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 p-2.5 text-[11px] text-emerald-400 flex items-center gap-2">
             <CheckCircle2 size={16} />
-            <span>Zéro corruption détectée. Rétention conforme à l'invariant bit-for-bit.</span>
+            <span>Zero corruption detected. Retention verified against bit-exact invariant.</span>
           </div>
         </div>
       )}

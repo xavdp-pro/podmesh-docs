@@ -26,7 +26,7 @@ import { meshfsFeaturesContent } from '../data/meshfsFeaturesContent'
 export default function MeshFsFeaturesPage() {
   const { locale } = useI18n()
   const baseContent = meshfsContent[locale] || meshfsContent.fr
-  const featContent = meshfsFeaturesContent[locale] || meshfsFeaturesContent.fr
+  const featContent = meshfsFeaturesContent[locale] || meshfsFeaturesContent.en
 
   const [activeAudience, setActiveAudience] = useState('human') // 'human' | 'geek' | 'agent'
   const [selectedDomain, setSelectedDomain] = useState('all')
@@ -367,7 +367,7 @@ export default function MeshFsFeaturesPage() {
       {/* Footer */}
       <footer className="border-t border-[#e3dacb] dark:border-stone-800 px-4 sm:px-8 py-8 mt-16 text-center text-xs text-stone-500 dark:text-stone-400 space-y-2">
         <p>
-          Développé sous l&apos;architecture souveraine <strong>Shaper OS</strong> (Règle 0G &amp; Règle 38) par{' '}
+          Engineered under the sovereign <strong>Shaper OS</strong> architecture (Rule 0G &amp; Rule 38) by{' '}
           <a href="https://xavdp.pro" className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
             Xavier de Poorter
           </a>

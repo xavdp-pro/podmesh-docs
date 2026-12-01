@@ -516,26 +516,26 @@ export default function PmbsShowcasePage() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-700/20 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
               <Server className="w-3.5 h-3.5" />
-              <span>Intégration Proxmox VE Native</span>
+              <span>Native Proxmox VE Integration</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
-              Connecté au Cluster Proxmox VE & Stockage MeshFS
+              Connected to Proxmox VE Cluster & MeshFS Storage
             </h2>
             <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Dans notre qualification réelle sur le cluster à 2 nœuds (<code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-node-a</code> et <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-node-b</code>), PMBS a opéré directement sur le point de montage partagé <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">/mnt/pve/shared-meshfs</code> :
+              In live hardware qualification across a 2-node cluster (<code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-node-a</code> and <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">pve-node-b</code>), PMBS operated directly over the shared mountpoint <code className="font-mono text-xs bg-stone-200 dark:bg-stone-800 px-1 py-0.5 rounded">/mnt/pve/shared-meshfs</code>:
             </p>
             <ul className="space-y-2 text-xs text-stone-700 dark:text-stone-300 font-mono">
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Sauvegarde des disques bruts VM 100 et Rootfs CT 200 Alpine en 61 ms.</span>
+                <span>Backed up VM 100 raw disks and CT 200 Alpine rootfs in 61 ms.</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Restauration avec contrôle staging à 304,7 Mo/s et intégrité SHA-256 à 100%.</span>
+                <span>Staged restore at 304.7 MB/s with 100% verified cryptographic integrity.</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Survie aux pannes brutales et reprise HA coordonnée avec Proxmox HA Manager.</span>
+                <span>Survived hard power-off faults with coordinated Proxmox HA Manager recovery.</span>
               </li>
             </ul>
           </div>
@@ -553,7 +553,7 @@ export default function PmbsShowcasePage() {
             <a href="https://github.com/xavdp-pro/podmesh-pmbs" className="hover:text-emerald-600 transition">GitHub</a>
           </div>
           <p className="text-xs text-stone-400 dark:text-stone-500 font-serif italic">
-            Conçu et qualifié sur le fer par Xavier de Poorter & l'Alliance Shaper OS · Apache-2.0
+            Designed and qualified on real hardware by Xavier de Poorter · Shaper OS
           </p>
         </footer>
       </main>

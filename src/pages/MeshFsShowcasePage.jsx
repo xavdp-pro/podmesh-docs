@@ -431,11 +431,11 @@ export default function MeshFsShowcasePage() {
                       </span>
                       {pt.title.includes('SPOF') ? (
                         <span>
-                          Zéro Serveur Central (<Term k="spof">SPOF</Term>)
+                          {locale === 'fr' ? <>Zéro Serveur Central (<Term k="spof">SPOF</Term>)</> : <>Zero Central Server (<Term k="spof">SPOF</Term>)</>}
                         </span>
                       ) : pt.title.includes('Déduplication') ? (
                         <span>
-                          <Term k="cas">Déduplication</Term> Instantanée
+                          {locale === 'fr' ? <><Term k="cas">Déduplication</Term> Instantanée</> : <>Instant <Term k="cas">CAS Deduplication</Term></>}
                         </span>
                       ) : pt.title.includes('Clé USB') ? (
                         <span>
@@ -443,7 +443,7 @@ export default function MeshFsShowcasePage() {
                         </span>
                       ) : (
                         <span>
-                          <Term k="selfhealing">Auto-guérison</Term> Silencieuse
+                          {locale === 'fr' ? <><Term k="selfhealing">Auto-guérison</Term> Silencieuse</> : <>Silent <Term k="selfhealing">Self-Healing</Term></>}
                         </span>
                       )}
                     </h3>
@@ -628,7 +628,7 @@ export default function MeshFsShowcasePage() {
                 className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-stone-800 hover:bg-stone-700 text-white font-sans text-xs transition-colors"
               >
                 {copiedIndex === 'all-apt' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedIndex === 'all-apt' ? 'Copié !' : 'Copier tout'}</span>
+                <span>{copiedIndex === 'all-apt' ? 'Copied!' : 'Copy all'}</span>
               </button>
             </div>
 
@@ -644,7 +644,7 @@ export default function MeshFsShowcasePage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-sm"
             >
-              <span>Accéder au Dépôt APT (deb.xavdp.pro)</span>
+              <span>Open Signed APT Repository (deb.xavdp.pro)</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
@@ -749,14 +749,14 @@ export default function MeshFsShowcasePage() {
       {/* Footer */}
       <footer className="border-t border-[#e3dacb] dark:border-stone-800 px-4 sm:px-8 py-8 mt-16 text-center text-xs text-stone-500 dark:text-stone-400 space-y-2">
         <p>
-          Développé sous l'architecture souveraine <strong>Shaper OS</strong> (Règle 0G & Règle 38) par{' '}
+          Engineered under the sovereign <strong>Shaper OS</strong> architecture (Rule 0G & Rule 38) by{' '}
           <a href="https://xavdp.pro" className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
             Xavier de Poorter
           </a>
           .
         </p>
         <p>
-          MeshFS v2.3.0 · Dépôt public :{' '}
+          MeshFS v2.5.6 · Public repository:{' '}
           <a
             href="https://github.com/xavdp-pro/podmesh-meshfs"
             className="text-emerald-700 dark:text-emerald-400 hover:underline"

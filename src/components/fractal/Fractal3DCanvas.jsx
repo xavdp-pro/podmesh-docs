@@ -68,7 +68,7 @@ export default function Fractal3DCanvas({
     const root = data
     if (!root) return nodes
 
-    // Étage 0 : Racine Souveraine
+    // Stage 0: Sovereign Root
     nodes.push({
       id: root.id,
       name: root.name,
@@ -86,7 +86,7 @@ export default function Fractal3DCanvas({
 
     const rootGov = root.governors?.[0]
     if (rootGov) {
-      // Étage 1 : Gouverneur Racine (Master Ledger)
+      // Stage 1: Root Governor (Master Ledger)
       nodes.push({
         id: rootGov.id,
         name: rootGov.name,
@@ -103,7 +103,7 @@ export default function Fractal3DCanvas({
         level: 1,
       })
 
-      // Étage 1.5 : Makers (Agents Pull Orbitaux)
+      // Stage 1.5: Makers (Orbital Pull Agents)
       const makers = rootGov.makers || []
       const makerRadius = 115
       makers.forEach((m, idx) => {
@@ -125,7 +125,7 @@ export default function Fractal3DCanvas({
         })
       })
 
-      // Étage 2 : Gouverneurs SaaS Métiers
+      // Stage 2: Domain SaaS Governors
       const saasGovs = rootGov.saasGovernors || []
       const saasRadius = 250
       saasGovs.forEach((sg, idx) => {
@@ -150,7 +150,7 @@ export default function Fractal3DCanvas({
           level: 2,
         })
 
-        // Étage 3 : Espaces Clients Déployés
+        // Stage 3: Deployed Client Spaces
         const spaces = sg.activeSpacesList || []
         const spaceSpread = 130
         spaces.forEach((sp, sIdx) => {
@@ -163,7 +163,7 @@ export default function Fractal3DCanvas({
             id: sp.id,
             name: sp.name,
             clientName: sp.clientName,
-            label: 'ESPACE CLIENT',
+            label: 'CLIENT SPACE',
             type: 'space',
             x: spX,
             y: spY,
@@ -176,7 +176,7 @@ export default function Fractal3DCanvas({
             level: 3,
           })
 
-          // Étage 4 : Cellules Souches de l'Espace (Stem Cells)
+          // Stage 4: Space Stem Cells
           const cells = sp.cells || []
           const cellRadius = 48
           cells.forEach((cell, cIdx) => {
@@ -448,7 +448,7 @@ export default function Fractal3DCanvas({
           ctx.setLineDash([])
         }
 
-        // Labels : Afficher uniquement Racine, Gouverneur principal, ou le nœud survolé/sélectionné pour éviter toute superposition
+        // Labels: Render only Root, primary Governor, or hovered/selected node to prevent overlap
         const shouldShowLabel = node.level <= 1 || isSelected || isHovered
         if (shouldShowLabel) {
           const displayName = node.name.length > 24 ? node.name.slice(0, 22) + '…' : node.name
@@ -460,7 +460,7 @@ export default function Fractal3DCanvas({
           const bgHeight = node.label ? 30 : 18
           const bgY = node.screenY + node.screenRadius + 4
 
-          // Fond pill semi-transparent pour garantir une lisibilité absolue et zéro superposition avec la scène
+          // Semi-transparent pill backdrop for crisp legibility over the 3D scene
           ctx.fillStyle = isSelected ? 'rgba(15, 23, 42, 0.92)' : 'rgba(15, 23, 42, 0.75)'
           ctx.beginPath()
           if (ctx.roundRect) {
@@ -511,11 +511,11 @@ export default function Fractal3DCanvas({
       <div className="absolute top-4 left-4 flex flex-col gap-2 pointer-events-none">
         <div className="flex items-center gap-2 bg-slate-900/90 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-slate-700/60 text-xs font-bold text-slate-200 shadow-lg">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400" />
-          <span>Cathédrale Fractale Souveraine 3D</span>
-          <span className="text-slate-400 font-mono text-[11px]">({treeNodes.length} entités majeures · 1000+ espaces)</span>
+          <span>3D Sovereign Fractal Cathedral</span>
+          <span className="text-slate-400 font-mono text-[11px]">({treeNodes.length} major entities · 1000+ spaces)</span>
         </div>
         <p className="text-[11px] text-slate-400 max-w-sm pl-1">
-          Navigation 3D orbitale libre · Zoom molette · Cliquez sur n'importe quel élément pour le cibler et inspecter ses métriques.
+          Free 3D orbital camera · Scroll wheel zoom · Click any node to focus and inspect live telemetry.
         </p>
       </div>
 
@@ -554,7 +554,7 @@ export default function Fractal3DCanvas({
           }}
           className="bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-700/60 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-sm"
         >
-          Recentrer Caméra
+          Reset Camera
         </button>
       </div>
 
