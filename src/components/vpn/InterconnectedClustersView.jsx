@@ -403,7 +403,7 @@ export default function InterconnectedClustersView() {
 
           <div className="rounded-xl border border-line bg-surface-2/40 p-3.5 space-y-2 text-xs">
             <h5 className="font-bold text-fg flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-emerald-400" /> Règle Canonique Anti-SPOF GBSINFO
+              <ShieldCheck size={14} className="text-emerald-400" /> Règle Canonique Anti-SPOF PodMesh
             </h5>
             <p className="text-xs text-fg-muted leading-relaxed">
               {selectedTunnel.spofProtection}
