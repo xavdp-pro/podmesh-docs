@@ -1,6 +1,6 @@
 /**
  * Interconnected Clusters & Redundant Multi-WireGuard Mesh Topology
- * Realizes the GBSINFO dual-hub architecture eliminating single points of failure (Anti-SPOF):
+ * Realizes the PodMesh dual-hub architecture eliminating single points of failure (Anti-SPOF):
  * - Primary Hub: Hub Alpha (Site-B / OVH DC) - wg-primary (UDP 51820)
  * - Secondary Hub: Hub Beta (Local / Starlink / SDM Backup) - wg-secondary (UDP 51821)
  * - Automatic Failover RTT: < 800ms
